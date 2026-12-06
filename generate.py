@@ -12,7 +12,8 @@ Fonctionnement de l'API (la même que celle du site competitions.ffbb.com) :
   3. GET  /items/ffbbserver_rencontres?filter=...    -> rencontres du club sur le week-end
 
 Variables d'environnement facultatives :
-  FFBB_CLUB_ID     identifiant FFBB du club (sinon recherche par nom)
+  FFBB_CLUB_ID     identifiant numérique de l'organisme (prioritaire)
+  FFBB_CLUB_CODE   code FFBB du club (défaut : IDF0094032, VGA Saint-Maur)
   FFBB_CLUB_QUERY  texte de recherche du club (défaut : "Saint-Maur")
   FFBB_API_BASE    base de l'API (défaut : https://api.ffbb.app/)
 """
@@ -34,6 +35,8 @@ HEADERS = {
     "Referer": "https://competitions.ffbb.com/",
     "Origin": "https://competitions.ffbb.com",
 }
+# Code FFBB du club (fiche : competitions.ffbb.com/ligues/idf/comites/0094/clubs/idf0094032)
+CLUB_CODE = "IDF0094032"
 # Jeton public de repli publié dans le client open source ffbb-data-client.
 FALLBACK_TOKEN = "bvBdsqADOnQmvFNzDRQnzYYw2g2J1ad6"
 
@@ -84,6 +87,17 @@ def find_club(base, token):
         rows = items(base, token, "ffbbserver_organismes", filter={"id": {"_eq": cid}},
                      fields=["id", "nom", "code"], limit="1")
         return {"id": cid, "nom": (rows[0]["nom"] if rows else "VGA Saint-Maur")}
+    code = os.getenv("FFBB_CLUB_CODE") or CLUB_CODE
+    for flt in ({"code": {"_eq": code.upper()}}, {"code": {"_icontains": code}}):
+        try:
+            rows = items(base, token, "ffbbserver_organismes", filter=flt,
+                         fields=["id", "nom", "code"], limit="5")
+        except Exception as e:  # noqa: BLE001
+            print(f"Recherche par code {code} impossible ({e})", file=sys.stderr)
+            rows = []
+        if rows:
+            print("Club retenu (code) :", rows[0]["id"], rows[0].get("nom"), file=sys.stderr)
+            return {"id": str(rows[0]["id"]), "nom": rows[0].get("nom") or "VGA Saint-Maur"}
     rows = items(base, token, "ffbbserver_organismes",
                  search=os.getenv("FFBB_CLUB_QUERY", "Saint-Maur"),
                  fields=["id", "nom", "code", "type"], limit="50")

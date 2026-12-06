@@ -17,7 +17,7 @@ Page qui résume les matchs du week-end (vendredi au dimanche) de toutes les éq
    git clone https://github.com/pijpij/vga-matchs-weekend && cd vga-matchs-weekend
    sam build && sam deploy --guided
    ```
-   Répondre : nom de pile `vga-matchs`, `ClubId` vide (ou l'identifiant FFBB du club), puis accepter les valeurs proposées.
+   Répondre : nom de pile `vga-matchs`, laisser `ClubId` vide (le club est retrouvé par son code FFBB IDF0094032), puis accepter les valeurs proposées.
    Si le dépôt est privé, `git clone` demande un identifiant GitHub et un jeton d'accès à la place du mot de passe.
 3. Générer la page tout de suite (sinon elle apparaît au prochain créneau) :
    ```bash
