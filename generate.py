@@ -173,20 +173,27 @@ def render(data, out):
     (out.parent / "matchs.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def today_paris():
+    """Date du jour à Paris (UTC+1 l'hiver, UTC+2 de fin mars à fin octobre)."""
+    now = dt.datetime.now(dt.timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return now.astimezone(ZoneInfo("Europe/Paris")).date()
+    except Exception:  # noqa: BLE001  (pas de base de fuseaux sur certaines images Lambda)
+        y = now.year
+        last_sun = lambda m: max(dt.datetime(y, m, d, 1, tzinfo=dt.timezone.utc)
+                                 for d in range(25, 32) if dt.date(y, m, d).weekday() == 6)
+        off = 2 if last_sun(3) <= now < last_sun(10) else 1
+        return (now + dt.timedelta(hours=off)).date()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="jour de référence AAAA-MM-JJ (défaut : aujourd'hui, heure de Paris)")
     ap.add_argument("--out", default=str(HERE / "site" / "index.html"))
     ap.add_argument("--sample", action="store_true")
     a = ap.parse_args()
-    if a.date:
-        day = dt.date.fromisoformat(a.date)
-    else:
-        try:
-            from zoneinfo import ZoneInfo
-            day = dt.datetime.now(ZoneInfo("Europe/Paris")).date()
-        except Exception:  # noqa: BLE001
-            day = dt.date.today()
+    day = dt.date.fromisoformat(a.date) if a.date else today_paris()
     data = json.loads((HERE / "sample.json").read_text(encoding="utf-8")) if a.sample else fetch(day)
     render(data, Path(a.out))
     print(f"{len(data['matchs'])} matchs -> {a.out}")

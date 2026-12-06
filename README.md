@@ -1,11 +1,39 @@
 # Matchs du week-end de la VGA Saint-Maur
 
-Page qui résume les matchs du week-end (vendredi au dimanche) de toutes les équipes du club de basket VGA Saint-Maur, avec les données de l'API FFBB (client de référence : [nickdesi/ffbb-data-client](https://github.com/nickdesi/ffbb-data-client)).
+Page qui résume les matchs du week-end (vendredi au dimanche) de toutes les équipes du club de basket VGA Saint-Maur, avec les données de l'API FFBB (client de référence : [nickdesi/ffbb-data-client](https://github.com/nickdesi/ffbb-data-client)). Le lundi et le mardi, elle montre les résultats du week-end passé ; à partir du mercredi, le week-end à venir.
 
-- `generate.py` récupère les rencontres et écrit `site/index.html` et `site/matchs.json`. Le lundi et le mardi : week-end passé ; à partir du mercredi : week-end à venir.
-- `template.html` est la mise en page.
-- `.github/workflows/weekend.yml` régénère et publie la page sur GitHub Pages le vendredi soir, toutes les 2 h le samedi et le dimanche, et le lundi matin. Lancement manuel : onglet Actions, « Matchs du week-end », Run workflow.
+## Fichiers
 
-En local : `python generate.py` (vraies données) ou `python generate.py --sample` (données d'exemple).
+- `generate.py` : récupère les rencontres et écrit `index.html` et `matchs.json`.
+- `template.html` : la mise en page.
+- `lambda_handler.py` : version AWS Lambda, dépose la page dans S3.
+- `template.yaml` : infrastructure AWS (SAM) : bucket S3 privé, CloudFront (HTTPS), Lambda, planifications.
 
-Si le club n'est pas trouvé automatiquement, ajouter la variable de dépôt `FFBB_CLUB_ID` (Settings, Secrets and variables, Actions, Variables).
+## Déploiement sur AWS (depuis CloudShell, rien à installer)
+
+1. Ouvrir **CloudShell** dans la console AWS, dans la région voulue (par exemple `eu-west-3`, Paris).
+2. Lancer :
+   ```bash
+   git clone https://github.com/pijpij/vga-matchs-weekend && cd vga-matchs-weekend
+   sam build && sam deploy --guided
+   ```
+   Répondre : nom de pile `vga-matchs`, `ClubId` vide (ou l'identifiant FFBB du club), puis accepter les valeurs proposées.
+   Si le dépôt est privé, `git clone` demande un identifiant GitHub et un jeton d'accès à la place du mot de passe.
+3. Générer la page tout de suite (sinon elle apparaît au prochain créneau) :
+   ```bash
+   aws lambda invoke --function-name "$(aws cloudformation describe-stacks --stack-name vga-matchs --query "Stacks[0].Outputs[?OutputKey=='FunctionName'].OutputValue" --output text)" /dev/stdout
+   ```
+4. L'adresse de la page est la sortie `PageUrl` de la pile (CloudFront met environ 5 minutes à s'activer).
+
+Mises à jour automatiques (heure de Paris) : vendredi 18 h, samedi et dimanche toutes les 2 h de 10 h à 22 h, lundi et mercredi 8 h.
+
+Coût attendu : quelques centimes par mois au plus (une soixantaine d'exécutions Lambda par mois, quelques Ko dans S3, trafic CloudFront minime).
+
+## Si ça ne marche pas
+
+- Journaux : CloudWatch, groupe `/aws/lambda/<nom de la fonction>`.
+- « Club VGA introuvable » : le message liste les clubs candidats ; redéployer avec `sam deploy --parameter-overrides ClubId=<id>`.
+
+## En local
+
+`python generate.py --out site/index.html` (vraies données) ou `python generate.py --sample --out site/index.html` (données d'exemple).
