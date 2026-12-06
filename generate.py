@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Génère la page des matchs du week-end de la VGA Saint-Maur à partir de l'API FFBB.
+
+Usage :
+    python generate.py                 # week-end auto, écrit site/index.html
+    python generate.py --date 2026-12-12 --out site/index.html
+    python generate.py --sample         # aperçu avec données d'exemple (sans réseau)
+
+Fonctionnement de l'API (la même que celle du site competitions.ffbb.com) :
+  1. GET  https://api.ffbb.app/items/configuration  -> jetons publics (aucun compte requis)
+  2. GET  /items/ffbbserver_organismes?search=...    -> identifiant du club
+  3. GET  /items/ffbbserver_rencontres?filter=...    -> rencontres du club sur le week-end
+
+Variables d'environnement facultatives :
+  FFBB_CLUB_ID     identifiant FFBB du club (sinon recherche par nom)
+  FFBB_CLUB_QUERY  texte de recherche du club (défaut : "Saint-Maur")
+  FFBB_API_BASE    base de l'API (défaut : https://api.ffbb.app/)
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+API_BASES = [os.getenv("FFBB_API_BASE", "https://api.ffbb.app/"), "https://api.ffbb.com/"]
+UA = "FFBB/2.4.1 (Linux; U; Android 14; com.ffbb.ffbb; Build/2412)"
+HEADERS = {
+    "User-Agent": UA,
+    "Accept": "application/json",
+    "Referer": "https://competitions.ffbb.com/",
+    "Origin": "https://competitions.ffbb.com",
+}
+# Jeton public de repli publié dans le client open source ffbb-data-client.
+FALLBACK_TOKEN = "bvBdsqADOnQmvFNzDRQnzYYw2g2J1ad6"
+
+
+def get_json(url, token=None):
+    h = dict(HEADERS)
+    if token:
+        h["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=h)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def connect():
+    """Retourne (base, jeton) en lisant la configuration publique de l'API."""
+    last = None
+    for base in API_BASES:
+        base = base.rstrip("/") + "/"
+        try:
+            cfg = get_json(base + "items/configuration")
+            data = cfg.get("data", cfg)
+            if isinstance(data, list):
+                data = data[0] if data else {}
+            token = (data.get("api_bearer_token") or data.get("apiBearerToken")
+                     or data.get("bearer_token") or FALLBACK_TOKEN)
+            return base, token
+        except Exception as e:  # noqa: BLE001
+            last = e
+    print(f"Configuration FFBB inaccessible ({last}), jeton de repli utilisé.", file=sys.stderr)
+    return API_BASES[0].rstrip("/") + "/", FALLBACK_TOKEN
+
+
+def items(base, token, collection, **params):
+    q = []
+    for k, v in params.items():
+        if k == "fields":
+            q += [("fields[]", f) for f in v]
+        elif v is not None:
+            q.append((k, v if isinstance(v, str) else json.dumps(v)))
+    url = f"{base}items/{collection}?" + urllib.parse.urlencode(q)
+    data = get_json(url, token)
+    return data.get("data", []) if isinstance(data, dict) else data
+
+
+def find_club(base, token):
+    if os.getenv("FFBB_CLUB_ID"):
+        cid = os.getenv("FFBB_CLUB_ID")
+        rows = items(base, token, "ffbbserver_organismes", filter={"id": {"_eq": cid}},
+                     fields=["id", "nom", "code"], limit="1")
+        return {"id": cid, "nom": (rows[0]["nom"] if rows else "VGA Saint-Maur")}
+    rows = items(base, token, "ffbbserver_organismes",
+                 search=os.getenv("FFBB_CLUB_QUERY", "Saint-Maur"),
+                 fields=["id", "nom", "code", "type"], limit="50")
+
+    def score(r):
+        n = (r.get("nom") or "").upper()
+        return (("GRAND AIR" in n or "VGA" in n) * 2 + ("MAUR" in n)) - (r.get("type") not in (None, "Club", "CLUB"))
+    rows.sort(key=score, reverse=True)
+    if not rows or score(rows[0]) < 2:
+        raise SystemExit("Club VGA introuvable : définissez FFBB_CLUB_ID. Candidats : "
+                         + ", ".join(f"{r.get('id')}={r.get('nom')}" for r in rows[:10]))
+    print("Club retenu :", rows[0]["id"], rows[0]["nom"], file=sys.stderr)
+    return {"id": str(rows[0]["id"]), "nom": rows[0]["nom"]}
+
+
+def weekend_for(day):
+    """Lun–mar : week-end précédent (résultats). Mer–dim : week-end à venir/en cours."""
+    wd = day.weekday()  # lundi = 0
+    sat = day - dt.timedelta(days=wd + 2) if wd <= 1 else day + dt.timedelta(days=5 - wd)
+    return sat - dt.timedelta(days=1), sat + dt.timedelta(days=1)  # vendredi -> dimanche
+
+
+def heure(row):
+    d = str(row.get("date_rencontre") or "")
+    h = str(row.get("horaire") or "").replace(":", "").replace("h", "").strip()
+    if len(h) in (3, 4) and h.isdigit():
+        h = h.zfill(4)
+        return f"{h[:2]}:{h[2:]}"
+    if len(d) >= 16 and d[11:16] != "00:00":
+        return d[11:16]
+    return ""
+
+
+def fetch(day):
+    base, token = connect()
+    club = find_club(base, token)
+    fri, sun = weekend_for(day)
+    cid = club["id"]
+    flt = {"_and": [
+        {"date_rencontre": {"_between": [f"{fri}T00:00:00", f"{sun}T23:59:59"]}},
+        {"_or": [{"idOrganismeEquipe1": {"_eq": cid}}, {"idOrganismeEquipe2": {"_eq": cid}}]},
+    ]}
+    fields = ["id", "date_rencontre", "horaire", "nomEquipe1", "nomEquipe2", "numeroJournee",
+              "resultatEquipe1", "resultatEquipe2", "joue", "url_competition",
+              "competitionId.nom", "idPoule.nom", "idOrganismeEquipe1.id", "idOrganismeEquipe2.id",
+              "salle.libelle", "salle.commune.libelle"]
+    rows = items(base, token, "ffbbserver_rencontres", filter=flt, fields=fields,
+                 limit="300", sort="date_rencontre")
+    matchs = []
+    for r in rows:
+        o1 = r.get("idOrganismeEquipe1") or {}
+        o1 = str(o1.get("id") if isinstance(o1, dict) else o1)
+        dom = o1 == cid
+        r1, r2 = r.get("resultatEquipe1"), r.get("resultatEquipe2")
+        joue = bool(r.get("joue")) and r1 not in (None, "") and r2 not in (None, "")
+        comp = (r.get("competitionId") or {}).get("nom") or ""
+        poule = (r.get("idPoule") or {}).get("nom") or ""
+        salle = r.get("salle") or {}
+        url = r.get("url_competition") or ""
+        if url and not url.startswith("http"):
+            url = "https://competitions.ffbb.com/" + url.lstrip("/")
+        matchs.append({
+            "id": r.get("id"),
+            "date": str(r.get("date_rencontre") or "")[:10],
+            "heure": heure(r),
+            "competition": comp + (f" · {poule}" if poule and poule not in comp else ""),
+            "journee": r.get("numeroJournee"),
+            "domicile": dom,
+            "equipe_vga": r.get("nomEquipe1") if dom else r.get("nomEquipe2"),
+            "adversaire": r.get("nomEquipe2") if dom else r.get("nomEquipe1"),
+            "score_vga": (r1 if dom else r2) if joue else None,
+            "score_adv": (r2 if dom else r1) if joue else None,
+            "joue": joue,
+            "salle": salle.get("libelle") if isinstance(salle, dict) else None,
+            "commune": ((salle.get("commune") or {}).get("libelle") if isinstance(salle, dict) else None),
+            "url": url or None,
+        })
+    return {"club": club, "weekend": {"debut": str(fri), "fin": str(sun)},
+            "maj": dt.datetime.now(dt.timezone.utc).isoformat(), "matchs": matchs}
+
+
+def render(data, out):
+    tpl = (HERE / "template.html").read_text(encoding="utf-8")
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(tpl.replace("__DATA__", payload), encoding="utf-8")
+    (out.parent / "matchs.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", help="jour de référence AAAA-MM-JJ (défaut : aujourd'hui, heure de Paris)")
+    ap.add_argument("--out", default=str(HERE / "site" / "index.html"))
+    ap.add_argument("--sample", action="store_true")
+    a = ap.parse_args()
+    if a.date:
+        day = dt.date.fromisoformat(a.date)
+    else:
+        try:
+            from zoneinfo import ZoneInfo
+            day = dt.datetime.now(ZoneInfo("Europe/Paris")).date()
+        except Exception:  # noqa: BLE001
+            day = dt.date.today()
+    data = json.loads((HERE / "sample.json").read_text(encoding="utf-8")) if a.sample else fetch(day)
+    render(data, Path(a.out))
+    print(f"{len(data['matchs'])} matchs -> {a.out}")
+
+
+if __name__ == "__main__":
+    main()

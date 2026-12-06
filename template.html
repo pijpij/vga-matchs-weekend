@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchs du week-end VGA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tableau d'affichage de gymnase, direct et sportif, lisible d'un coup d'œil.
+   IDEA: la feuille de match punaisée au panneau du club, un tableau de score par rencontre.
+   PICTURE: le bandeau bilan (victoires / défaites / à venir) puis les cartes-score, en premier écran.
+   COLOUR and TYPE: bleu VGA plein, blanc, orange ballon en accent ; Barlow Condensed pour scores, Barlow pour le texte.
+   LAYOUT: bandeau bleu pleine largeur, filtres, puis une colonne de journées avec cartes en grille. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fb,#0b1220);--card:light-dark(#fff,#131d33);--ink:light-dark(#0d1630,#e8edf8);
+--mute:light-dark(#5a6684,#9aa7c4);--line:light-dark(#dde3ef,#24314f);
+--blue:#1546c8;--blue2:light-dark(#0f348f,#0c2566);--ball:#ff6a1a;--win:light-dark(#13804b,#3ccf87);--loss:light-dark(#c0322b,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:linear-gradient(160deg,var(--blue),var(--blue2));color:#fff;position:relative;overflow:hidden}
+header svg.court{position:absolute;right:-60px;top:-40px;width:420px;height:420px;opacity:.13;pointer-events:none}
+.club{font:600 15px Barlow;opacity:.85;margin:0}
+h1{font:800 clamp(34px,6vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:.15em 0 .2em;text-wrap:balance;text-transform:uppercase;letter-spacing:.01em}
+.dates{font:600 17px Barlow;margin:0}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;max-width:720px}
+.tally div{background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+.tally b{display:block;font:800 clamp(30px,5vw,44px)/1 "Barlow Condensed";font-variant-numeric:tabular-nums}
+.tally span{font-size:14px;opacity:.9}
+.tally .w b{color:#8ff0bd}.tally .l b{color:#ffb3ad}.tally .u b{color:#ffd2b8}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{font:600 15px Barlow;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,input:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+input[type=search]{font:16px Barlow;min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;flex:1 1 200px;max-width:320px}
+.day{margin:26px 0 12px;font:700 24px/1.1 "Barlow Condensed";text-transform:uppercase;display:flex;gap:10px;align-items:baseline}
+.day small{font:500 15px Barlow;color:var(--mute);text-transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px;position:relative}
+.m.win{box-shadow:inset 4px 0 0 var(--win)}.m.loss{box-shadow:inset 4px 0 0 var(--loss)}
+.t{grid-row:span 3;font:800 22px/1 "Barlow Condensed";white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px}
+.t i{display:block;font:600 12px Barlow;font-style:normal;color:var(--mute);margin-top:6px;text-transform:uppercase}
+.cat{font:600 13px Barlow;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.row.us span{font-weight:700}
+.row b{font:800 24px/1.1 "Barlow Condensed";font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.row.us b{color:var(--blue)}:root[data-theme=dark] .row.us b{color:#8fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .row.us b{color:#8fb0ff}}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:4px}
+.badge{font:700 12px Barlow;border-radius:6px;padding:1px 7px;color:#fff;background:var(--ball)}
+.badge.ext{background:var(--mute)}
+.res{font:700 13px Barlow}.res.win{color:var(--win)}.res.loss{color:var(--loss)}
+.meta a{color:inherit}
+.empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+footer{color:var(--mute);font-size:14px}
+.note{display:inline-block;background:var(--ball);color:#fff;font:600 13px Barlow;border-radius:6px;padding:2px 8px;margin-top:14px}
+@media(max-width:600px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}header svg.court{width:280px;height:280px;right:-90px}}
+@media(prefers-reduced-motion:no-preference){.m{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<svg class="court" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><circle cx="100" cy="100" r="92"/><path d="M8 100h184M100 8v184"/><path d="M35 35c25 22 25 108 0 130M165 35c-25 22-25 108 0 130"/></g></svg>
+<p class="club" id="club">VGA Saint-Maur Basket</p>
+<h1>Les matchs du week-end</h1>
+<p class="dates" id="dates"></p>
+<div class="tally" id="tally"></div>
+<span class="note" id="note" hidden></span>
+</div></header>
+<main class="band"><div class="wrap">
+<div class="bar" role="toolbar" aria-label="Filtres">
+<button class="chip" data-f="all" aria-pressed="true">Tous</button>
+<button class="chip" data-f="dom" aria-pressed="false">À domicile</button>
+<button class="chip" data-f="ext" aria-pressed="false">À l'extérieur</button>
+<input type="search" id="q" placeholder="Équipe, catégorie, adversaire…" aria-label="Rechercher">
+</div>
+<div id="list"></div>
+</div></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
+const fd=(s,o)=>pd(s).toLocaleDateString('fr-FR',o);
+const res=m=>{if(!m.joue||m.score_vga==null||m.score_adv==null)return'';return+m.score_vga>+m.score_adv?'win':+m.score_vga<+m.score_adv?'loss':'draw'};
+let f='all';
+try{f=localStorage.getItem('vga-f')||'all'}catch(e){}
+document.getElementById('club').textContent=D.club?.nom||'VGA Saint-Maur Basket';
+document.getElementById('dates').textContent=D.weekend?('Du '+fd(D.weekend.debut,{weekday:'long',day:'numeric',month:'long'})+' au '+fd(D.weekend.fin,{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'';
+if(D.exemple){const n=document.getElementById('note');n.hidden=false;n.textContent='Aperçu avec des données d’exemple'}
+const M=(D.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
+const w=M.filter(m=>res(m)==='win').length,l=M.filter(m=>res(m)==='loss').length,u=M.filter(m=>!m.joue).length;
+document.getElementById('tally').innerHTML=[['',M.length,'matchs'],['w',w,w>1?'victoires':'victoire'],['l',l,l>1?'défaites':'défaite'],['u',u,'à venir']].map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('');
+const card=m=>{const r=res(m);const us=`<div class="row us"><span>${esc(m.equipe_vga)}</span><b>${m.joue?esc(m.score_vga):''}</b></div>`;const them=`<div class="row"><span>${esc(m.adversaire)}</span><b>${m.joue?esc(m.score_adv):''}</b></div>`;
+return `<article class="m ${r}"><div class="t">${esc(m.heure||'--:--')}<i>${m.domicile?'Dom.':'Ext.'}</i></div>
+<div class="cat" title="${esc(m.competition)}">${esc(m.competition)}${m.journee?' · J'+esc(m.journee):''}</div>
+${m.domicile?us+them:them+us}
+<div class="meta"><span class="badge ${m.domicile?'':'ext'}">${m.domicile?'Domicile':'Extérieur'}</span>${r?`<span class="res ${r}">${r==='win'?'Victoire':r==='loss'?'Défaite':'Nul'}</span>`:''}${m.salle?`<span>${esc(m.salle)}${m.commune?', '+esc(m.commune):''}</span>`:''}${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">Fiche FFBB</a>`:''}</div></article>`};
+const draw=()=>{const q=document.getElementById('q').value.trim().toLowerCase();
+const L=M.filter(m=>(f==='all'||(f==='dom')===!!m.domicile)&&(!q||[m.equipe_vga,m.adversaire,m.competition,m.salle].join(' ').toLowerCase().includes(q)));
+const days=[...new Set(L.map(m=>m.date))];
+document.getElementById('list').innerHTML=L.length?days.map(d=>{const g=L.filter(m=>m.date===d);return `<h2 class="day">${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}<small>${g.length} match${g.length>1?'s':''}</small></h2><div class="grid">${g.map(card).join('')}</div>`}).join(''):`<div class="empty">${M.length?'Aucun match ne correspond à ce filtre.':'Pas de match officiel du club ce week-end.'}</div>`;
+document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f))};
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;try{localStorage.setItem('vga-f',f)}catch(e){}draw()}));
+document.getElementById('q').addEventListener('input',draw);
+const maj=D.maj?new Date(D.maj):null;
+document.getElementById('foot').innerHTML=`Données : API FFBB (competitions.ffbb.com)${maj?' · mises à jour le '+esc(maj.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})):''}. Résultats officiels sous réserve d’homologation.`;
+draw();
+}
+</script>
+</body>
+</html>
