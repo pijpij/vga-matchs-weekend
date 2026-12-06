@@ -1,3 +1,10 @@
+# Matchs du week-end de la VGA
+
+## AWS
+
+- Région du projet AWS : `eu-west-3` (Paris). Créer toutes les ressources régionales (pile SAM `vga-matchs`) dans cette région.
+- Profil AWS CLI sur le Mac de Pierre : `vga-match`.
+
 <!-- BEGIN AWS Agent Toolkit rules -->
 # AWS Guidance for the new AWS experience
 
