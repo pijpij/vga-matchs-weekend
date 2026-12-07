@@ -5,80 +5,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matchs du week-end VGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tableau d'affichage de gymnase, direct et sportif, lisible d'un coup d'œil.
-   IDEA: la feuille de match punaisée au panneau du club, un tableau de score par rencontre.
-   PICTURE: le bandeau bilan (victoires / défaites / à venir) puis les cartes-score, en premier écran.
-   COLOUR and TYPE: bleu VGA plein, blanc, orange ballon en accent ; Barlow Condensed pour scores, Barlow pour le texte.
-   LAYOUT: bandeau bleu pleine largeur, filtres, puis une colonne de journées avec cartes en grille. */
+   IDEA: le panneau du club avec deux tableaux côte à côte, filles à gauche, garçons à droite.
+   PICTURE: bilan du week-end en bandeau, puis les deux colonnes de cartes-score.
+   COLOUR and TYPE: bleu VGA plein (le nom VGA en bleu partout), blanc, orange ballon en accent ; Barlow Condensed + Barlow.
+   LAYOUT: bandeau bleu avec onglets Résultats / À venir, barre de filtres, deux colonnes qui s'empilent sous 760px. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f6fb,#0b1220);--card:light-dark(#fff,#131d33);--ink:light-dark(#0d1630,#e8edf8);
 --mute:light-dark(#5a6684,#9aa7c4);--line:light-dark(#dde3ef,#24314f);
---blue:#1546c8;--blue2:light-dark(#0f348f,#0c2566);--ball:#ff6a1a;--win:light-dark(#13804b,#3ccf87);--loss:light-dark(#c0322b,#ff7a70)}
+--blue:#1546c8;--blue2:light-dark(#0f348f,#0c2566);--vga:light-dark(#1546c8,#7fa4ff);--ball:#ff6a1a;
+--win:light-dark(#13804b,#3ccf87);--loss:light-dark(#c0322b,#ff7a70);--f:light-dark(#c2185b,#ff8ab8);--m:light-dark(#1546c8,#7fa4ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header{background:linear-gradient(160deg,var(--blue),var(--blue2));color:#fff;position:relative;overflow:hidden}
+header{background:linear-gradient(160deg,var(--blue),var(--blue2));color:#fff;position:relative;overflow:hidden;padding-bottom:0}
 header svg.court{position:absolute;right:-60px;top:-40px;width:420px;height:420px;opacity:.13;pointer-events:none}
 .club{font:600 15px Barlow;opacity:.85;margin:0}
-h1{font:800 clamp(34px,6vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:.15em 0 .2em;text-wrap:balance;text-transform:uppercase;letter-spacing:.01em}
+h1{font:800 clamp(32px,6vw,50px)/1.05 "Barlow Condensed",sans-serif;margin:.15em 0 .2em;text-wrap:balance;text-transform:uppercase}
 .dates{font:600 17px Barlow;margin:0}
-.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;max-width:720px}
-.tally div{background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
-.tally b{display:block;font:800 clamp(30px,5vw,44px)/1 "Barlow Condensed";font-variant-numeric:tabular-nums}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;max-width:720px}
+.tally div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px}
+.tally b{display:block;font:800 clamp(28px,5vw,42px)/1 "Barlow Condensed";font-variant-numeric:tabular-nums}
 .tally span{font-size:14px;opacity:.9}
 .tally .w b{color:#8ff0bd}.tally .l b{color:#ffb3ad}.tally .u b{color:#ffd2b8}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
-.chip{font:600 15px Barlow;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-top:24px}
+.tabs a{font:700 17px Barlow;color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px 12px 0 0;background:rgba(255,255,255,.14);min-height:44px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible,.chip:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.note{display:inline-block;background:var(--ball);color:#fff;font:600 13px Barlow;border-radius:6px;padding:2px 8px;margin-top:12px}
+.filters{display:grid;gap:10px;margin-bottom:8px}
+.fr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fr>span{font:700 13px Barlow;color:var(--mute);width:84px;flex:none}
+.chip{font:600 15px Barlow;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip:focus-visible,input:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
-input[type=search]{font:16px Barlow;min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;flex:1 1 200px;max-width:320px}
-.day{margin:26px 0 12px;font:700 24px/1.1 "Barlow Condensed";text-transform:uppercase;display:flex;gap:10px;align-items:baseline}
-.day small{font:500 15px Barlow;color:var(--mute);text-transform:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
-.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px;position:relative}
+.reset{font:600 14px Barlow;background:none;border:0;color:var(--vga);text-decoration:underline;cursor:pointer;min-height:40px;padding:0 4px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,28px);margin-top:14px}
+.cols.one{grid-template-columns:minmax(0,1fr)}
+.col h2{font:800 26px/1.1 "Barlow Condensed";text-transform:uppercase;margin:0 0 4px;display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:3px solid}
+.col.cf h2{border-color:var(--f)}.col.cm h2{border-color:var(--m)}
+.col h2 small{font:500 15px Barlow;color:var(--mute);text-transform:none}
+.day{margin:18px 0 8px;font:700 15px Barlow;color:var(--mute)}.day::first-letter{text-transform:uppercase}
+.list{display:grid;gap:10px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:3px 12px}
 .m.win{box-shadow:inset 4px 0 0 var(--win)}.m.loss{box-shadow:inset 4px 0 0 var(--loss)}
-.t{grid-row:span 3;font:800 22px/1 "Barlow Condensed";white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px}
-.t i{display:block;font:600 12px Barlow;font-style:normal;color:var(--mute);margin-top:6px;text-transform:uppercase}
+.t{grid-row:span 3;font:800 21px/1 "Barlow Condensed";white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px}
+.t i{display:block;font:700 12px Barlow;font-style:normal;color:var(--mute);margin-top:6px}
 .cat{font:600 13px Barlow;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat b{color:var(--ink);font-weight:700}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
-.row.us span{font-weight:700}
-.row b{font:800 24px/1.1 "Barlow Condensed";font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
-.row.us b{color:var(--blue)}:root[data-theme=dark] .row.us b{color:#8fb0ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .row.us b{color:#8fb0ff}}
-.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:4px}
+.row.us span{font-weight:700;color:var(--vga)}
+.row b{font:800 23px/1.1 "Barlow Condensed";font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.row.us b{color:var(--vga)}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:3px}
 .badge{font:700 12px Barlow;border-radius:6px;padding:1px 7px;color:#fff;background:var(--ball)}
 .badge.ext{background:var(--mute)}
 .res{font:700 13px Barlow}.res.win{color:var(--win)}.res.loss{color:var(--loss)}
 .meta a{color:inherit}
-.empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+.empty{padding:28px 16px;text-align:center;color:var(--mute);background:var(--card);border-radius:14px;border:1px dashed var(--line);margin-top:14px}
 footer{color:var(--mute);font-size:14px}
-.note{display:inline-block;background:var(--ball);color:#fff;font:600 13px Barlow;border-radius:6px;padding:2px 8px;margin-top:14px}
-@media(max-width:600px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}header svg.court{width:280px;height:280px;right:-90px}}
-@media(prefers-reduced-motion:no-preference){.m{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}header svg.court{width:280px;height:280px;right:-90px}.fr>span{width:100%}.tabs a{flex:1;text-align:center;padding:12px 8px}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
 <svg class="court" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><circle cx="100" cy="100" r="92"/><path d="M8 100h184M100 8v184"/><path d="M35 35c25 22 25 108 0 130M165 35c-25 22-25 108 0 130"/></g></svg>
 <p class="club" id="club">VGA Saint-Maur Basket</p>
-<h1>Les matchs du week-end</h1>
+<h1 id="title">Les matchs du week-end</h1>
 <p class="dates" id="dates"></p>
 <div class="tally" id="tally"></div>
 <span class="note" id="note" hidden></span>
+<nav class="tabs" aria-label="Pages">
+<a href="#resultats" data-p="resultats">Ce week-end</a>
+<a href="#a-venir" data-p="a-venir">Matchs à venir</a>
+</nav>
 </div></header>
 <main class="band"><div class="wrap">
-<div class="bar" role="toolbar" aria-label="Filtres">
-<button class="chip" data-f="all" aria-pressed="true">Tous</button>
-<button class="chip" data-f="dom" aria-pressed="false">À domicile</button>
-<button class="chip" data-f="ext" aria-pressed="false">À l'extérieur</button>
-<input type="search" id="q" placeholder="Équipe, catégorie, adversaire…" aria-label="Rechercher">
-</div>
-<div id="list"></div>
+<div class="filters" id="filters"></div>
+<div id="cols"></div>
 </div></main>
 <footer class="band"><div class="wrap" id="foot"></div></footer>
 <script id="data" type="application/json">__DATA__</script>
@@ -89,28 +98,49 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pd=s=>{const[y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
 const fd=(s,o)=>pd(s).toLocaleDateString('fr-FR',o);
 const res=m=>{if(!m.joue||m.score_vga==null||m.score_adv==null)return'';return+m.score_vga>+m.score_adv?'win':+m.score_vga<+m.score_adv?'loss':'draw'};
-let f='all';
-try{f=localStorage.getItem('vga-f')||'all'}catch(e){}
+const CATS=['U7','U9','U11','U13','U15','U17','U18','U20','U21','Seniors','Loisirs'];
+const SALLES=[['pate','Paté'],['brossolette','Brossolette'],['corneilles','Corneilles']];
+const PAGES={'resultats':{t:'Les matchs du week-end',d:D.courant||{weekend:D.weekend,matchs:D.matchs}},'a-venir':{t:'Les matchs à venir',d:D.a_venir||{matchs:[]}}};
+let st={cat:'all',sexe:'all',lieu:'all'};
+try{st={...st,...JSON.parse(localStorage.getItem('vga-f2')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('vga-f2',JSON.stringify(st))}catch(e){}};
+const page=()=>PAGES[location.hash.slice(1)]?location.hash.slice(1):'resultats';
 document.getElementById('club').textContent=D.club?.nom||'VGA Saint-Maur Basket';
-document.getElementById('dates').textContent=D.weekend?('Du '+fd(D.weekend.debut,{weekday:'long',day:'numeric',month:'long'})+' au '+fd(D.weekend.fin,{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'';
-if(D.exemple){const n=document.getElementById('note');n.hidden=false;n.textContent='Aperçu avec des données d’exemple'}
-const M=(D.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
-const w=M.filter(m=>res(m)==='win').length,l=M.filter(m=>res(m)==='loss').length,u=M.filter(m=>!m.joue).length;
-document.getElementById('tally').innerHTML=[['',M.length,'matchs'],['w',w,w>1?'victoires':'victoire'],['l',l,l>1?'défaites':'défaite'],['u',u,'à venir']].map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('');
+if(D.exemple){const n=document.getElementById('note');n.hidden=false;n.textContent='Maquette avec des données d’exemple'}
+const keep=m=>(st.cat==='all'||m.categorie===st.cat)&&(st.sexe==='all'||m.sexe===st.sexe)&&
+ (st.lieu==='all'||(st.lieu==='dom'&&m.domicile)||(st.lieu==='ext'&&!m.domicile)||(m.domicile&&m.salle_cle===st.lieu));
+const chip=(k,v,l)=>`<button class="chip" data-k="${k}" data-v="${esc(v)}" aria-pressed="${st[k]===v}">${esc(l)}</button>`;
 const card=m=>{const r=res(m);const us=`<div class="row us"><span>${esc(m.equipe_vga)}</span><b>${m.joue?esc(m.score_vga):''}</b></div>`;const them=`<div class="row"><span>${esc(m.adversaire)}</span><b>${m.joue?esc(m.score_adv):''}</b></div>`;
-return `<article class="m ${r}"><div class="t">${esc(m.heure||'--:--')}<i>${m.domicile?'Dom.':'Ext.'}</i></div>
+return `<article class="m ${r}"><div class="t">${esc(m.heure||'--:--')}<i>${esc(m.categorie||'')}</i></div>
 <div class="cat" title="${esc(m.competition)}">${esc(m.competition)}${m.journee?' · J'+esc(m.journee):''}</div>
 ${m.domicile?us+them:them+us}
-<div class="meta"><span class="badge ${m.domicile?'':'ext'}">${m.domicile?'Domicile':'Extérieur'}</span>${r?`<span class="res ${r}">${r==='win'?'Victoire':r==='loss'?'Défaite':'Nul'}</span>`:''}${m.salle?`<span>${esc(m.salle)}${m.commune?', '+esc(m.commune):''}</span>`:''}${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">Fiche FFBB</a>`:''}</div></article>`};
-const draw=()=>{const q=document.getElementById('q').value.trim().toLowerCase();
-const L=M.filter(m=>(f==='all'||(f==='dom')===!!m.domicile)&&(!q||[m.equipe_vga,m.adversaire,m.competition,m.salle].join(' ').toLowerCase().includes(q)));
-const days=[...new Set(L.map(m=>m.date))];
-document.getElementById('list').innerHTML=L.length?days.map(d=>{const g=L.filter(m=>m.date===d);return `<h2 class="day">${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}<small>${g.length} match${g.length>1?'s':''}</small></h2><div class="grid">${g.map(card).join('')}</div>`}).join(''):`<div class="empty">${M.length?'Aucun match ne correspond à ce filtre.':'Pas de match officiel du club ce week-end.'}</div>`;
-document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f))};
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;try{localStorage.setItem('vga-f',f)}catch(e){}draw()}));
-document.getElementById('q').addEventListener('input',draw);
+<div class="meta"><span class="badge ${m.domicile?'':'ext'}">${m.domicile?'Domicile':'Extérieur'}</span>${r?`<span class="res ${r}">${r==='win'?'Victoire':r==='loss'?'Défaite':'Nul'}</span>`:''}${m.salle?`<span>${esc(m.salle)}${m.commune&&!m.domicile?', '+esc(m.commune):''}</span>`:''}${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">Fiche FFBB</a>`:''}</div></article>`};
+const column=(cls,label,L)=>{const days=[...new Set(L.map(m=>m.date))];
+return `<section class="col ${cls}"><h2>${label}<small>${L.length} match${L.length>1?'s':''}</small></h2>${L.length?days.map(d=>`<h3 class="day">${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}</h3><div class="list">${L.filter(m=>m.date===d).map(card).join('')}</div>`).join(''):'<div class="empty">Aucun match.</div>'}</section>`};
+const draw=()=>{const p=PAGES[page()];const M=(p.d.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
+document.querySelectorAll('.tabs a').forEach(a=>a.dataset.p===page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.getElementById('title').textContent=p.t;
+const w=p.d.weekend;document.getElementById('dates').textContent=w?('Du '+fd(w.debut,{weekday:'long',day:'numeric',month:'long'})+' au '+fd(w.fin,{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'';
+const wn=M.filter(m=>res(m)==='win').length,ln=M.filter(m=>res(m)==='loss').length,un=M.filter(m=>!m.joue).length;
+const dn=M.filter(m=>m.domicile).length;
+document.getElementById('tally').innerHTML=(page()==='a-venir'?[['',M.length,'matchs'],['u',dn,'à domicile'],['',M.length-dn,'à l\u2019extérieur'],['',M.filter(m=>m.sexe==='F').length+' / '+M.filter(m=>m.sexe!=='F').length,'féminines / masculines']]:[['',M.length,'matchs'],['w',wn,wn>1?'victoires':'victoire'],['l',ln,ln>1?'défaites':'défaite'],['u',un,'à venir']]).map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('');
+const cats=CATS.filter(c=>M.some(m=>m.categorie===c)).concat([...new Set(M.map(m=>m.categorie))].filter(c=>c&&!CATS.includes(c)));
+if(st.cat!=='all'&&!cats.includes(st.cat))st.cat='all';
+const on=st.cat!=='all'||st.sexe!=='all'||st.lieu!=='all';
+document.getElementById('filters').innerHTML=
+`<div class="fr" role="group" aria-label="Catégorie"><span>Catégorie</span>${chip('cat','all','Toutes')}${cats.map(c=>chip('cat',c,c)).join('')}</div>
+<div class="fr" role="group" aria-label="Sexe"><span>Équipes</span>${chip('sexe','all','Toutes')}${chip('sexe','F','Féminines')}${chip('sexe','M','Masculines')}</div>
+<div class="fr" role="group" aria-label="Lieu"><span>Lieu</span>${chip('lieu','all','Partout')}${chip('lieu','dom','À domicile')}${SALLES.map(([k,l])=>chip('lieu',k,l)).join('')}${chip('lieu','ext','À l’extérieur')}${on?'<button class="reset" id="reset">Effacer les filtres</button>':''}</div>`;
+const L=M.filter(keep);const F=L.filter(m=>m.sexe==='F'),H=L.filter(m=>m.sexe!=='F');
+const c=document.getElementById('cols');
+if(!M.length){c.className='';c.innerHTML=`<div class="empty">${page()==='a-venir'?'Le calendrier du week-end suivant n’est pas encore publié.':'Pas de match officiel du club ce week-end.'}</div>`;return}
+c.className='cols'+(st.sexe!=='all'?' one':'');
+c.innerHTML=(st.sexe!=='M'?column('cf','Féminines',F):'')+(st.sexe!=='F'?column('cm','Masculines',H):'')};
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='reset')st={cat:'all',sexe:'all',lieu:'all'};else st[b.dataset.k]=b.dataset.v;save();draw()});
+addEventListener('hashchange',draw);
 const maj=D.maj?new Date(D.maj):null;
-document.getElementById('foot').innerHTML=`Données : API FFBB (competitions.ffbb.com)${maj?' · mises à jour le '+esc(maj.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})):''}. Résultats officiels sous réserve d’homologation.`;
+document.getElementById('foot').innerHTML=`Données : API FFBB (competitions.ffbb.com)${maj?' · mises à jour le '+esc(maj.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})):''}. Résultats officiels sous réserve d’homologation. Les équipes mixtes apparaissent avec les masculines.`;
 draw();
 }
 </script>

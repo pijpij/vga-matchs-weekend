@@ -131,11 +131,33 @@ def heure(row):
     return ""
 
 
-def fetch(day):
-    base, token = connect()
-    club = find_club(base, token)
-    fri, sun = weekend_for(day)
-    cid = club["id"]
+def classify(comp, nom_equipe=""):
+    """Catégorie d'âge (U13, Seniors…) et sexe (F, M ; mixte -> M) à partir du nom de compétition."""
+    import re
+    import unicodedata
+    t = unicodedata.normalize("NFD", f"{comp} {nom_equipe}").encode("ascii", "ignore").decode().upper()
+    m = re.search(r"\bU\s?(\d{1,2})(?!\d)", t)
+    cat = f"U{int(m.group(1))}" if m else ("Loisirs" if "LOISIR" in t else "Seniors")
+    if "FEMININ" in t or re.search(r"\b(DF|NF\d|RF\d|PNF|U\d{1,2}F|SF)\b", t):
+        sexe = "F"
+    else:
+        sexe = "M"
+    return cat, sexe
+
+
+SALLES_DOMICILE = {"pate": ("PATE",), "brossolette": ("BROSSOLETTE",), "corneilles": ("CORNEILLE",)}
+
+
+def salle_cle(libelle):
+    import unicodedata
+    t = unicodedata.normalize("NFD", libelle or "").encode("ascii", "ignore").decode().upper()
+    for k, mots in SALLES_DOMICILE.items():
+        if any(w in t for w in mots):
+            return k
+    return None
+
+
+def fetch_weekend(base, token, cid, fri, sun):
     flt = {"_and": [
         {"date_rencontre": {"_between": [f"{fri}T00:00:00", f"{sun}T23:59:59"]}},
         {"_or": [{"idOrganismeEquipe1": {"_eq": cid}}, {"idOrganismeEquipe2": {"_eq": cid}}]},
@@ -156,27 +178,46 @@ def fetch(day):
         comp = (r.get("competitionId") or {}).get("nom") or ""
         poule = (r.get("idPoule") or {}).get("nom") or ""
         salle = r.get("salle") or {}
+        salle_lib = salle.get("libelle") if isinstance(salle, dict) else None
         url = r.get("url_competition") or ""
         if url and not url.startswith("http"):
             url = "https://competitions.ffbb.com/" + url.lstrip("/")
+        equipe_vga = r.get("nomEquipe1") if dom else r.get("nomEquipe2")
+        cat, sexe = classify(comp, equipe_vga or "")
         matchs.append({
             "id": r.get("id"),
             "date": str(r.get("date_rencontre") or "")[:10],
             "heure": heure(r),
             "competition": comp + (f" · {poule}" if poule and poule not in comp else ""),
+            "categorie": cat,
+            "sexe": sexe,
             "journee": r.get("numeroJournee"),
             "domicile": dom,
-            "equipe_vga": r.get("nomEquipe1") if dom else r.get("nomEquipe2"),
+            "equipe_vga": equipe_vga,
             "adversaire": r.get("nomEquipe2") if dom else r.get("nomEquipe1"),
             "score_vga": (r1 if dom else r2) if joue else None,
             "score_adv": (r2 if dom else r1) if joue else None,
             "joue": joue,
-            "salle": salle.get("libelle") if isinstance(salle, dict) else None,
+            "salle": salle_lib,
+            "salle_cle": salle_cle(salle_lib) if dom else None,
             "commune": ((salle.get("commune") or {}).get("libelle") if isinstance(salle, dict) else None),
             "url": url or None,
         })
-    return {"club": club, "weekend": {"debut": str(fri), "fin": str(sun)},
-            "maj": dt.datetime.now(dt.timezone.utc).isoformat(), "matchs": matchs}
+    return matchs
+
+
+def fetch(day):
+    base, token = connect()
+    club = find_club(base, token)
+    fri, sun = weekend_for(day)
+    nfri, nsun = fri + dt.timedelta(days=7), sun + dt.timedelta(days=7)
+    courant = {"weekend": {"debut": str(fri), "fin": str(sun)},
+               "matchs": fetch_weekend(base, token, club["id"], fri, sun)}
+    a_venir = {"weekend": {"debut": str(nfri), "fin": str(nsun)},
+               "matchs": fetch_weekend(base, token, club["id"], nfri, nsun)}
+    return {"club": club, "maj": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "courant": courant, "a_venir": a_venir,
+            "weekend": courant["weekend"], "matchs": courant["matchs"]}
 
 
 def render(data, out):
