@@ -79,8 +79,9 @@ summary::-webkit-details-marker{display:none}
 .rank p{margin:0 0 6px;font:600 13px Barlow;color:var(--mute)}
 .rank .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-th{font:700 11px Barlow;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
-td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:700 11px Barlow;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;padding:6px 5px;border-bottom:1px solid var(--line)}
+td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th.sep,td.sep{border-left:1px solid rgba(255,255,255,.35);padding-left:8px}
 th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
 td:first-child{font-weight:800;color:var(--ink);text-align:center;width:28px}th:first-child{text-align:center}
 tr.us td{background:rgba(255,206,0,.16);font-weight:700}
@@ -97,7 +98,7 @@ footer img{width:56px;height:auto;flex:none}
 footer h3{font:800 14px Barlow;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
 footer p{margin:0;font-size:14px;opacity:.85}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}.fr>span{width:100%}.tabs a{flex:1;text-align:center;padding:12px 8px}.top svg{height:40px}.frame{border-width:0 6px 6px}th.o,td.o{display:none}.hero svg.ball{width:240px;height:240px;right:-80px}}
+@media(max-width:600px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}.fr>span{width:100%}.tabs a{flex:1;text-align:center;padding:12px 8px}.top svg{height:40px}.frame{border-width:0 6px 6px}table{font-size:13px}td,th{padding-inline:3px}.tm .lg{display:none}th.sep,td.sep{padding-left:5px}.hero svg.ball{width:240px;height:240px;right:-80px}}
 </style>
 </head>
 <body>
@@ -145,8 +146,8 @@ const chip=(k,v,l,ic='')=>`<button class="chip" data-k="${k}" data-v="${esc(v)}"
 const ini=n=>String(n||'?').replace(/\b(DE|DU|DES|LA|LE|LES|SUR|ET|D|L)\b/gi,'').split(/[\s\-']+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const hue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return h};
 const table=m=>{const c=CL[m.poule_id];if(!c||!c.lignes?.length)return '<div class="rank"><p>Classement pas encore disponible pour cette poule.</p></div>';
- return `<div class="rank"><p>Classement · ${esc(c.nom||m.competition)}${c.journee?' · après la J'+esc(c.journee):''}</p><div class="scroll"><table><thead><tr><th>Rg</th><th>Équipe</th><th>Pts</th><th>J</th><th class="o">Marqués</th><th class="o">Encaissés</th><th>Diff</th><th></th></tr></thead><tbody>${c.lignes.map(l=>{const t=l.tendance>0?['up','↑','monte de '+l.tendance]:l.tendance<0?['dn','↓','descend de '+(-l.tendance)]:['eq','–','stable'];
- return `<tr class="${l.vga?'us':''}"><td>${esc(l.position)}</td><td><span class="tm">${l.vga?'<span class="lg crest"></span>':`<span class="lg" style="background:hsl(${hue(l.nom)} 45% 42%)">${esc(ini(l.nom))}</span>`}${esc(l.nom)}</span></td><td><b>${esc(l.points)}</b></td><td>${esc(l.joues)}</td><td class="o">${esc(l.marques)}</td><td class="o">${esc(l.encaisses)}</td><td>${l.difference>0?'+':''}${esc(l.difference)}</td><td><span class="tr ${t[0]}" title="${t[2]}" aria-label="${t[2]}">${t[1]}</span></td></tr>`}).join('')}</tbody></table></div></div>`};
+ return `<div class="rank"><p>Classement · ${esc(c.nom||m.competition)}${c.journee?' · après la J'+esc(c.journee):''}</p><div class="scroll"><table><thead><tr><th>Rg</th><th>Équipe</th><th title="Points">Pts</th><th class="sep" title="Matchs joués">J</th><th title="Victoires">V</th><th title="Défaites">D</th><th class="sep" title="Points marqués">M</th><th title="Points encaissés">E</th><th title="Différence">Diff</th><th></th></tr></thead><tbody>${c.lignes.map(l=>{const t=l.tendance>0?['up','↑','monte de '+l.tendance]:l.tendance<0?['dn','↓','descend de '+(-l.tendance)]:['eq','–','stable'];
+ return `<tr class="${l.vga?'us':''}"><td>${esc(l.position)}</td><td><span class="tm">${l.vga?'<span class="lg crest"></span>':`<span class="lg" style="background:hsl(${hue(l.nom)} 45% 42%)">${esc(ini(l.nom))}</span>`}${esc(l.nom)}</span></td><td><b>${esc(l.points)}</b></td><td class="sep">${esc(l.joues)}</td><td>${esc(l.gagnes)}</td><td>${esc(l.perdus)}</td><td class="sep">${esc(l.marques)}</td><td>${esc(l.encaisses)}</td><td>${l.difference>0?'+':''}${esc(l.difference)}</td><td><span class="tr ${t[0]}" title="${t[2]}" aria-label="${t[2]}">${t[1]}</span></td></tr>`}).join('')}</tbody></table></div></div>`};
 const card=m=>{const r=res(m);const us=`<div class="row us"><span>${esc(m.equipe_vga)}</span><b>${m.joue?esc(m.score_vga):''}</b></div>`;const them=`<div class="row"><span>${esc(m.adversaire)}</span><b>${m.joue?esc(m.score_adv):''}</b></div>`;
 const rl={win:'Victoire',loss:'Défaite',draw:'Nul',post:'Reporté'}[r]||'';
 return `<details class="m ${r}"><summary>${badge(m.categorie)}<div class="hd"><b>${esc(m.heure||'--:--')}</b><span title="${esc(m.competition)}">${esc(m.competition)}${m.journee?' · J'+esc(m.journee):''}</span></div>
