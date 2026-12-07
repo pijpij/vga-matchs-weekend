@@ -26,7 +26,8 @@
     "joue": true,
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "39194"
    },
    {
     "date": "2026-12-05",
@@ -43,7 +44,8 @@
     "joue": true,
     "salle": "Gymnase des Corneilles",
     "salle_cle": "corneilles",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "9288"
    },
    {
     "date": "2026-12-05",
@@ -60,7 +62,8 @@
     "joue": true,
     "salle": "Gymnase Berthelot",
     "salle_cle": null,
-    "commune": "Vincennes"
+    "commune": "Vincennes",
+    "poule_id": "23075"
    },
    {
     "date": "2026-12-05",
@@ -77,7 +80,8 @@
     "joue": true,
     "salle": "Gymnase Paté",
     "salle_cle": "pate",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "33175"
    },
    {
     "date": "2026-12-05",
@@ -94,7 +98,8 @@
     "joue": true,
     "salle": "Gymnase Leclerc",
     "salle_cle": null,
-    "commune": "Nogent-sur-Marne"
+    "commune": "Nogent-sur-Marne",
+    "poule_id": "79291"
    },
    {
     "date": "2026-12-05",
@@ -111,7 +116,8 @@
     "joue": true,
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "17539"
    },
    {
     "date": "2026-12-05",
@@ -128,7 +134,8 @@
     "joue": true,
     "salle": "Gymnase Paté",
     "salle_cle": "pate",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "61612"
    },
    {
     "date": "2026-12-05",
@@ -145,7 +152,8 @@
     "joue": true,
     "salle": "Gymnase Joliot-Curie",
     "salle_cle": null,
-    "commune": "Ivry-sur-Seine"
+    "commune": "Ivry-sur-Seine",
+    "poule_id": "68896"
    },
    {
     "date": "2026-12-05",
@@ -162,7 +170,8 @@
     "joue": true,
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "2497"
    },
    {
     "date": "2026-12-06",
@@ -179,7 +188,8 @@
     "joue": true,
     "salle": "Gymnase des Corneilles",
     "salle_cle": "corneilles",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "75911"
    },
    {
     "date": "2026-12-06",
@@ -191,12 +201,13 @@
     "domicile": false,
     "equipe_vga": "VGA Saint-Maur",
     "adversaire": "Sucy Basket",
-    "score_vga": 55,
-    "score_adv": 58,
-    "joue": true,
+    "score_vga": null,
+    "score_adv": null,
+    "joue": false,
     "salle": "Gymnase du Fort",
     "salle_cle": null,
-    "commune": "Sucy-en-Brie"
+    "commune": "Sucy-en-Brie",
+    "poule_id": "76266"
    },
    {
     "date": "2026-12-06",
@@ -213,7 +224,8 @@
     "joue": true,
     "salle": "Gymnase Tony Parker",
     "salle_cle": null,
-    "commune": "Charenton-le-Pont"
+    "commune": "Charenton-le-Pont",
+    "poule_id": "16339"
    },
    {
     "date": "2026-12-06",
@@ -230,7 +242,8 @@
     "joue": true,
     "salle": "Gymnase Paté",
     "salle_cle": "pate",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "98140"
    }
   ]
  },
@@ -255,7 +268,8 @@
     "joue": false,
     "salle": "Gymnase Val de Seine",
     "salle_cle": null,
-    "commune": "Alfortville"
+    "commune": "Alfortville",
+    "poule_id": "59180"
    },
    {
     "date": "2026-12-12",
@@ -272,7 +286,8 @@
     "joue": false,
     "salle": "Gymnase Berthelot",
     "salle_cle": null,
-    "commune": "Vincennes"
+    "commune": "Vincennes",
+    "poule_id": "9288"
    },
    {
     "date": "2026-12-12",
@@ -289,7 +304,8 @@
     "joue": false,
     "salle": "Gymnase des Corneilles",
     "salle_cle": "corneilles",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "23075"
    },
    {
     "date": "2026-12-12",
@@ -306,7 +322,8 @@
     "joue": false,
     "salle": "Gymnase Paté",
     "salle_cle": "pate",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "79291"
    },
    {
     "date": "2026-12-12",
@@ -323,7 +340,8 @@
     "joue": false,
     "salle": "Gymnase Tabanou",
     "salle_cle": null,
-    "commune": "Champigny-sur-Marne"
+    "commune": "Champigny-sur-Marne",
+    "poule_id": "33175"
    },
    {
     "date": "2026-12-12",
@@ -340,7 +358,8 @@
     "joue": false,
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "61612"
    },
    {
     "date": "2026-12-12",
@@ -357,7 +376,8 @@
     "joue": false,
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "68896"
    },
    {
     "date": "2026-12-12",
@@ -374,7 +394,8 @@
     "joue": false,
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "16339"
    },
    {
     "date": "2026-12-13",
@@ -391,7 +412,8 @@
     "joue": false,
     "salle": "Gymnase Lecuirot",
     "salle_cle": null,
-    "commune": "Joinville-le-Pont"
+    "commune": "Joinville-le-Pont",
+    "poule_id": "17539"
    },
    {
     "date": "2026-12-13",
@@ -408,7 +430,8 @@
     "joue": false,
     "salle": "Gymnase Paté",
     "salle_cle": "pate",
-    "commune": "Saint-Maur-des-Fossés"
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "76266"
    },
    {
     "date": "2026-12-13",
@@ -425,7 +448,8 @@
     "joue": false,
     "salle": "Gymnase Saint-Exupéry",
     "salle_cle": null,
-    "commune": "Maisons-Alfort"
+    "commune": "Maisons-Alfort",
+    "poule_id": "2497"
    }
   ]
  },
@@ -449,7 +473,8 @@
    "joue": true,
    "salle": "Gymnase Pierre Brossolette",
    "salle_cle": "brossolette",
-   "commune": "Saint-Maur-des-Fossés"
+   "commune": "Saint-Maur-des-Fossés",
+   "poule_id": "39194"
   },
   {
    "date": "2026-12-05",
@@ -466,7 +491,8 @@
    "joue": true,
    "salle": "Gymnase des Corneilles",
    "salle_cle": "corneilles",
-   "commune": "Saint-Maur-des-Fossés"
+   "commune": "Saint-Maur-des-Fossés",
+   "poule_id": "9288"
   },
   {
    "date": "2026-12-05",
@@ -483,7 +509,8 @@
    "joue": true,
    "salle": "Gymnase Berthelot",
    "salle_cle": null,
-   "commune": "Vincennes"
+   "commune": "Vincennes",
+   "poule_id": "23075"
   },
   {
    "date": "2026-12-05",
@@ -500,7 +527,8 @@
    "joue": true,
    "salle": "Gymnase Paté",
    "salle_cle": "pate",
-   "commune": "Saint-Maur-des-Fossés"
+   "commune": "Saint-Maur-des-Fossés",
+   "poule_id": "33175"
   },
   {
    "date": "2026-12-05",
@@ -517,7 +545,8 @@
    "joue": true,
    "salle": "Gymnase Leclerc",
    "salle_cle": null,
-   "commune": "Nogent-sur-Marne"
+   "commune": "Nogent-sur-Marne",
+   "poule_id": "79291"
   },
   {
    "date": "2026-12-05",
@@ -534,7 +563,8 @@
    "joue": true,
    "salle": "Gymnase Pierre Brossolette",
    "salle_cle": "brossolette",
-   "commune": "Saint-Maur-des-Fossés"
+   "commune": "Saint-Maur-des-Fossés",
+   "poule_id": "17539"
   },
   {
    "date": "2026-12-05",
@@ -551,7 +581,8 @@
    "joue": true,
    "salle": "Gymnase Paté",
    "salle_cle": "pate",
-   "commune": "Saint-Maur-des-Fossés"
+   "commune": "Saint-Maur-des-Fossés",
+   "poule_id": "61612"
   },
   {
    "date": "2026-12-05",
@@ -568,7 +599,8 @@
    "joue": true,
    "salle": "Gymnase Joliot-Curie",
    "salle_cle": null,
-   "commune": "Ivry-sur-Seine"
+   "commune": "Ivry-sur-Seine",
+   "poule_id": "68896"
   },
   {
    "date": "2026-12-05",
@@ -585,7 +617,8 @@
    "joue": true,
    "salle": "Gymnase Pierre Brossolette",
    "salle_cle": "brossolette",
-   "commune": "Saint-Maur-des-Fossés"
+   "commune": "Saint-Maur-des-Fossés",
+   "poule_id": "2497"
   },
   {
    "date": "2026-12-06",
@@ -602,7 +635,8 @@
    "joue": true,
    "salle": "Gymnase des Corneilles",
    "salle_cle": "corneilles",
-   "commune": "Saint-Maur-des-Fossés"
+   "commune": "Saint-Maur-des-Fossés",
+   "poule_id": "75911"
   },
   {
    "date": "2026-12-06",
@@ -614,12 +648,13 @@
    "domicile": false,
    "equipe_vga": "VGA Saint-Maur",
    "adversaire": "Sucy Basket",
-   "score_vga": 55,
-   "score_adv": 58,
-   "joue": true,
+   "score_vga": null,
+   "score_adv": null,
+   "joue": false,
    "salle": "Gymnase du Fort",
    "salle_cle": null,
-   "commune": "Sucy-en-Brie"
+   "commune": "Sucy-en-Brie",
+   "poule_id": "76266"
   },
   {
    "date": "2026-12-06",
@@ -636,7 +671,8 @@
    "joue": true,
    "salle": "Gymnase Tony Parker",
    "salle_cle": null,
-   "commune": "Charenton-le-Pont"
+   "commune": "Charenton-le-Pont",
+   "poule_id": "16339"
   },
   {
    "date": "2026-12-06",
@@ -653,7 +689,1662 @@
    "joue": true,
    "salle": "Gymnase Paté",
    "salle_cle": "pate",
-   "commune": "Saint-Maur-des-Fossés"
+   "commune": "Saint-Maur-des-Fossés",
+   "poule_id": "98140"
   }
- ]
+ ],
+ "classements": {
+  "39194": {
+   "nom": "Seniors masculins · Régionale 2",
+   "journee": 9,
+   "lignes": [
+    {
+     "engagement": "Bonneuil Basket",
+     "nom": "BONNEUIL BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 18,
+     "joues": 9,
+     "gagnes": 9,
+     "perdus": 0,
+     "marques": 675,
+     "encaisses": 513,
+     "difference": 162,
+     "tendance": 2
+    },
+    {
+     "engagement": "Villiers Basket",
+     "nom": "VILLIERS BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 18,
+     "joues": 9,
+     "gagnes": 9,
+     "perdus": 0,
+     "marques": 567,
+     "encaisses": 504,
+     "difference": 63,
+     "tendance": 1
+    },
+    {
+     "engagement": "Alfortville Basket",
+     "nom": "ALFORTVILLE BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 18,
+     "joues": 9,
+     "gagnes": 9,
+     "perdus": 0,
+     "marques": 432,
+     "encaisses": 531,
+     "difference": -99,
+     "tendance": -1
+    },
+    {
+     "engagement": "VGA Saint-Maur 2",
+     "nom": "VGA SAINT-MAUR 2",
+     "vga": true,
+     "position": 4,
+     "points": 15,
+     "joues": 9,
+     "gagnes": 6,
+     "perdus": 3,
+     "marques": 522,
+     "encaisses": 393,
+     "difference": 129,
+     "tendance": 0
+    },
+    {
+     "engagement": "Fontenay-sous-Bois Basket",
+     "nom": "FONTENAY-SOUS-BOIS BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 15,
+     "joues": 9,
+     "gagnes": 6,
+     "perdus": 3,
+     "marques": 414,
+     "encaisses": 501,
+     "difference": -87,
+     "tendance": 0
+    },
+    {
+     "engagement": "Champigny Basket",
+     "nom": "CHAMPIGNY BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 12,
+     "joues": 9,
+     "gagnes": 3,
+     "perdus": 6,
+     "marques": 423,
+     "encaisses": 453,
+     "difference": -30,
+     "tendance": -1
+    },
+    {
+     "engagement": "Vitry Basket",
+     "nom": "VITRY BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 12,
+     "joues": 9,
+     "gagnes": 3,
+     "perdus": 6,
+     "marques": 585,
+     "encaisses": 642,
+     "difference": -57,
+     "tendance": 2
+    },
+    {
+     "engagement": "Joinville Basket",
+     "nom": "JOINVILLE BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 9,
+     "joues": 9,
+     "gagnes": 0,
+     "perdus": 9,
+     "marques": 468,
+     "encaisses": 378,
+     "difference": 90,
+     "tendance": 1
+    }
+   ]
+  },
+  "9288": {
+   "nom": "U9 mixte · Plateau départemental",
+   "journee": 5,
+   "lignes": [
+    {
+     "engagement": "Le Perreux Basket",
+     "nom": "LE PERREUX BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 10,
+     "joues": 5,
+     "gagnes": 5,
+     "perdus": 0,
+     "marques": 345,
+     "encaisses": 285,
+     "difference": 60,
+     "tendance": 0
+    },
+    {
+     "engagement": "Villejuif Basket",
+     "nom": "VILLEJUIF BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 9,
+     "joues": 5,
+     "gagnes": 4,
+     "perdus": 1,
+     "marques": 300,
+     "encaisses": 353,
+     "difference": -53,
+     "tendance": -1
+    },
+    {
+     "engagement": "Alfortville Basket",
+     "nom": "ALFORTVILLE BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 8,
+     "joues": 5,
+     "gagnes": 3,
+     "perdus": 2,
+     "marques": 280,
+     "encaisses": 246,
+     "difference": 34,
+     "tendance": 0
+    },
+    {
+     "engagement": "Bonneuil Basket",
+     "nom": "BONNEUIL BASKET",
+     "vga": false,
+     "position": 4,
+     "points": 8,
+     "joues": 5,
+     "gagnes": 3,
+     "perdus": 2,
+     "marques": 345,
+     "encaisses": 316,
+     "difference": 29,
+     "tendance": 0
+    },
+    {
+     "engagement": "VGA Saint-Maur",
+     "nom": "VGA SAINT-MAUR",
+     "vga": true,
+     "position": 5,
+     "points": 8,
+     "joues": 5,
+     "gagnes": 3,
+     "perdus": 2,
+     "marques": 330,
+     "encaisses": 336,
+     "difference": -6,
+     "tendance": 2
+    },
+    {
+     "engagement": "Vitry Basket",
+     "nom": "VITRY BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 8,
+     "joues": 5,
+     "gagnes": 3,
+     "perdus": 2,
+     "marques": 315,
+     "encaisses": 381,
+     "difference": -66,
+     "tendance": 1
+    },
+    {
+     "engagement": "Villiers Basket",
+     "nom": "VILLIERS BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 6,
+     "joues": 5,
+     "gagnes": 1,
+     "perdus": 4,
+     "marques": 350,
+     "encaisses": 312,
+     "difference": 38,
+     "tendance": 1
+    },
+    {
+     "engagement": "Ivry Basket",
+     "nom": "IVRY BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 5,
+     "joues": 5,
+     "gagnes": 0,
+     "perdus": 5,
+     "marques": 315,
+     "encaisses": 305,
+     "difference": 10,
+     "tendance": 2
+    }
+   ]
+  },
+  "23075": {
+   "nom": "U11 féminines · Départementale 1",
+   "journee": 7,
+   "lignes": [
+    {
+     "engagement": "Fontenay-sous-Bois Basket",
+     "nom": "FONTENAY-SOUS-BOIS BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 14,
+     "joues": 7,
+     "gagnes": 7,
+     "perdus": 0,
+     "marques": 469,
+     "encaisses": 483,
+     "difference": -14,
+     "tendance": 0
+    },
+    {
+     "engagement": "Joinville Basket",
+     "nom": "JOINVILLE BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 14,
+     "joues": 7,
+     "gagnes": 7,
+     "perdus": 0,
+     "marques": 378,
+     "encaisses": 399,
+     "difference": -21,
+     "tendance": 1
+    },
+    {
+     "engagement": "VGA Saint-Maur",
+     "nom": "VGA SAINT-MAUR",
+     "vga": true,
+     "position": 3,
+     "points": 14,
+     "joues": 7,
+     "gagnes": 7,
+     "perdus": 0,
+     "marques": 441,
+     "encaisses": 483,
+     "difference": -42,
+     "tendance": 0
+    },
+    {
+     "engagement": "Vincennes Basket",
+     "nom": "VINCENNES BASKET",
+     "vga": false,
+     "position": 4,
+     "points": 14,
+     "joues": 7,
+     "gagnes": 7,
+     "perdus": 0,
+     "marques": 329,
+     "encaisses": 378,
+     "difference": -49,
+     "tendance": 0
+    },
+    {
+     "engagement": "Sucy Basket",
+     "nom": "SUCY BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 13,
+     "joues": 7,
+     "gagnes": 6,
+     "perdus": 1,
+     "marques": 511,
+     "encaisses": 533,
+     "difference": -22,
+     "tendance": -1
+    },
+    {
+     "engagement": "Charenton Basket",
+     "nom": "CHARENTON BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 11,
+     "joues": 7,
+     "gagnes": 4,
+     "perdus": 3,
+     "marques": 455,
+     "encaisses": 472,
+     "difference": -17,
+     "tendance": 2
+    },
+    {
+     "engagement": "Maisons-Alfort Basket",
+     "nom": "MAISONS-ALFORT BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 8,
+     "joues": 7,
+     "gagnes": 1,
+     "perdus": 6,
+     "marques": 525,
+     "encaisses": 496,
+     "difference": 29,
+     "tendance": 1
+    },
+    {
+     "engagement": "Créteil Basket",
+     "nom": "CRÉTEIL BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 8,
+     "joues": 7,
+     "gagnes": 1,
+     "perdus": 6,
+     "marques": 322,
+     "encaisses": 398,
+     "difference": -76,
+     "tendance": 0
+    }
+   ]
+  },
+  "33175": {
+   "nom": "U13 féminines · Régionale 1",
+   "journee": 7,
+   "lignes": [
+    {
+     "engagement": "Ivry Basket",
+     "nom": "IVRY BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 13,
+     "joues": 7,
+     "gagnes": 6,
+     "perdus": 1,
+     "marques": 525,
+     "encaisses": 449,
+     "difference": 76,
+     "tendance": 1
+    },
+    {
+     "engagement": "Créteil Basket",
+     "nom": "CRÉTEIL BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 13,
+     "joues": 7,
+     "gagnes": 6,
+     "perdus": 1,
+     "marques": 504,
+     "encaisses": 498,
+     "difference": 6,
+     "tendance": 2
+    },
+    {
+     "engagement": "Charenton Basket",
+     "nom": "CHARENTON BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 12,
+     "joues": 7,
+     "gagnes": 5,
+     "perdus": 2,
+     "marques": 462,
+     "encaisses": 541,
+     "difference": -79,
+     "tendance": -1
+    },
+    {
+     "engagement": "VGA Saint-Maur",
+     "nom": "VGA SAINT-MAUR",
+     "vga": true,
+     "position": 4,
+     "points": 11,
+     "joues": 7,
+     "gagnes": 4,
+     "perdus": 3,
+     "marques": 511,
+     "encaisses": 430,
+     "difference": 81,
+     "tendance": 0
+    },
+    {
+     "engagement": "Villiers Basket",
+     "nom": "VILLIERS BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 11,
+     "joues": 7,
+     "gagnes": 4,
+     "perdus": 3,
+     "marques": 469,
+     "encaisses": 451,
+     "difference": 18,
+     "tendance": 0
+    },
+    {
+     "engagement": "Sucy Basket",
+     "nom": "SUCY BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 10,
+     "joues": 7,
+     "gagnes": 3,
+     "perdus": 4,
+     "marques": 315,
+     "encaisses": 319,
+     "difference": -4,
+     "tendance": 1
+    },
+    {
+     "engagement": "Vincennes Basket",
+     "nom": "VINCENNES BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 9,
+     "joues": 7,
+     "gagnes": 2,
+     "perdus": 5,
+     "marques": 329,
+     "encaisses": 271,
+     "difference": 58,
+     "tendance": -1
+    },
+    {
+     "engagement": "Vitry Basket",
+     "nom": "VITRY BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 9,
+     "joues": 7,
+     "gagnes": 2,
+     "perdus": 5,
+     "marques": 364,
+     "encaisses": 418,
+     "difference": -54,
+     "tendance": 0
+    }
+   ]
+  },
+  "79291": {
+   "nom": "U13 masculins · Départementale 1",
+   "journee": 7,
+   "lignes": [
+    {
+     "engagement": "Nogent Basket",
+     "nom": "NOGENT BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 13,
+     "joues": 7,
+     "gagnes": 6,
+     "perdus": 1,
+     "marques": 322,
+     "encaisses": 239,
+     "difference": 83,
+     "tendance": 2
+    },
+    {
+     "engagement": "VGA Saint-Maur 1",
+     "nom": "VGA SAINT-MAUR 1",
+     "vga": true,
+     "position": 2,
+     "points": 13,
+     "joues": 7,
+     "gagnes": 6,
+     "perdus": 1,
+     "marques": 336,
+     "encaisses": 316,
+     "difference": 20,
+     "tendance": 0
+    },
+    {
+     "engagement": "Joinville Basket",
+     "nom": "JOINVILLE BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 12,
+     "joues": 7,
+     "gagnes": 5,
+     "perdus": 2,
+     "marques": 448,
+     "encaisses": 331,
+     "difference": 117,
+     "tendance": -1
+    },
+    {
+     "engagement": "Le Perreux Basket",
+     "nom": "LE PERREUX BASKET",
+     "vga": false,
+     "position": 4,
+     "points": 9,
+     "joues": 7,
+     "gagnes": 2,
+     "perdus": 5,
+     "marques": 434,
+     "encaisses": 362,
+     "difference": 72,
+     "tendance": -1
+    },
+    {
+     "engagement": "Villiers Basket",
+     "nom": "VILLIERS BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 9,
+     "joues": 7,
+     "gagnes": 2,
+     "perdus": 5,
+     "marques": 336,
+     "encaisses": 313,
+     "difference": 23,
+     "tendance": 0
+    },
+    {
+     "engagement": "Charenton Basket",
+     "nom": "CHARENTON BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 8,
+     "joues": 7,
+     "gagnes": 1,
+     "perdus": 6,
+     "marques": 504,
+     "encaisses": 461,
+     "difference": 43,
+     "tendance": 0
+    },
+    {
+     "engagement": "Bonneuil Basket",
+     "nom": "BONNEUIL BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 8,
+     "joues": 7,
+     "gagnes": 1,
+     "perdus": 6,
+     "marques": 357,
+     "encaisses": 370,
+     "difference": -13,
+     "tendance": 2
+    },
+    {
+     "engagement": "Vincennes Basket",
+     "nom": "VINCENNES BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 7,
+     "joues": 7,
+     "gagnes": 0,
+     "perdus": 7,
+     "marques": 336,
+     "encaisses": 259,
+     "difference": 77,
+     "tendance": 0
+    }
+   ]
+  },
+  "17539": {
+   "nom": "U15 masculins · Régionale 2",
+   "journee": 8,
+   "lignes": [
+    {
+     "engagement": "Nogent Basket",
+     "nom": "NOGENT BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 16,
+     "joues": 8,
+     "gagnes": 8,
+     "perdus": 0,
+     "marques": 592,
+     "encaisses": 440,
+     "difference": 152,
+     "tendance": -1
+    },
+    {
+     "engagement": "Ivry Basket",
+     "nom": "IVRY BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 16,
+     "joues": 8,
+     "gagnes": 8,
+     "perdus": 0,
+     "marques": 448,
+     "encaisses": 328,
+     "difference": 120,
+     "tendance": 0
+    },
+    {
+     "engagement": "Créteil Basket",
+     "nom": "CRÉTEIL BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 16,
+     "joues": 8,
+     "gagnes": 8,
+     "perdus": 0,
+     "marques": 432,
+     "encaisses": 440,
+     "difference": -8,
+     "tendance": 1
+    },
+    {
+     "engagement": "VGA Saint-Maur",
+     "nom": "VGA SAINT-MAUR",
+     "vga": true,
+     "position": 4,
+     "points": 15,
+     "joues": 8,
+     "gagnes": 7,
+     "perdus": 1,
+     "marques": 568,
+     "encaisses": 600,
+     "difference": -32,
+     "tendance": -1
+    },
+    {
+     "engagement": "Alfortville Basket",
+     "nom": "ALFORTVILLE BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 12,
+     "joues": 8,
+     "gagnes": 4,
+     "perdus": 4,
+     "marques": 488,
+     "encaisses": 456,
+     "difference": 32,
+     "tendance": 2
+    },
+    {
+     "engagement": "Maisons-Alfort Basket",
+     "nom": "MAISONS-ALFORT BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 11,
+     "joues": 8,
+     "gagnes": 3,
+     "perdus": 5,
+     "marques": 600,
+     "encaisses": 728,
+     "difference": -128,
+     "tendance": 2
+    },
+    {
+     "engagement": "Fontenay-sous-Bois Basket",
+     "nom": "FONTENAY-SOUS-BOIS BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 10,
+     "joues": 8,
+     "gagnes": 2,
+     "perdus": 6,
+     "marques": 488,
+     "encaisses": 384,
+     "difference": 104,
+     "tendance": 1
+    },
+    {
+     "engagement": "Le Perreux Basket",
+     "nom": "LE PERREUX BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 9,
+     "joues": 8,
+     "gagnes": 1,
+     "perdus": 7,
+     "marques": 536,
+     "encaisses": 656,
+     "difference": -120,
+     "tendance": 2
+    }
+   ]
+  },
+  "61612": {
+   "nom": "U15 féminines · Départementale 1",
+   "journee": 8,
+   "lignes": [
+    {
+     "engagement": "Joinville Basket",
+     "nom": "JOINVILLE BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 15,
+     "joues": 8,
+     "gagnes": 7,
+     "perdus": 1,
+     "marques": 424,
+     "encaisses": 328,
+     "difference": 96,
+     "tendance": -1
+    },
+    {
+     "engagement": "Champigny Basket",
+     "nom": "CHAMPIGNY BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 13,
+     "joues": 8,
+     "gagnes": 5,
+     "perdus": 3,
+     "marques": 600,
+     "encaisses": 560,
+     "difference": 40,
+     "tendance": 0
+    },
+    {
+     "engagement": "Bonneuil Basket",
+     "nom": "BONNEUIL BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 13,
+     "joues": 8,
+     "gagnes": 5,
+     "perdus": 3,
+     "marques": 408,
+     "encaisses": 400,
+     "difference": 8,
+     "tendance": 1
+    },
+    {
+     "engagement": "Maisons-Alfort Basket",
+     "nom": "MAISONS-ALFORT BASKET",
+     "vga": false,
+     "position": 4,
+     "points": 13,
+     "joues": 8,
+     "gagnes": 5,
+     "perdus": 3,
+     "marques": 472,
+     "encaisses": 544,
+     "difference": -72,
+     "tendance": -1
+    },
+    {
+     "engagement": "Créteil Basket",
+     "nom": "CRÉTEIL BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 11,
+     "joues": 8,
+     "gagnes": 3,
+     "perdus": 5,
+     "marques": 480,
+     "encaisses": 416,
+     "difference": 64,
+     "tendance": 1
+    },
+    {
+     "engagement": "Vitry Basket",
+     "nom": "VITRY BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 9,
+     "joues": 8,
+     "gagnes": 1,
+     "perdus": 7,
+     "marques": 416,
+     "encaisses": 344,
+     "difference": 72,
+     "tendance": 1
+    },
+    {
+     "engagement": "VGA Saint-Maur",
+     "nom": "VGA SAINT-MAUR",
+     "vga": true,
+     "position": 7,
+     "points": 8,
+     "joues": 8,
+     "gagnes": 0,
+     "perdus": 8,
+     "marques": 560,
+     "encaisses": 536,
+     "difference": 24,
+     "tendance": -1
+    },
+    {
+     "engagement": "Fontenay-sous-Bois Basket",
+     "nom": "FONTENAY-SOUS-BOIS BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 8,
+     "joues": 8,
+     "gagnes": 0,
+     "perdus": 8,
+     "marques": 480,
+     "encaisses": 624,
+     "difference": -144,
+     "tendance": 1
+    }
+   ]
+  },
+  "68896": {
+   "nom": "U18 masculins · Régionale 1",
+   "journee": 8,
+   "lignes": [
+    {
+     "engagement": "Fontenay-sous-Bois Basket",
+     "nom": "FONTENAY-SOUS-BOIS BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 15,
+     "joues": 8,
+     "gagnes": 7,
+     "perdus": 1,
+     "marques": 560,
+     "encaisses": 576,
+     "difference": -16,
+     "tendance": 2
+    },
+    {
+     "engagement": "VGA Saint-Maur",
+     "nom": "VGA SAINT-MAUR",
+     "vga": true,
+     "position": 2,
+     "points": 15,
+     "joues": 8,
+     "gagnes": 7,
+     "perdus": 1,
+     "marques": 456,
+     "encaisses": 496,
+     "difference": -40,
+     "tendance": -1
+    },
+    {
+     "engagement": "Maisons-Alfort Basket",
+     "nom": "MAISONS-ALFORT BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 15,
+     "joues": 8,
+     "gagnes": 7,
+     "perdus": 1,
+     "marques": 528,
+     "encaisses": 616,
+     "difference": -88,
+     "tendance": 1
+    },
+    {
+     "engagement": "Joinville Basket",
+     "nom": "JOINVILLE BASKET",
+     "vga": false,
+     "position": 4,
+     "points": 13,
+     "joues": 8,
+     "gagnes": 5,
+     "perdus": 3,
+     "marques": 392,
+     "encaisses": 400,
+     "difference": -8,
+     "tendance": 1
+    },
+    {
+     "engagement": "Charenton Basket",
+     "nom": "CHARENTON BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 10,
+     "joues": 8,
+     "gagnes": 2,
+     "perdus": 6,
+     "marques": 392,
+     "encaisses": 288,
+     "difference": 104,
+     "tendance": 1
+    },
+    {
+     "engagement": "Champigny Basket",
+     "nom": "CHAMPIGNY BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 10,
+     "joues": 8,
+     "gagnes": 2,
+     "perdus": 6,
+     "marques": 512,
+     "encaisses": 616,
+     "difference": -104,
+     "tendance": -1
+    },
+    {
+     "engagement": "Vincennes Basket",
+     "nom": "VINCENNES BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 10,
+     "joues": 8,
+     "gagnes": 2,
+     "perdus": 6,
+     "marques": 504,
+     "encaisses": 624,
+     "difference": -120,
+     "tendance": -1
+    },
+    {
+     "engagement": "Ivry Basket",
+     "nom": "IVRY BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 9,
+     "joues": 8,
+     "gagnes": 1,
+     "perdus": 7,
+     "marques": 544,
+     "encaisses": 488,
+     "difference": 56,
+     "tendance": 1
+    }
+   ]
+  },
+  "2497": {
+   "nom": "Seniors féminines · Pré-Nationale",
+   "journee": 9,
+   "lignes": [
+    {
+     "engagement": "Sucy Basket",
+     "nom": "SUCY BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 18,
+     "joues": 9,
+     "gagnes": 9,
+     "perdus": 0,
+     "marques": 639,
+     "encaisses": 720,
+     "difference": -81,
+     "tendance": 1
+    },
+    {
+     "engagement": "Villejuif Basket",
+     "nom": "VILLEJUIF BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 17,
+     "joues": 9,
+     "gagnes": 8,
+     "perdus": 1,
+     "marques": 441,
+     "encaisses": 431,
+     "difference": 10,
+     "tendance": -1
+    },
+    {
+     "engagement": "Joinville Basket",
+     "nom": "JOINVILLE BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 17,
+     "joues": 9,
+     "gagnes": 8,
+     "perdus": 1,
+     "marques": 522,
+     "encaisses": 593,
+     "difference": -71,
+     "tendance": 2
+    },
+    {
+     "engagement": "Vitry Basket",
+     "nom": "VITRY BASKET",
+     "vga": false,
+     "position": 4,
+     "points": 14,
+     "joues": 9,
+     "gagnes": 5,
+     "perdus": 4,
+     "marques": 657,
+     "encaisses": 644,
+     "difference": 13,
+     "tendance": 1
+    },
+    {
+     "engagement": "VGA Saint-Maur",
+     "nom": "VGA SAINT-MAUR",
+     "vga": true,
+     "position": 5,
+     "points": 13,
+     "joues": 9,
+     "gagnes": 4,
+     "perdus": 5,
+     "marques": 558,
+     "encaisses": 544,
+     "difference": 14,
+     "tendance": 1
+    },
+    {
+     "engagement": "Bonneuil Basket",
+     "nom": "BONNEUIL BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 11,
+     "joues": 9,
+     "gagnes": 2,
+     "perdus": 7,
+     "marques": 549,
+     "encaisses": 578,
+     "difference": -29,
+     "tendance": 1
+    },
+    {
+     "engagement": "Le Perreux Basket",
+     "nom": "LE PERREUX BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 11,
+     "joues": 9,
+     "gagnes": 2,
+     "perdus": 7,
+     "marques": 414,
+     "encaisses": 560,
+     "difference": -146,
+     "tendance": -1
+    },
+    {
+     "engagement": "Alfortville Basket",
+     "nom": "ALFORTVILLE BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 9,
+     "joues": 9,
+     "gagnes": 0,
+     "perdus": 9,
+     "marques": 648,
+     "encaisses": 675,
+     "difference": -27,
+     "tendance": -1
+    }
+   ]
+  },
+  "75911": {
+   "nom": "U11 masculins · Départementale 2",
+   "journee": 7,
+   "lignes": [
+    {
+     "engagement": "Charenton Basket",
+     "nom": "CHARENTON BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 14,
+     "joues": 7,
+     "gagnes": 7,
+     "perdus": 0,
+     "marques": 434,
+     "encaisses": 301,
+     "difference": 133,
+     "tendance": 0
+    },
+    {
+     "engagement": "Nogent Basket",
+     "nom": "NOGENT BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 14,
+     "joues": 7,
+     "gagnes": 7,
+     "perdus": 0,
+     "marques": 427,
+     "encaisses": 413,
+     "difference": 14,
+     "tendance": 2
+    },
+    {
+     "engagement": "Ivry Basket",
+     "nom": "IVRY BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 14,
+     "joues": 7,
+     "gagnes": 7,
+     "perdus": 0,
+     "marques": 427,
+     "encaisses": 504,
+     "difference": -77,
+     "tendance": -1
+    },
+    {
+     "engagement": "VGA Saint-Maur 2",
+     "nom": "VGA SAINT-MAUR 2",
+     "vga": true,
+     "position": 4,
+     "points": 10,
+     "joues": 7,
+     "gagnes": 3,
+     "perdus": 4,
+     "marques": 357,
+     "encaisses": 312,
+     "difference": 45,
+     "tendance": 1
+    },
+    {
+     "engagement": "Alfortville Basket",
+     "nom": "ALFORTVILLE BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 10,
+     "joues": 7,
+     "gagnes": 3,
+     "perdus": 4,
+     "marques": 469,
+     "encaisses": 424,
+     "difference": 45,
+     "tendance": 0
+    },
+    {
+     "engagement": "Fontenay-sous-Bois Basket",
+     "nom": "FONTENAY-SOUS-BOIS BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 10,
+     "joues": 7,
+     "gagnes": 3,
+     "perdus": 4,
+     "marques": 469,
+     "encaisses": 480,
+     "difference": -11,
+     "tendance": -1
+    },
+    {
+     "engagement": "Vitry Basket",
+     "nom": "VITRY BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 8,
+     "joues": 7,
+     "gagnes": 1,
+     "perdus": 6,
+     "marques": 413,
+     "encaisses": 398,
+     "difference": 15,
+     "tendance": 0
+    },
+    {
+     "engagement": "Maisons-Alfort Basket",
+     "nom": "MAISONS-ALFORT BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 7,
+     "joues": 7,
+     "gagnes": 0,
+     "perdus": 7,
+     "marques": 483,
+     "encaisses": 427,
+     "difference": 56,
+     "tendance": 1
+    }
+   ]
+  },
+  "76266": {
+   "nom": "U18 féminines · Départementale 1",
+   "journee": 6,
+   "lignes": [
+    {
+     "engagement": "Champigny Basket",
+     "nom": "CHAMPIGNY BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 12,
+     "joues": 6,
+     "gagnes": 6,
+     "perdus": 0,
+     "marques": 312,
+     "encaisses": 228,
+     "difference": 84,
+     "tendance": -1
+    },
+    {
+     "engagement": "Créteil Basket",
+     "nom": "CRÉTEIL BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 11,
+     "joues": 6,
+     "gagnes": 5,
+     "perdus": 1,
+     "marques": 348,
+     "encaisses": 338,
+     "difference": 10,
+     "tendance": 0
+    },
+    {
+     "engagement": "Alfortville Basket",
+     "nom": "ALFORTVILLE BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 9,
+     "joues": 6,
+     "gagnes": 3,
+     "perdus": 3,
+     "marques": 330,
+     "encaisses": 318,
+     "difference": 12,
+     "tendance": 0
+    },
+    {
+     "engagement": "Maisons-Alfort Basket",
+     "nom": "MAISONS-ALFORT BASKET",
+     "vga": false,
+     "position": 4,
+     "points": 9,
+     "joues": 6,
+     "gagnes": 3,
+     "perdus": 3,
+     "marques": 300,
+     "encaisses": 336,
+     "difference": -36,
+     "tendance": 1
+    },
+    {
+     "engagement": "Sucy Basket",
+     "nom": "SUCY BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 7,
+     "joues": 6,
+     "gagnes": 1,
+     "perdus": 5,
+     "marques": 450,
+     "encaisses": 460,
+     "difference": -10,
+     "tendance": -1
+    },
+    {
+     "engagement": "VGA Saint-Maur",
+     "nom": "VGA SAINT-MAUR",
+     "vga": true,
+     "position": 6,
+     "points": 7,
+     "joues": 6,
+     "gagnes": 1,
+     "perdus": 5,
+     "marques": 318,
+     "encaisses": 412,
+     "difference": -94,
+     "tendance": 0
+    },
+    {
+     "engagement": "Fontenay-sous-Bois Basket",
+     "nom": "FONTENAY-SOUS-BOIS BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 7,
+     "joues": 6,
+     "gagnes": 1,
+     "perdus": 5,
+     "marques": 408,
+     "encaisses": 514,
+     "difference": -106,
+     "tendance": 1
+    },
+    {
+     "engagement": "Bonneuil Basket",
+     "nom": "BONNEUIL BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 6,
+     "joues": 6,
+     "gagnes": 0,
+     "perdus": 6,
+     "marques": 342,
+     "encaisses": 444,
+     "difference": -102,
+     "tendance": 0
+    }
+   ]
+  },
+  "16339": {
+   "nom": "Seniors masculins · Nationale 3",
+   "journee": 10,
+   "lignes": [
+    {
+     "engagement": "Créteil Basket",
+     "nom": "CRÉTEIL BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 20,
+     "joues": 10,
+     "gagnes": 10,
+     "perdus": 0,
+     "marques": 710,
+     "encaisses": 820,
+     "difference": -110,
+     "tendance": 1
+    },
+    {
+     "engagement": "Vitry Basket",
+     "nom": "VITRY BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 19,
+     "joues": 10,
+     "gagnes": 9,
+     "perdus": 1,
+     "marques": 600,
+     "encaisses": 638,
+     "difference": -38,
+     "tendance": 1
+    },
+    {
+     "engagement": "Vincennes Basket",
+     "nom": "VINCENNES BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 18,
+     "joues": 10,
+     "gagnes": 8,
+     "perdus": 2,
+     "marques": 740,
+     "encaisses": 726,
+     "difference": 14,
+     "tendance": -1
+    },
+    {
+     "engagement": "Sucy Basket",
+     "nom": "SUCY BASKET",
+     "vga": false,
+     "position": 4,
+     "points": 15,
+     "joues": 10,
+     "gagnes": 5,
+     "perdus": 5,
+     "marques": 470,
+     "encaisses": 400,
+     "difference": 70,
+     "tendance": -1
+    },
+    {
+     "engagement": "VGA Saint-Maur 1",
+     "nom": "VGA SAINT-MAUR 1",
+     "vga": true,
+     "position": 5,
+     "points": 14,
+     "joues": 10,
+     "gagnes": 4,
+     "perdus": 6,
+     "marques": 530,
+     "encaisses": 398,
+     "difference": 132,
+     "tendance": 0
+    },
+    {
+     "engagement": "Maisons-Alfort Basket",
+     "nom": "MAISONS-ALFORT BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 14,
+     "joues": 10,
+     "gagnes": 4,
+     "perdus": 6,
+     "marques": 570,
+     "encaisses": 468,
+     "difference": 102,
+     "tendance": 1
+    },
+    {
+     "engagement": "Nogent Basket",
+     "nom": "NOGENT BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 12,
+     "joues": 10,
+     "gagnes": 2,
+     "perdus": 8,
+     "marques": 710,
+     "encaisses": 714,
+     "difference": -4,
+     "tendance": 0
+    },
+    {
+     "engagement": "Charenton Basket",
+     "nom": "CHARENTON BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 12,
+     "joues": 10,
+     "gagnes": 2,
+     "perdus": 8,
+     "marques": 530,
+     "encaisses": 644,
+     "difference": -114,
+     "tendance": 1
+    }
+   ]
+  },
+  "98140": {
+   "nom": "U21 masculins · Régionale",
+   "journee": 6,
+   "lignes": [
+    {
+     "engagement": "Bonneuil Basket",
+     "nom": "BONNEUIL BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 10,
+     "joues": 6,
+     "gagnes": 4,
+     "perdus": 2,
+     "marques": 414,
+     "encaisses": 352,
+     "difference": 62,
+     "tendance": -1
+    },
+    {
+     "engagement": "VGA Saint-Maur",
+     "nom": "VGA SAINT-MAUR",
+     "vga": true,
+     "position": 2,
+     "points": 8,
+     "joues": 6,
+     "gagnes": 2,
+     "perdus": 4,
+     "marques": 384,
+     "encaisses": 326,
+     "difference": 58,
+     "tendance": -1
+    },
+    {
+     "engagement": "Joinville Basket",
+     "nom": "JOINVILLE BASKET",
+     "vga": false,
+     "position": 3,
+     "points": 8,
+     "joues": 6,
+     "gagnes": 2,
+     "perdus": 4,
+     "marques": 390,
+     "encaisses": 362,
+     "difference": 28,
+     "tendance": 0
+    },
+    {
+     "engagement": "Champigny Basket",
+     "nom": "CHAMPIGNY BASKET",
+     "vga": false,
+     "position": 4,
+     "points": 8,
+     "joues": 6,
+     "gagnes": 2,
+     "perdus": 4,
+     "marques": 354,
+     "encaisses": 368,
+     "difference": -14,
+     "tendance": 0
+    },
+    {
+     "engagement": "Ivry Basket",
+     "nom": "IVRY BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 7,
+     "joues": 6,
+     "gagnes": 1,
+     "perdus": 5,
+     "marques": 318,
+     "encaisses": 250,
+     "difference": 68,
+     "tendance": 1
+    },
+    {
+     "engagement": "Charenton Basket",
+     "nom": "CHARENTON BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 7,
+     "joues": 6,
+     "gagnes": 1,
+     "perdus": 5,
+     "marques": 450,
+     "encaisses": 394,
+     "difference": 56,
+     "tendance": 1
+    },
+    {
+     "engagement": "Le Perreux Basket",
+     "nom": "LE PERREUX BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 7,
+     "joues": 6,
+     "gagnes": 1,
+     "perdus": 5,
+     "marques": 306,
+     "encaisses": 406,
+     "difference": -100,
+     "tendance": 0
+    },
+    {
+     "engagement": "Villiers Basket",
+     "nom": "VILLIERS BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 6,
+     "joues": 6,
+     "gagnes": 0,
+     "perdus": 6,
+     "marques": 366,
+     "encaisses": 432,
+     "difference": -66,
+     "tendance": 1
+    }
+   ]
+  },
+  "59180": {
+   "nom": "Seniors féminines · Régionale 2",
+   "journee": 10,
+   "lignes": [
+    {
+     "engagement": "Créteil Basket",
+     "nom": "CRÉTEIL BASKET",
+     "vga": false,
+     "position": 1,
+     "points": 20,
+     "joues": 10,
+     "gagnes": 10,
+     "perdus": 0,
+     "marques": 490,
+     "encaisses": 420,
+     "difference": 70,
+     "tendance": 0
+    },
+    {
+     "engagement": "Maisons-Alfort Basket",
+     "nom": "MAISONS-ALFORT BASKET",
+     "vga": false,
+     "position": 2,
+     "points": 20,
+     "joues": 10,
+     "gagnes": 10,
+     "perdus": 0,
+     "marques": 680,
+     "encaisses": 770,
+     "difference": -90,
+     "tendance": 0
+    },
+    {
+     "engagement": "VGA Saint-Maur 2",
+     "nom": "VGA SAINT-MAUR 2",
+     "vga": true,
+     "position": 3,
+     "points": 18,
+     "joues": 10,
+     "gagnes": 8,
+     "perdus": 2,
+     "marques": 710,
+     "encaisses": 816,
+     "difference": -106,
+     "tendance": -1
+    },
+    {
+     "engagement": "Alfortville Basket",
+     "nom": "ALFORTVILLE BASKET",
+     "vga": false,
+     "position": 4,
+     "points": 16,
+     "joues": 10,
+     "gagnes": 6,
+     "perdus": 4,
+     "marques": 610,
+     "encaisses": 542,
+     "difference": 68,
+     "tendance": 1
+    },
+    {
+     "engagement": "Joinville Basket",
+     "nom": "JOINVILLE BASKET",
+     "vga": false,
+     "position": 5,
+     "points": 15,
+     "joues": 10,
+     "gagnes": 5,
+     "perdus": 5,
+     "marques": 460,
+     "encaisses": 570,
+     "difference": -110,
+     "tendance": 1
+    },
+    {
+     "engagement": "Fontenay-sous-Bois Basket",
+     "nom": "FONTENAY-SOUS-BOIS BASKET",
+     "vga": false,
+     "position": 6,
+     "points": 13,
+     "joues": 10,
+     "gagnes": 3,
+     "perdus": 7,
+     "marques": 520,
+     "encaisses": 486,
+     "difference": 34,
+     "tendance": -1
+    },
+    {
+     "engagement": "Ivry Basket",
+     "nom": "IVRY BASKET",
+     "vga": false,
+     "position": 7,
+     "points": 13,
+     "joues": 10,
+     "gagnes": 3,
+     "perdus": 7,
+     "marques": 710,
+     "encaisses": 856,
+     "difference": -146,
+     "tendance": 1
+    },
+    {
+     "engagement": "Villejuif Basket",
+     "nom": "VILLEJUIF BASKET",
+     "vga": false,
+     "position": 8,
+     "points": 12,
+     "joues": 10,
+     "gagnes": 2,
+     "perdus": 8,
+     "marques": 450,
+     "encaisses": 344,
+     "difference": 106,
+     "tendance": 0
+    }
+   ]
+  }
+ }
 }

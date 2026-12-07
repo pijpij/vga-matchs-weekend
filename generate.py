@@ -164,7 +164,7 @@ def fetch_weekend(base, token, cid, fri, sun):
     ]}
     fields = ["id", "date_rencontre", "horaire", "nomEquipe1", "nomEquipe2", "numeroJournee",
               "resultatEquipe1", "resultatEquipe2", "joue", "url_competition",
-              "competitionId.nom", "idPoule.nom", "idOrganismeEquipe1.id", "idOrganismeEquipe2.id",
+              "competitionId.nom", "idPoule.id", "idPoule.nom", "idOrganismeEquipe1.id", "idOrganismeEquipe2.id",
               "salle.libelle", "salle.commune.libelle"]
     rows = items(base, token, "ffbbserver_rencontres", filter=flt, fields=fields,
                  limit="300", sort="date_rencontre")
@@ -202,11 +202,62 @@ def fetch_weekend(base, token, cid, fri, sun):
             "salle_cle": salle_cle(salle_lib) if dom else None,
             "commune": ((salle.get("commune") or {}).get("libelle") if isinstance(salle, dict) else None),
             "url": url or None,
+            "poule_id": str((r.get("idPoule") or {}).get("id") or "") or None,
         })
     return matchs
 
 
-def fetch(day):
+CLASSEMENT_FIELDS = ["id", "nom", "classements.position", "classements.points", "classements.matchJoues",
+                     "classements.gagnes", "classements.perdus", "classements.paniersMarques",
+                     "classements.paniersEncaisses", "classements.difference", "classements.horsClassement",
+                     "classements.idEngagement.id", "classements.idEngagement.nom", "classements.organisme.id"]
+
+
+def fetch_classement(base, token, poule_id, cid):
+    q = [("fields[]", f) for f in CLASSEMENT_FIELDS] + [("deep[classements][_limit]", "100")]
+    data = get_json(f"{base}items/ffbbserver_poules/{poule_id}?" + urllib.parse.urlencode(q), token)
+    p = data.get("data", data) if isinstance(data, dict) else {}
+    lignes = []
+    for c in p.get("classements") or []:
+        if c.get("horsClassement"):
+            continue
+        eng = c.get("idEngagement") or {}
+        org = c.get("organisme") or {}
+        org_id = str(org.get("id") if isinstance(org, dict) else org or "")
+        lignes.append({
+            "engagement": str(eng.get("id") if isinstance(eng, dict) else eng or ""),
+            "nom": (eng.get("nom") if isinstance(eng, dict) else None) or "",
+            "vga": org_id == str(cid),
+            "position": c.get("position"), "points": c.get("points"), "joues": c.get("matchJoues"),
+            "gagnes": c.get("gagnes"), "perdus": c.get("perdus"),
+            "marques": c.get("paniersMarques"), "encaisses": c.get("paniersEncaisses"),
+            "difference": c.get("difference"),
+        })
+    lignes.sort(key=lambda l: (l["position"] is None, l["position"] or 0))
+    return {"nom": p.get("nom") or "", "journee": max((l["joues"] or 0) for l in lignes) if lignes else None,
+            "lignes": lignes}
+
+
+def apply_trends(classements, etat):
+    """Tendance = place au classement précédent - place actuelle (> 0 : l'équipe monte).
+
+    `etat` (dict persistant entre deux exécutions) garde, par poule, le dernier classement vu
+    et celui d'avant ; il est mis à jour sur place.
+    """
+    for pid, c in classements.items():
+        actuel = {l["engagement"]: l["position"] for l in c["lignes"]}
+        e = etat.get(pid) or {}
+        if e.get("actuel") != actuel:
+            e = {"precedent": e.get("actuel") or {}, "actuel": actuel}
+            etat[pid] = e
+        prec = e.get("precedent") or {}
+        for l in c["lignes"]:
+            avant = prec.get(l["engagement"])
+            l["tendance"] = (avant - l["position"]) if avant and l["position"] else 0
+    return etat
+
+
+def fetch(day, etat=None):
     base, token = connect()
     club = find_club(base, token)
     fri, sun = weekend_for(day)
@@ -215,16 +266,33 @@ def fetch(day):
                "matchs": fetch_weekend(base, token, club["id"], fri, sun)}
     a_venir = {"weekend": {"debut": str(nfri), "fin": str(nsun)},
                "matchs": fetch_weekend(base, token, club["id"], nfri, nsun)}
+    classements = {}
+    for pid in sorted({m["poule_id"] for m in courant["matchs"] + a_venir["matchs"] if m.get("poule_id")}):
+        try:
+            classements[pid] = fetch_classement(base, token, pid, club["id"])
+        except Exception as e:  # noqa: BLE001
+            print(f"Classement de la poule {pid} indisponible ({e})", file=sys.stderr)
+    apply_trends(classements, etat if etat is not None else {})
     return {"club": club, "maj": dt.datetime.now(dt.timezone.utc).isoformat(),
-            "courant": courant, "a_venir": a_venir,
+            "courant": courant, "a_venir": a_venir, "classements": classements,
             "weekend": courant["weekend"], "matchs": courant["matchs"]}
+
+
+def assets():
+    import base64
+    logo = (HERE / "assets" / "logo-vga.svg").read_text(encoding="utf-8")
+    logo = logo[logo.index("<svg"):].replace("<svg ", '<svg role="img" aria-label="VGA Saint-Maur" ', 1)
+    crest = "data:image/png;base64," + base64.b64encode((HERE / "assets" / "logo-vga-footer.png").read_bytes()).decode()
+    return logo, crest
 
 
 def render(data, out):
     tpl = (HERE / "template.html").read_text(encoding="utf-8")
+    logo, crest = assets()
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(tpl.replace("__DATA__", payload), encoding="utf-8")
+    html = tpl.replace("__LOGO__", logo).replace("__CREST__", crest).replace("__DATA__", payload)
+    out.write_text(html, encoding="utf-8")
     (out.parent / "matchs.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -249,7 +317,14 @@ def main():
     ap.add_argument("--sample", action="store_true")
     a = ap.parse_args()
     day = dt.date.fromisoformat(a.date) if a.date else today_paris()
-    data = json.loads((HERE / "sample.json").read_text(encoding="utf-8")) if a.sample else fetch(day)
+    if a.sample:
+        data = json.loads((HERE / "sample.json").read_text(encoding="utf-8"))
+    else:
+        etat_f = Path(a.out).parent / "etat-classements.json"
+        etat = json.loads(etat_f.read_text(encoding="utf-8")) if etat_f.exists() else {}
+        data = fetch(day, etat)
+        etat_f.parent.mkdir(parents=True, exist_ok=True)
+        etat_f.write_text(json.dumps(etat), encoding="utf-8")
     render(data, Path(a.out))
     print(f"{len(data['matchs'])} matchs -> {a.out}")
 
