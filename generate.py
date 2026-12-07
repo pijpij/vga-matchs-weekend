@@ -213,6 +213,14 @@ CLASSEMENT_FIELDS = ["id", "nom", "classements.position", "classements.points", 
                      "classements.idEngagement.id", "classements.idEngagement.nom", "classements.organisme.id"]
 
 
+def num(v):
+    """L'API renvoie les nombres du classement en texte ("10") : les convertir en entiers."""
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return None
+
+
 def fetch_classement(base, token, poule_id, cid):
     q = [("fields[]", f) for f in CLASSEMENT_FIELDS] + [("deep[classements][_limit]", "100")]
     data = get_json(f"{base}items/ffbbserver_poules/{poule_id}?" + urllib.parse.urlencode(q), token)
@@ -228,10 +236,11 @@ def fetch_classement(base, token, poule_id, cid):
             "engagement": str(eng.get("id") if isinstance(eng, dict) else eng or ""),
             "nom": (eng.get("nom") if isinstance(eng, dict) else None) or "",
             "vga": org_id == str(cid),
-            "position": c.get("position"), "points": c.get("points"), "joues": c.get("matchJoues"),
-            "gagnes": c.get("gagnes"), "perdus": c.get("perdus"),
-            "marques": c.get("paniersMarques"), "encaisses": c.get("paniersEncaisses"),
-            "difference": c.get("difference"),
+            "position": num(c.get("position")), "points": num(c.get("points")),
+            "joues": num(c.get("matchJoues")),
+            "gagnes": num(c.get("gagnes")), "perdus": num(c.get("perdus")),
+            "marques": num(c.get("paniersMarques")), "encaisses": num(c.get("paniersEncaisses")),
+            "difference": num(c.get("difference")),
         })
     lignes.sort(key=lambda l: (l["position"] is None, l["position"] or 0))
     return {"nom": p.get("nom") or "", "journee": max((l["joues"] or 0) for l in lignes) if lignes else None,
