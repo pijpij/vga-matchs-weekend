@@ -138,7 +138,7 @@ def classify(comp, nom_equipe=""):
     t = unicodedata.normalize("NFD", f"{comp} {nom_equipe}").encode("ascii", "ignore").decode().upper()
     m = re.search(r"\bU\s?(\d{1,2})(?!\d)", t)
     cat = f"U{int(m.group(1))}" if m else ("Loisirs" if "LOISIR" in t else "Seniors")
-    if "FEMININ" in t or re.search(r"\b(DF|NF\d|RF\d|PNF|U\d{1,2}F|SF)\b", t):
+    if "FEMININ" in t or re.search(r"\b(DF|NF\d|RF\d|PNF|U\d{1,2}F|SF|SENIORS? F)\b", t):
         sexe = "F"
     else:
         sexe = "M"
