@@ -186,6 +186,31 @@ def salle_cle(libelle):
     return None
 
 
+def adresse_salle(salle):
+    if not isinstance(salle, dict):
+        return None
+    com = salle.get("commune") or {}
+    ville = " ".join(x for x in [str(com.get("codePostal") or ""), com.get("libelle") or ""] if x).strip()
+    parts = [salle.get("adresse"), salle.get("adresseComplement"), ville]
+    return ", ".join(p.strip() for p in parts if p and str(p).strip()) or None
+
+
+def maps_url(salle):
+    """Lien Google Maps : nom + adresse de la salle, sinon coordonnées GPS."""
+    if not isinstance(salle, dict):
+        return None
+    adr = adresse_salle(salle)
+    if adr:
+        q = ", ".join(x for x in [salle.get("libelle"), adr] if x)
+    else:
+        carto = salle.get("cartographie") or {}
+        lat, lng = carto.get("latitude"), carto.get("longitude")
+        if lat in (None, "") or lng in (None, ""):
+            return None
+        q = f"{lat},{lng}"
+    return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q)
+
+
 def fetch_weekend(base, token, cid, fri, sun):
     flt = {"_and": [
         {"date_rencontre": {"_between": [f"{fri}T00:00:00", f"{sun}T23:59:59"]}},
@@ -194,7 +219,8 @@ def fetch_weekend(base, token, cid, fri, sun):
     fields = ["id", "date_rencontre", "horaire", "nomEquipe1", "nomEquipe2", "numeroJournee",
               "resultatEquipe1", "resultatEquipe2", "joue", "url_competition",
               "competitionId.nom", "idPoule.id", "idPoule.nom", "idOrganismeEquipe1.id", "idOrganismeEquipe2.id",
-              "salle.libelle", "salle.commune.libelle"]
+              "salle.libelle", "salle.adresse", "salle.adresseComplement", "salle.commune.libelle",
+              "salle.commune.codePostal", "salle.cartographie.latitude", "salle.cartographie.longitude"]
     rows = items(base, token, "ffbbserver_rencontres", filter=flt, fields=fields,
                  limit="300", sort="date_rencontre")
     matchs = []
@@ -232,6 +258,8 @@ def fetch_weekend(base, token, cid, fri, sun):
             "salle_cle": salle_cle(salle_lib) if dom else None,
             "commune": ((salle.get("commune") or {}).get("libelle") if isinstance(salle, dict) else None),
             "url": url or None,
+            "adresse": adresse_salle(salle),
+            "maps": maps_url(salle),
             "poule_id": str((r.get("idPoule") or {}).get("id") or "") or None,
         })
     return matchs

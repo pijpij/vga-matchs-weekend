@@ -32,7 +32,9 @@
      "cle": "championnat",
      "libelle": "Brassage régional 2e division",
      "phase": "R2"
-    }
+    },
+    "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette%2C%20Avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-05",
@@ -55,7 +57,9 @@
      "cle": "championnat",
      "libelle": "Brassage départemental 2e division",
      "phase": "D2"
-    }
+    },
+    "adresse": "Rue des Corneilles, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20des%20Corneilles%2C%20Rue%20des%20Corneilles%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-05",
@@ -78,7 +82,9 @@
      "cle": "championnat",
      "libelle": "Brassage départemental 1re division",
      "phase": "D1"
-    }
+    },
+    "adresse": "Vincennes",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Berthelot%2C%20Vincennes"
    },
    {
     "date": "2026-12-05",
@@ -101,7 +107,9 @@
      "cle": "championnat",
      "libelle": "Brassage régional 1re division",
      "phase": "R1"
-    }
+    },
+    "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pat%C3%A9%2C%2030%20avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-05",
@@ -124,7 +132,9 @@
      "cle": "championnat",
      "libelle": "Tournoi qualificatif régional",
      "phase": "TQR"
-    }
+    },
+    "adresse": "Nogent-sur-Marne",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Leclerc%2C%20Nogent-sur-Marne"
    },
    {
     "date": "2026-12-05",
@@ -148,7 +158,9 @@
      "libelle": "Coupe régionale",
      "phase": null
     },
-    "tour_cle": "17539|8"
+    "tour_cle": "17539|8",
+    "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette%2C%20Avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-05",
@@ -171,7 +183,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "D1"
-    }
+    },
+    "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pat%C3%A9%2C%2030%20avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-05",
@@ -194,7 +208,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "R1"
-    }
+    },
+    "adresse": "Ivry-sur-Seine",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Joliot-Curie%2C%20Ivry-sur-Seine"
    },
    {
     "date": "2026-12-05",
@@ -218,7 +234,9 @@
      "libelle": "Coupe du Val-de-Marne",
      "phase": null
     },
-    "tour_cle": "2497|9"
+    "tour_cle": "2497|9",
+    "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette%2C%20Avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-06",
@@ -241,7 +259,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "D2"
-    }
+    },
+    "adresse": "Rue des Corneilles, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20des%20Corneilles%2C%20Rue%20des%20Corneilles%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-06",
@@ -264,7 +284,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "D1"
-    }
+    },
+    "adresse": "Sucy-en-Brie",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20du%20Fort%2C%20Sucy-en-Brie"
    },
    {
     "date": "2026-12-06",
@@ -288,7 +310,9 @@
      "libelle": "Coupe de France",
      "phase": null
     },
-    "tour_cle": "16339|10"
+    "tour_cle": "16339|10",
+    "adresse": "Charenton-le-Pont",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Tony%20Parker%2C%20Charenton-le-Pont"
    },
    {
     "date": "2026-12-06",
@@ -311,7 +335,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": null
-    }
+    },
+    "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pat%C3%A9%2C%2030%20avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    }
   ]
  },
@@ -343,7 +369,9 @@
      "libelle": "Coupe du Val-de-Marne",
      "phase": null
     },
-    "tour_cle": "59180|10"
+    "tour_cle": "59180|10",
+    "adresse": "Alfortville",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Val%20de%20Seine%2C%20Alfortville"
    },
    {
     "date": "2026-12-12",
@@ -366,7 +394,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": null
-    }
+    },
+    "adresse": "Vincennes",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Berthelot%2C%20Vincennes"
    },
    {
     "date": "2026-12-12",
@@ -389,7 +419,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "D1"
-    }
+    },
+    "adresse": "Rue des Corneilles, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20des%20Corneilles%2C%20Rue%20des%20Corneilles%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-12",
@@ -412,7 +444,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "D1"
-    }
+    },
+    "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pat%C3%A9%2C%2030%20avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-12",
@@ -435,7 +469,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "R1"
-    }
+    },
+    "adresse": "Champigny-sur-Marne",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Tabanou%2C%20Champigny-sur-Marne"
    },
    {
     "date": "2026-12-12",
@@ -458,7 +494,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "D1"
-    }
+    },
+    "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette%2C%20Avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-12",
@@ -481,7 +519,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "R1"
-    }
+    },
+    "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette%2C%20Avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-12",
@@ -505,7 +545,9 @@
      "libelle": "Coupe de France",
      "phase": null
     },
-    "tour_cle": "16339|11"
+    "tour_cle": "16339|11",
+    "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette%2C%20Avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-13",
@@ -528,7 +570,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "R2"
-    }
+    },
+    "adresse": "Joinville-le-Pont",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Lecuirot%2C%20Joinville-le-Pont"
    },
    {
     "date": "2026-12-13",
@@ -551,7 +595,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": "D1"
-    }
+    },
+    "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pat%C3%A9%2C%2030%20avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
    },
    {
     "date": "2026-12-13",
@@ -574,7 +620,9 @@
      "cle": "championnat",
      "libelle": "Championnat",
      "phase": null
-    }
+    },
+    "adresse": "Maisons-Alfort",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Saint-Exup%C3%A9ry%2C%20Maisons-Alfort"
    }
   ]
  },
@@ -604,7 +652,9 @@
     "cle": "championnat",
     "libelle": "Brassage régional 2e division",
     "phase": "R2"
-   }
+   },
+   "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette%2C%20Avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
   },
   {
    "date": "2026-12-05",
@@ -627,7 +677,9 @@
     "cle": "championnat",
     "libelle": "Brassage départemental 2e division",
     "phase": "D2"
-   }
+   },
+   "adresse": "Rue des Corneilles, 94100 Saint-Maur-des-Fossés",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20des%20Corneilles%2C%20Rue%20des%20Corneilles%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
   },
   {
    "date": "2026-12-05",
@@ -650,7 +702,9 @@
     "cle": "championnat",
     "libelle": "Brassage départemental 1re division",
     "phase": "D1"
-   }
+   },
+   "adresse": "Vincennes",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Berthelot%2C%20Vincennes"
   },
   {
    "date": "2026-12-05",
@@ -673,7 +727,9 @@
     "cle": "championnat",
     "libelle": "Brassage régional 1re division",
     "phase": "R1"
-   }
+   },
+   "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pat%C3%A9%2C%2030%20avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
   },
   {
    "date": "2026-12-05",
@@ -696,7 +752,9 @@
     "cle": "championnat",
     "libelle": "Tournoi qualificatif régional",
     "phase": "TQR"
-   }
+   },
+   "adresse": "Nogent-sur-Marne",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Leclerc%2C%20Nogent-sur-Marne"
   },
   {
    "date": "2026-12-05",
@@ -720,7 +778,9 @@
     "libelle": "Coupe régionale",
     "phase": null
    },
-   "tour_cle": "17539|8"
+   "tour_cle": "17539|8",
+   "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette%2C%20Avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
   },
   {
    "date": "2026-12-05",
@@ -743,7 +803,9 @@
     "cle": "championnat",
     "libelle": "Championnat",
     "phase": "D1"
-   }
+   },
+   "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pat%C3%A9%2C%2030%20avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
   },
   {
    "date": "2026-12-05",
@@ -766,7 +828,9 @@
     "cle": "championnat",
     "libelle": "Championnat",
     "phase": "R1"
-   }
+   },
+   "adresse": "Ivry-sur-Seine",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Joliot-Curie%2C%20Ivry-sur-Seine"
   },
   {
    "date": "2026-12-05",
@@ -790,7 +854,9 @@
     "libelle": "Coupe du Val-de-Marne",
     "phase": null
    },
-   "tour_cle": "2497|9"
+   "tour_cle": "2497|9",
+   "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette%2C%20Avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
   },
   {
    "date": "2026-12-06",
@@ -813,7 +879,9 @@
     "cle": "championnat",
     "libelle": "Championnat",
     "phase": "D2"
-   }
+   },
+   "adresse": "Rue des Corneilles, 94100 Saint-Maur-des-Fossés",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20des%20Corneilles%2C%20Rue%20des%20Corneilles%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
   },
   {
    "date": "2026-12-06",
@@ -836,7 +904,9 @@
     "cle": "championnat",
     "libelle": "Championnat",
     "phase": "D1"
-   }
+   },
+   "adresse": "Sucy-en-Brie",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20du%20Fort%2C%20Sucy-en-Brie"
   },
   {
    "date": "2026-12-06",
@@ -860,7 +930,9 @@
     "libelle": "Coupe de France",
     "phase": null
    },
-   "tour_cle": "16339|10"
+   "tour_cle": "16339|10",
+   "adresse": "Charenton-le-Pont",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Tony%20Parker%2C%20Charenton-le-Pont"
   },
   {
    "date": "2026-12-06",
@@ -883,7 +955,9 @@
     "cle": "championnat",
     "libelle": "Championnat",
     "phase": null
-   }
+   },
+   "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pat%C3%A9%2C%2030%20avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
   }
  ],
  "classements": {
