@@ -148,6 +148,35 @@ def classify(comp, nom_equipe=""):
 SALLES_DOMICILE = {"pate": ("PATE",), "brossolette": ("BROSSOLETTE",), "corneilles": ("CORNEILLE",)}
 
 
+def type_competition(comp):
+    """Type de compétition : cvm, cdf (Coupe de France), coupe_reg, championnat (+ phase TQR/R1/R2/D1/D2)."""
+    import re
+    import unicodedata
+    t = unicodedata.normalize("NFD", comp or "").encode("ascii", "ignore").decode().upper()
+    t = re.sub(r"[^A-Z0-9]+", " ", t)
+    w = f" {t} "
+    if " CVM " in w or "VAL DE MARNE" in t:
+        return {"cle": "cvm", "libelle": "Coupe du Val-de-Marne", "phase": None}
+    if "COUPE DE FRANCE" in t or " CDF " in w or "TROPHEE COUPE DE FRANCE" in t:
+        return {"cle": "cdf", "libelle": "Coupe de France", "phase": None}
+    if "COUPE" in t or " TROPHEE " in w:
+        return {"cle": "coupe_reg", "libelle": "Coupe régionale", "phase": None}
+    phase, libelle = None, "Championnat"
+    if " TQR " in w or "QUALIF" in t:
+        phase, libelle = "TQR", "Tournoi qualificatif régional"
+    elif "BRASSAGE" in t or "BRAS " in w:
+        reg = " REG" in w or "REGION" in t or re.search(r"\bR\s?[12]\b", t)
+        num = re.search(r"\b(1|2)\s?(ERE|EME|E)?\b", t) or re.search(r"\b[RD]\s?([12])\b", t)
+        n = num.group(1) if num else ""
+        phase = ("R" if reg else "D") + n
+        libelle = f"Brassage {'régional' if reg else 'départemental'}" + (f" {n}{'re' if n == '1' else 'e'} division" if n else "")
+    else:
+        m = re.search(r"\b(?:[A-Z]{0,2}([RD])|(REGIONALE|DEPARTEMENTALE))\s?([1-9])\b", t)
+        if m:
+            phase = ("R" if (m.group(1) == "R" or (m.group(2) or "").startswith("REG")) else "D") + m.group(3)
+    return {"cle": "championnat", "libelle": libelle, "phase": phase}
+
+
 def salle_cle(libelle):
     import unicodedata
     t = unicodedata.normalize("NFD", libelle or "").encode("ascii", "ignore").decode().upper()
@@ -190,6 +219,7 @@ def fetch_weekend(base, token, cid, fri, sun):
             "heure": heure(r),
             "competition": comp + (f" · {poule}" if poule and poule not in comp else ""),
             "categorie": cat,
+            "type_compet": type_competition(comp),
             "sexe": sexe,
             "journee": r.get("numeroJournee"),
             "domicile": dom,

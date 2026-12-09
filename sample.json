@@ -14,7 +14,7 @@
    {
     "date": "2026-12-04",
     "heure": "21:00",
-    "competition": "Seniors masculins · Régionale 2",
+    "competition": "Seniors masculins · Brassage régional 2ème division",
     "categorie": "Seniors",
     "sexe": "M",
     "journee": 9,
@@ -27,12 +27,17 @@
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "39194"
+    "poule_id": "39194",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Brassage régional 2e division",
+     "phase": "R2"
+    }
    },
    {
     "date": "2026-12-05",
     "heure": "10:00",
-    "competition": "U9 mixte · Plateau départemental",
+    "competition": "U9 mixte · Brassage départemental 2ème division",
     "categorie": "U9",
     "sexe": "M",
     "journee": 5,
@@ -45,12 +50,17 @@
     "salle": "Gymnase des Corneilles",
     "salle_cle": "corneilles",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "9288"
+    "poule_id": "9288",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Brassage départemental 2e division",
+     "phase": "D2"
+    }
    },
    {
     "date": "2026-12-05",
     "heure": "10:30",
-    "competition": "U11 féminines · Départementale 1",
+    "competition": "U11 féminines · Brassage départemental 1ère division",
     "categorie": "U11",
     "sexe": "F",
     "journee": 7,
@@ -63,12 +73,17 @@
     "salle": "Gymnase Berthelot",
     "salle_cle": null,
     "commune": "Vincennes",
-    "poule_id": "23075"
+    "poule_id": "23075",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Brassage départemental 1re division",
+     "phase": "D1"
+    }
    },
    {
     "date": "2026-12-05",
     "heure": "13:30",
-    "competition": "U13 féminines · Régionale 1",
+    "competition": "U13 féminines · Brassage régional 1ère division",
     "categorie": "U13",
     "sexe": "F",
     "journee": 7,
@@ -81,12 +96,17 @@
     "salle": "Gymnase Paté",
     "salle_cle": "pate",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "33175"
+    "poule_id": "33175",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Brassage régional 1re division",
+     "phase": "R1"
+    }
    },
    {
     "date": "2026-12-05",
     "heure": "14:00",
-    "competition": "U13 masculins · Départementale 1",
+    "competition": "U13 masculins · TQR",
     "categorie": "U13",
     "sexe": "M",
     "journee": 7,
@@ -99,12 +119,17 @@
     "salle": "Gymnase Leclerc",
     "salle_cle": null,
     "commune": "Nogent-sur-Marne",
-    "poule_id": "79291"
+    "poule_id": "79291",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Tournoi qualificatif régional",
+     "phase": "TQR"
+    }
    },
    {
     "date": "2026-12-05",
     "heure": "15:30",
-    "competition": "U15 masculins · Régionale 2",
+    "competition": "U15 masculins · Coupe régionale IDF",
     "categorie": "U15",
     "sexe": "M",
     "journee": 8,
@@ -117,7 +142,12 @@
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "17539"
+    "poule_id": "17539",
+    "type_compet": {
+     "cle": "coupe_reg",
+     "libelle": "Coupe régionale",
+     "phase": null
+    }
    },
    {
     "date": "2026-12-05",
@@ -135,7 +165,12 @@
     "salle": "Gymnase Paté",
     "salle_cle": "pate",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "61612"
+    "poule_id": "61612",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "D1"
+    }
    },
    {
     "date": "2026-12-05",
@@ -153,12 +188,17 @@
     "salle": "Gymnase Joliot-Curie",
     "salle_cle": null,
     "commune": "Ivry-sur-Seine",
-    "poule_id": "68896"
+    "poule_id": "68896",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "R1"
+    }
    },
    {
     "date": "2026-12-05",
     "heure": "20:30",
-    "competition": "Seniors féminines · Pré-Nationale",
+    "competition": "CVM Senior F · 8e de finale",
     "categorie": "Seniors",
     "sexe": "F",
     "journee": 9,
@@ -171,7 +211,12 @@
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "2497"
+    "poule_id": "2497",
+    "type_compet": {
+     "cle": "cvm",
+     "libelle": "Coupe du Val-de-Marne",
+     "phase": null
+    }
    },
    {
     "date": "2026-12-06",
@@ -189,7 +234,12 @@
     "salle": "Gymnase des Corneilles",
     "salle_cle": "corneilles",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "75911"
+    "poule_id": "75911",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "D2"
+    }
    },
    {
     "date": "2026-12-06",
@@ -207,12 +257,17 @@
     "salle": "Gymnase du Fort",
     "salle_cle": null,
     "commune": "Sucy-en-Brie",
-    "poule_id": "76266"
+    "poule_id": "76266",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "D1"
+    }
    },
    {
     "date": "2026-12-06",
     "heure": "15:30",
-    "competition": "Seniors masculins · Nationale 3",
+    "competition": "Seniors masculins · Coupe de France",
     "categorie": "Seniors",
     "sexe": "M",
     "journee": 10,
@@ -225,7 +280,12 @@
     "salle": "Gymnase Tony Parker",
     "salle_cle": null,
     "commune": "Charenton-le-Pont",
-    "poule_id": "16339"
+    "poule_id": "16339",
+    "type_compet": {
+     "cle": "cdf",
+     "libelle": "Coupe de France",
+     "phase": null
+    }
    },
    {
     "date": "2026-12-06",
@@ -243,7 +303,12 @@
     "salle": "Gymnase Paté",
     "salle_cle": "pate",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "98140"
+    "poule_id": "98140",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": null
+    }
    }
   ]
  },
@@ -256,7 +321,7 @@
    {
     "date": "2026-12-11",
     "heure": "20:45",
-    "competition": "Seniors féminines · Régionale 2",
+    "competition": "CVM Senior F · Quart de finale",
     "categorie": "Seniors",
     "sexe": "F",
     "journee": 10,
@@ -269,7 +334,12 @@
     "salle": "Gymnase Val de Seine",
     "salle_cle": null,
     "commune": "Alfortville",
-    "poule_id": "59180"
+    "poule_id": "59180",
+    "type_compet": {
+     "cle": "cvm",
+     "libelle": "Coupe du Val-de-Marne",
+     "phase": null
+    }
    },
    {
     "date": "2026-12-12",
@@ -287,7 +357,12 @@
     "salle": "Gymnase Berthelot",
     "salle_cle": null,
     "commune": "Vincennes",
-    "poule_id": "9288"
+    "poule_id": "9288",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": null
+    }
    },
    {
     "date": "2026-12-12",
@@ -305,7 +380,12 @@
     "salle": "Gymnase des Corneilles",
     "salle_cle": "corneilles",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "23075"
+    "poule_id": "23075",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "D1"
+    }
    },
    {
     "date": "2026-12-12",
@@ -323,7 +403,12 @@
     "salle": "Gymnase Paté",
     "salle_cle": "pate",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "79291"
+    "poule_id": "79291",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "D1"
+    }
    },
    {
     "date": "2026-12-12",
@@ -341,7 +426,12 @@
     "salle": "Gymnase Tabanou",
     "salle_cle": null,
     "commune": "Champigny-sur-Marne",
-    "poule_id": "33175"
+    "poule_id": "33175",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "R1"
+    }
    },
    {
     "date": "2026-12-12",
@@ -359,7 +449,12 @@
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "61612"
+    "poule_id": "61612",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "D1"
+    }
    },
    {
     "date": "2026-12-12",
@@ -377,12 +472,17 @@
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "68896"
+    "poule_id": "68896",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "R1"
+    }
    },
    {
     "date": "2026-12-12",
     "heure": "20:30",
-    "competition": "Seniors masculins · Nationale 3",
+    "competition": "Seniors masculins · Coupe de France",
     "categorie": "Seniors",
     "sexe": "M",
     "journee": 11,
@@ -395,7 +495,12 @@
     "salle": "Gymnase Pierre Brossolette",
     "salle_cle": "brossolette",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "16339"
+    "poule_id": "16339",
+    "type_compet": {
+     "cle": "cdf",
+     "libelle": "Coupe de France",
+     "phase": null
+    }
    },
    {
     "date": "2026-12-13",
@@ -413,7 +518,12 @@
     "salle": "Gymnase Lecuirot",
     "salle_cle": null,
     "commune": "Joinville-le-Pont",
-    "poule_id": "17539"
+    "poule_id": "17539",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "R2"
+    }
    },
    {
     "date": "2026-12-13",
@@ -431,7 +541,12 @@
     "salle": "Gymnase Paté",
     "salle_cle": "pate",
     "commune": "Saint-Maur-des-Fossés",
-    "poule_id": "76266"
+    "poule_id": "76266",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": "D1"
+    }
    },
    {
     "date": "2026-12-13",
@@ -449,7 +564,12 @@
     "salle": "Gymnase Saint-Exupéry",
     "salle_cle": null,
     "commune": "Maisons-Alfort",
-    "poule_id": "2497"
+    "poule_id": "2497",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Championnat",
+     "phase": null
+    }
    }
   ]
  },
@@ -461,7 +581,7 @@
   {
    "date": "2026-12-04",
    "heure": "21:00",
-   "competition": "Seniors masculins · Régionale 2",
+   "competition": "Seniors masculins · Brassage régional 2ème division",
    "categorie": "Seniors",
    "sexe": "M",
    "journee": 9,
@@ -474,12 +594,17 @@
    "salle": "Gymnase Pierre Brossolette",
    "salle_cle": "brossolette",
    "commune": "Saint-Maur-des-Fossés",
-   "poule_id": "39194"
+   "poule_id": "39194",
+   "type_compet": {
+    "cle": "championnat",
+    "libelle": "Brassage régional 2e division",
+    "phase": "R2"
+   }
   },
   {
    "date": "2026-12-05",
    "heure": "10:00",
-   "competition": "U9 mixte · Plateau départemental",
+   "competition": "U9 mixte · Brassage départemental 2ème division",
    "categorie": "U9",
    "sexe": "M",
    "journee": 5,
@@ -492,12 +617,17 @@
    "salle": "Gymnase des Corneilles",
    "salle_cle": "corneilles",
    "commune": "Saint-Maur-des-Fossés",
-   "poule_id": "9288"
+   "poule_id": "9288",
+   "type_compet": {
+    "cle": "championnat",
+    "libelle": "Brassage départemental 2e division",
+    "phase": "D2"
+   }
   },
   {
    "date": "2026-12-05",
    "heure": "10:30",
-   "competition": "U11 féminines · Départementale 1",
+   "competition": "U11 féminines · Brassage départemental 1ère division",
    "categorie": "U11",
    "sexe": "F",
    "journee": 7,
@@ -510,12 +640,17 @@
    "salle": "Gymnase Berthelot",
    "salle_cle": null,
    "commune": "Vincennes",
-   "poule_id": "23075"
+   "poule_id": "23075",
+   "type_compet": {
+    "cle": "championnat",
+    "libelle": "Brassage départemental 1re division",
+    "phase": "D1"
+   }
   },
   {
    "date": "2026-12-05",
    "heure": "13:30",
-   "competition": "U13 féminines · Régionale 1",
+   "competition": "U13 féminines · Brassage régional 1ère division",
    "categorie": "U13",
    "sexe": "F",
    "journee": 7,
@@ -528,12 +663,17 @@
    "salle": "Gymnase Paté",
    "salle_cle": "pate",
    "commune": "Saint-Maur-des-Fossés",
-   "poule_id": "33175"
+   "poule_id": "33175",
+   "type_compet": {
+    "cle": "championnat",
+    "libelle": "Brassage régional 1re division",
+    "phase": "R1"
+   }
   },
   {
    "date": "2026-12-05",
    "heure": "14:00",
-   "competition": "U13 masculins · Départementale 1",
+   "competition": "U13 masculins · TQR",
    "categorie": "U13",
    "sexe": "M",
    "journee": 7,
@@ -546,12 +686,17 @@
    "salle": "Gymnase Leclerc",
    "salle_cle": null,
    "commune": "Nogent-sur-Marne",
-   "poule_id": "79291"
+   "poule_id": "79291",
+   "type_compet": {
+    "cle": "championnat",
+    "libelle": "Tournoi qualificatif régional",
+    "phase": "TQR"
+   }
   },
   {
    "date": "2026-12-05",
    "heure": "15:30",
-   "competition": "U15 masculins · Régionale 2",
+   "competition": "U15 masculins · Coupe régionale IDF",
    "categorie": "U15",
    "sexe": "M",
    "journee": 8,
@@ -564,7 +709,12 @@
    "salle": "Gymnase Pierre Brossolette",
    "salle_cle": "brossolette",
    "commune": "Saint-Maur-des-Fossés",
-   "poule_id": "17539"
+   "poule_id": "17539",
+   "type_compet": {
+    "cle": "coupe_reg",
+    "libelle": "Coupe régionale",
+    "phase": null
+   }
   },
   {
    "date": "2026-12-05",
@@ -582,7 +732,12 @@
    "salle": "Gymnase Paté",
    "salle_cle": "pate",
    "commune": "Saint-Maur-des-Fossés",
-   "poule_id": "61612"
+   "poule_id": "61612",
+   "type_compet": {
+    "cle": "championnat",
+    "libelle": "Championnat",
+    "phase": "D1"
+   }
   },
   {
    "date": "2026-12-05",
@@ -600,12 +755,17 @@
    "salle": "Gymnase Joliot-Curie",
    "salle_cle": null,
    "commune": "Ivry-sur-Seine",
-   "poule_id": "68896"
+   "poule_id": "68896",
+   "type_compet": {
+    "cle": "championnat",
+    "libelle": "Championnat",
+    "phase": "R1"
+   }
   },
   {
    "date": "2026-12-05",
    "heure": "20:30",
-   "competition": "Seniors féminines · Pré-Nationale",
+   "competition": "CVM Senior F · 8e de finale",
    "categorie": "Seniors",
    "sexe": "F",
    "journee": 9,
@@ -618,7 +778,12 @@
    "salle": "Gymnase Pierre Brossolette",
    "salle_cle": "brossolette",
    "commune": "Saint-Maur-des-Fossés",
-   "poule_id": "2497"
+   "poule_id": "2497",
+   "type_compet": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   }
   },
   {
    "date": "2026-12-06",
@@ -636,7 +801,12 @@
    "salle": "Gymnase des Corneilles",
    "salle_cle": "corneilles",
    "commune": "Saint-Maur-des-Fossés",
-   "poule_id": "75911"
+   "poule_id": "75911",
+   "type_compet": {
+    "cle": "championnat",
+    "libelle": "Championnat",
+    "phase": "D2"
+   }
   },
   {
    "date": "2026-12-06",
@@ -654,12 +824,17 @@
    "salle": "Gymnase du Fort",
    "salle_cle": null,
    "commune": "Sucy-en-Brie",
-   "poule_id": "76266"
+   "poule_id": "76266",
+   "type_compet": {
+    "cle": "championnat",
+    "libelle": "Championnat",
+    "phase": "D1"
+   }
   },
   {
    "date": "2026-12-06",
    "heure": "15:30",
-   "competition": "Seniors masculins · Nationale 3",
+   "competition": "Seniors masculins · Coupe de France",
    "categorie": "Seniors",
    "sexe": "M",
    "journee": 10,
@@ -672,7 +847,12 @@
    "salle": "Gymnase Tony Parker",
    "salle_cle": null,
    "commune": "Charenton-le-Pont",
-   "poule_id": "16339"
+   "poule_id": "16339",
+   "type_compet": {
+    "cle": "cdf",
+    "libelle": "Coupe de France",
+    "phase": null
+   }
   },
   {
    "date": "2026-12-06",
@@ -690,7 +870,12 @@
    "salle": "Gymnase Paté",
    "salle_cle": "pate",
    "commune": "Saint-Maur-des-Fossés",
-   "poule_id": "98140"
+   "poule_id": "98140",
+   "type_compet": {
+    "cle": "championnat",
+    "libelle": "Championnat",
+    "phase": null
+   }
   }
  ],
  "classements": {
