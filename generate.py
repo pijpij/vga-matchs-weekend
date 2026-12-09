@@ -337,6 +337,13 @@ def nom_tour(*textes, nb_rencontres=None):
     import unicodedata
     for txt in textes:
         t = unicodedata.normalize("NFD", txt or "").encode("ascii", "ignore").decode().upper()
+        m = re.fullmatch(r"\s*1/(\d{1,2})\s*", t)
+        if m:
+            n = int(m.group(1))
+            return {1: "Finale", 2: "Demi-finale", 4: "Quart de finale"}.get(n, f"{n}e de finale")
+        m = re.fullmatch(r"\s*T(\d{1,2})\s*", t)
+        if m:
+            return f"{int(m.group(1))}{'er' if m.group(1) == '1' else 'e'} tour"
         m = re.search(r"\b(\d{1,2})\s?(?:E|EME|IEME|EMES)?\s+(?:DE\s+)?FINALE", t)
         if m:
             return f"{int(m.group(1))}e de finale"
@@ -379,6 +386,159 @@ def fetch_tour(base, token, match, club_nom):
         nom_tour(match.get("competition"), p.get("nom"), nb_rencontres=len(rencontres))
     return {"nom": nom,
             "competition": (match.get("type_compet") or {}).get("libelle"), "rencontres": rencontres}
+
+
+CAT_CODES = {"SE": "Seniors", "SEN": "Seniors", "SENIOR": "Seniors"}
+COUPE_FIELDS = ["id", "date_rencontre", "horaire", "nomEquipe1", "nomEquipe2", "resultatEquipe1",
+                "resultatEquipe2", "joue", "forfaitEquipe1", "forfaitEquipe2", "url_competition",
+                "idOrganismeEquipe1.id", "idPoule.id",
+                "competitionId.id", "competitionId.nom", "competitionId.code", "competitionId.typeCompetition",
+                "competitionId.sexe", "competitionId.categorie.code", "competitionId.idCompetitionPere",
+                "competitionId.competition_origine", "competitionId.competition_origine_niveau",
+                "competitionId.phase_code",
+                "salle.libelle", "salle.adresse", "salle.adresseComplement", "salle.commune.libelle",
+                "salle.commune.codePostal", "salle.cartographie.latitude", "salle.cartographie.longitude"]
+
+
+def _rid(v):
+    return str(v.get("id")) if isinstance(v, dict) else (str(v) if v not in (None, "") else None)
+
+
+def court_tour(nom):
+    """Libellé court d'un tour pour le parcours : 16e, 8e, ¼, ½, Finale, T2…"""
+    m = re.match(r"(\d+)e de finale", nom or "")
+    if m:
+        return f"{m.group(1)}e"
+    m = re.match(r"(\d+)(?:er|e) tour", nom or "")
+    if m:
+        return f"T{m.group(1)}"
+    return {"Quart de finale": "¼", "Demi-finale": "½", "Finale": "Finale"}.get(nom, nom or "?")
+
+
+def tours_suivants(base, token, comp):
+    """Tours déjà créés après `comp` (idCompetitionPere), puis tours déduits du code de phase 1/n."""
+    out, cur, phase = [], comp.get("id"), comp.get("phase_code") or ""
+    for _ in range(8):
+        rows = items(base, token, "ffbbserver_competitions", filter={"idCompetitionPere": {"_eq": cur}},
+                     fields=["id", "nom", "phase_code"], limit="5")
+        if not rows:
+            break
+        c = rows[0]
+        nom = nom_tour(c.get("phase_code"), c.get("nom"))
+        out.append({"tour": nom, "court": court_tour(nom), "cree": True})
+        cur, phase = c.get("id"), c.get("phase_code") or ""
+    m = re.fullmatch(r"1/(\d{1,2})", phase.strip())
+    n = int(m.group(1)) if m else 0
+    while n > 1:
+        n //= 2
+        nom = nom_tour(f"1/{n}")
+        out.append({"tour": nom, "court": court_tour(nom), "cree": False})
+    return out
+
+
+def fetch_coupes(base, token, club, day, tours):
+    """Parcours de chaque équipe VGA engagée en coupe cette saison (une équipe par catégorie et par sexe)."""
+    cid = str(club["id"])
+    an = day.year if day.month >= 8 else day.year - 1
+    flt = {"_and": [
+        {"date_rencontre": {"_between": [f"{an}-08-01T00:00:00", f"{an + 1}-07-31T23:59:59"]}},
+        {"_or": [{"idOrganismeEquipe1": {"_eq": cid}}, {"idOrganismeEquipe2": {"_eq": cid}}]},
+    ]}
+    rows = items(base, token, "ffbbserver_rencontres", filter=flt, fields=COUPE_FIELDS,
+                 limit="1000", sort="date_rencontre")
+    groupes = {}
+    for r in rows:
+        comp = r.get("competitionId") or {}
+        nom = comp.get("nom") or ""
+        if str(comp.get("typeCompetition") or "").upper() != "COUPE" or est_barrage(nom) \
+                or str(comp.get("code") or "").upper().startswith("AR"):
+            continue
+        tc = type_competition(nom)
+        if tc["cle"] == "championnat":
+            continue
+        cle = _rid(comp.get("competition_origine")) or _rid(comp.get("id"))
+        groupes.setdefault(cle, []).append((r, comp, tc))
+    familles = {}
+    for cle, lst in groupes.items():
+        lst.sort(key=lambda x: (int(x[1].get("competition_origine_niveau") or 0), str(x[0].get("date_rencontre"))))
+        r0, comp0, tc = lst[0]
+        nom0 = comp0.get("nom") or ""
+        trophee = "TROPHEE" in nom0.upper().replace("É", "E")
+        code_cat = str((comp0.get("categorie") or {}).get("code") or "").upper()
+        cat = CAT_CODES.get(code_cat) or (code_cat if code_cat else classify(nom0)[0])
+        sexe = "F" if str(comp0.get("sexe") or "").upper().startswith("F") else "M"
+        parcours, prochain, equipe = [], None, None
+        for r, comp, _ in lst:
+            o1 = _rid(r.get("idOrganismeEquipe1"))
+            dom = o1 == cid
+            e1, e2 = r.get("nomEquipe1") or "", r.get("nomEquipe2") or ""
+            equipe = (e1 if dom else e2) or equipe
+            adv = e2 if dom else e1
+            r1, r2 = r.get("resultatEquipe1"), r.get("resultatEquipe2")
+            joue = bool(r.get("joue")) and r1 not in (None, "") and r2 not in (None, "")
+            sv, sa = (_int(r1), _int(r2)) if dom else (_int(r2), _int(r1))
+            if not adv:
+                resultat = "exempt"
+            elif joue:
+                resultat = "win" if sv > sa else "loss"
+            else:
+                resultat = "a_venir"
+            nom_t = nom_tour(comp.get("phase_code"), comp.get("nom"))
+            salle = r.get("salle") or {}
+            url = r.get("url_competition") or ""
+            if url and not url.startswith("http"):
+                url = "https://competitions.ffbb.com/" + url.lstrip("/")
+            url = re.sub(r"/match/[^/?#]+/?$", "", url)
+            h = heure(r)
+            e = {"tour": nom_t, "court": court_tour(nom_t), "date": str(r.get("date_rencontre") or "")[:10],
+                 "heure": h, "a_fixer": resultat == "a_venir" and not h, "adversaire": adv or None,
+                 "domicile": dom, "score_vga": sv if joue else None, "score_adv": sa if joue else None,
+                 "resultat": resultat, "forfait": bool(r.get("forfaitEquipe1") or r.get("forfaitEquipe2")),
+                 "salle": salle.get("libelle") if isinstance(salle, dict) else None,
+                 "commune": ((salle.get("commune") or {}).get("libelle") if isinstance(salle, dict) else None),
+                 "maps": maps_url(salle) if isinstance(salle, dict) else None, "url": url or None}
+            if resultat == "a_venir" and prochain is None:
+                pid = _rid(r.get("idPoule"))
+                if pid:
+                    tk = str(pid)
+                    e["tour_cle"] = tk
+                    if tk not in tours:
+                        try:
+                            tours[tk] = fetch_tour(base, token, {"id": r.get("id"), "poule_id": pid,
+                                                                 "competition": comp.get("nom"),
+                                                                 "type_compet": tc}, club.get("nom"))
+                            tours[tk]["nom"] = nom_t
+                        except Exception as ex:  # noqa: BLE001
+                            print(f"Tour de coupe {tk} indisponible ({ex})", file=sys.stderr)
+                prochain = e
+            parcours.append(e)
+        elim = next((e for e in parcours if e["resultat"] == "loss"), None)
+        try:
+            suite = [] if elim else tours_suivants(base, token, lst[-1][1])
+        except Exception as ex:  # noqa: BLE001
+            print(f"Tours suivants de {cle} indisponibles ({ex})", file=sys.stderr)
+            suite = []
+        vainqueur = not elim and parcours and parcours[-1]["resultat"] == "win" and parcours[-1]["tour"] == "Finale"
+        fam = "tcf" if trophee else tc["cle"]
+        familles.setdefault(fam, []).append({
+            "cle": cle, "categorie": cat, "sexe": sexe, "equipe": equipe,
+            "statut": "vainqueur" if vainqueur else "eliminee" if elim else "en_lice",
+            "elimine_au": elim["tour"] if elim else None,
+            "entree_directe": int(comp0.get("competition_origine_niveau") or 1) > 1,
+            "parcours": parcours, "prochain": prochain if not elim else None, "suite": suite,
+            "url": parcours[-1]["url"] if parcours else None,
+        })
+    ordre_cat = {c: i for i, c in enumerate(["U7", "U9", "U11", "U13", "U15", "U17", "U18", "U20", "U21", "Seniors"])}
+    libelles = {"cvm": "Coupe du Val-de-Marne", "coupe_reg": "Coupe régionale", "cdf": "Coupe de France",
+                "tcf": "Trophée Coupe de France"}
+    out = []
+    for fam in ["cvm", "coupe_reg", "cdf", "tcf"]:
+        eq = familles.get(fam)
+        if not eq:
+            continue
+        eq.sort(key=lambda e: (e["statut"] == "eliminee", e["sexe"], ordre_cat.get(e["categorie"], 99)))
+        out.append({"cle": fam, "libelle": libelles[fam], "equipes": eq})
+    return {"saison": f"{an}-{an + 1}", "familles": out}
 
 
 def _int(v):
@@ -436,7 +596,12 @@ def fetch(day, etat=None):
                 tours[cle] = fetch_tour(base, token, m, club.get("nom"))
             except Exception as e:  # noqa: BLE001
                 print(f"Tour de coupe {cle} indisponible ({e})", file=sys.stderr)
-    return {"club": club, "maj": dt.datetime.now(dt.timezone.utc).isoformat(),
+    try:
+        coupes = fetch_coupes(base, token, club, day, tours)
+    except Exception as e:  # noqa: BLE001
+        print(f"Suivi des coupes indisponible ({e})", file=sys.stderr)
+        coupes = None
+    return {"club": club, "maj": dt.datetime.now(dt.timezone.utc).isoformat(), "coupes": coupes,
             "courant": courant, "a_venir": a_venir, "classements": classements, "tours": tours,
             "weekend": courant["weekend"], "matchs": courant["matchs"]}
 

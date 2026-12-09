@@ -108,6 +108,33 @@ ul.tour .t1{text-align:right}ul.tour .w{font-weight:800;color:#fff}
 ul.tour li.us .t1,ul.tour li.us .t2{color:var(--vga)}
 ul.tour .sc{text-align:center;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:600px){ul.tour li{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);font-size:13px}ul.tour .when{grid-column:1/-1}}
+.cupfam{margin-top:22px}.cupfam h2{font:800 22px/1.1 Barlow;text-transform:uppercase;color:var(--ink);margin:0 0 12px;padding-bottom:8px;border-bottom:3px solid var(--yellow);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.cupfam h2 i{width:12px;height:12px;border-radius:3px;display:inline-block;align-self:center}.cupfam h2 small{font:500 15px Barlow;color:var(--mute);text-transform:none}
+.cups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px;align-items:start}
+details.cup .tour li{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);font-size:13px}details.cup .tour .when{grid-column:1/-1}
+details.cup{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px}
+details.cup.alive{background:linear-gradient(135deg,rgba(255,206,0,.16),rgba(255,255,255,.07));border-color:rgba(255,206,0,.55);box-shadow:inset 5px 0 0 var(--yellow)}
+details.cup.out{opacity:.6}details.cup.out:hover,details.cup.out[open]{opacity:.9}
+details.cup>summary{display:block;padding:12px 14px}
+.ch{display:flex;align-items:center;gap:12px}.ch .badge{width:36px;height:43px;flex:none}.ch>div{flex:1;min-width:0}
+.ch h4{margin:0;font:800 18px/1.1 Barlow;color:#fff}.ch .eq{font-size:12px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{font:800 12px Barlow;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.pill.on{background:var(--yellow);color:var(--navy)}.pill.off{background:rgba(255,255,255,.16);color:#fff}.pill.win{background:#3ddc84;color:var(--navy)}
+ol.path{list-style:none;display:flex;margin:14px 0 8px;padding:0}
+ol.path li{flex:1;min-width:0;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}
+ol.path li+li::before{content:"";position:absolute;top:14px;right:50%;width:100%;height:3px;background:rgba(255,255,255,.25);z-index:0}
+ol.path li.win+li::before,ol.path li.skip+li::before{background:#3ddc84}
+ol.path .dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 15px Barlow;color:#fff;background:var(--navy);border:2px dashed rgba(255,255,255,.4)}
+ol.path .dot svg{width:17px;height:17px}
+ol.path li.win .dot{background:#1b9e5a;border:2px solid #3ddc84}ol.path li.loss .dot{background:#c22f28;border:2px solid #ff8a80}
+ol.path li.skip .dot{background:#2b3f78;border:2px solid #3ddc84;color:#3ddc84}
+ol.path li.next .dot{background:var(--yellow);border:2px solid #fff;box-shadow:0 0 0 4px rgba(255,206,0,.3)}
+ol.path li.fin .dot{color:var(--yellow);border-color:var(--yellow)}
+ol.path b{font:800 13px Barlow;color:#fff}ol.path small{font:600 11px Barlow;color:var(--mute);font-variant-numeric:tabular-nums}
+ol.path li.next b{color:var(--yellow)}
+.nx{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;font-size:14px;color:#fff;background:rgba(2,22,77,.55);border-radius:8px;padding:8px 10px}
+.nx .k{font:700 11px Barlow;text-transform:uppercase;letter-spacing:.05em;color:var(--yellow);width:100%}.nx .vs{font-weight:700}.nx.out{color:var(--mute);background:none;padding:0 2px}
+details.cup .ft{margin-top:6px}
 .empty{padding:26px 16px;text-align:center;color:var(--mute);background:rgba(255,255,255,.08);border-radius:10px;margin-top:14px}
 footer{background:var(--cobalt);color:#fff;padding:48px max(5vw,16px)}
 footer .wrap{display:flex;gap:20px;align-items:center}
@@ -127,7 +154,7 @@ footer p{margin:0;font-size:14px;opacity:.85}
 <p class="dates" id="dates"></p>
 <div class="tally" id="tally"></div>
 <span class="note" id="note" hidden></span>
-<nav class="tabs" aria-label="Pages"><a href="#resultats" data-p="resultats">Ce week-end</a><a href="#a-venir" data-p="a-venir">Matchs à venir</a></nav>
+<nav class="tabs" aria-label="Pages"><a href="#resultats" data-p="resultats">Ce week-end</a><a href="#a-venir" data-p="a-venir">Matchs à venir</a><a href="#coupes" data-p="coupes">Coupes</a></nav>
 </div></header>
 <div class="frame"><main><div class="wrap">
 <div class="filters" id="filters"></div>
@@ -144,13 +171,13 @@ const fd=(s,o)=>pd(s).toLocaleDateString('fr-FR',o);
 const NOW=Date.now();
 const start=m=>{const d=pd(m.date);const[h,mi]=(m.heure||'23:59').split(':').map(Number);d.setHours(h||0,mi||0);return d.getTime()};
 const res=m=>{if(m.joue&&m.score_vga!=null&&m.score_adv!=null)return+m.score_vga>+m.score_adv?'win':+m.score_vga<+m.score_adv?'loss':'draw';
- return NOW-start(m)>8*3600e3?'post':''};
+ return m.heure&&NOW-start(m)>8*3600e3?'post':''};
 const CATS=['U7','U9','U11','U13','U15','U17','U18','U20','U21','Seniors','Loisirs'];
 const CC={U7:'#00a19a',U9:'#2fa84f',U11:'#f28c00',U13:'#e2001a',U15:'#8b3fa8',U17:'#0089cf',U18:'#0089cf',U20:'#172e70',U21:'#172e70',Seniors:'#02164d',Loisirs:'#6d6e71'};
 const badge=(c,cls='badge')=>{const col=CC[c]||'#6d6e71',t=c==='Seniors'?'SEN':c==='Loisirs'?'LOI':c;
  return `<svg class="${cls}" viewBox="0 0 44 52" aria-label="${esc(c)}" role="img"><path d="M22 2 41 8v17c0 12-8 20-19 25C11 45 3 37 3 25V8Z" fill="${col}" stroke="#fff" stroke-width="1.5"/><path d="M22 2 41 8v17c0 12-8 20-19 25" fill="#000" opacity=".12"/><path d="M8 11 22 6l14 5" stroke="#ffce00" stroke-width="2.5" fill="none"/><text x="22" y="${t.length>3?33:34}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="800" font-size="${t.length>3?12:14}" fill="#fff">${esc(t)}</text></svg>`};
 const SALLES=[['pate','Paté'],['brossolette','Brossolette'],['corneilles','Corneilles']];
-const PAGES={'resultats':{t:'Les matchs du week-end',d:D.courant||{weekend:D.weekend,matchs:D.matchs}},'a-venir':{t:'Les matchs à venir',d:D.a_venir||{matchs:[]}}};
+const PAGES={'resultats':{t:'Les matchs du week-end',d:D.courant||{weekend:D.weekend,matchs:D.matchs}},'a-venir':{t:'Les matchs à venir',d:D.a_venir||{matchs:[]}},'coupes':{t:'Le suivi des coupes',d:{matchs:[]}}};
 const CL=D.classements||{};
 let st={cat:'all',sexe:'all',lieu:'all'};
 try{st={...st,...JSON.parse(localStorage.getItem('vga-f3')||'{}')}}catch(e){}
@@ -179,9 +206,39 @@ return `<details class="m ${r}"><summary><div class="ics">${badge(m.categorie)}<
 ${m.tour_cle||CL[m.poule_id]?.lignes?.length?`<div class="ft"><span class="more">${m.barrage?'Barrage':m.tour_cle?'Tour':'Classement'}</span></div>`:''}</summary>${m.tour_cle?tourBlock(m):CL[m.poule_id]?.lignes?.length?table(m):''}</details>`};
 const column=(cls,label,L)=>{const days=[...new Set(L.map(m=>m.date))];
 return `<section class="col ${cls}"><h2>${label}<small>${L.length} match${L.length>1?'s':''}</small></h2>${L.length?days.map(d=>`<h3 class="day">${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}</h3><div class="list">${L.filter(m=>m.date===d).map(card).join('')}</div>`).join(''):'<div class="empty">Aucun match.</div>'}</section>`};
+const CUPC={cvm:'#f28c00',coupe_reg:'#7d8aa3',cdf:'#0055a4',tcf:'#0055a4'};
+const sexL=(c,x)=>c+' '+(x==='F'?'féminines':'masculins');
+const vs=(e)=>e.domicile?`VGA – ${esc(e.adversaire)}`:`${esc(e.adversaire)} – VGA`;
+const quand=e=>e.a_fixer?'date à fixer':esc(fd(e.date,{weekday:'short',day:'numeric',month:'short'}))+(e.heure?' · '+esc(e.heure):'');
+const step=(cls,lbl,sub,ic,title)=>`<li class="${cls}" title="${esc(title||lbl)}"><span class="dot">${ic||''}</span><b>${esc(lbl)}</b><small>${sub||'&nbsp;'}</small></li>`;
+const TROPHY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0Z" fill="currentColor"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M11 12h2v4h3v3H8v-3h3Z" fill="currentColor"/></svg>';
+const cupCard=e=>{const P=e.parcours||[],nx=e.prochain,alive=e.statut!=='eliminee';
+ let path=e.entree_directe?step('skip','Exempt','entrée directe','»','Entrée directe à ce tour'):'';
+ path+=P.map(p=>p.resultat==='win'?step('win',p.court,`${esc(p.score_vga)}-${esc(p.score_adv)}`,'✓',`${p.tour} : gagné ${p.score_vga}-${p.score_adv} contre ${p.adversaire}`)
+  :p.resultat==='loss'?step('loss',p.court,`${esc(p.score_vga)}-${esc(p.score_adv)}`,'✕',`${p.tour} : perdu ${p.score_vga}-${p.score_adv} contre ${p.adversaire}`)
+  :p.resultat==='exempt'?step('skip',p.court,'exempt','»',p.tour+' : exempt')
+  :step('next',p.court,p.a_fixer?'à fixer':esc(fd(p.date,{day:'numeric',month:'numeric'})),'',p.tour+' : prochain match')).join('');
+ if(alive){const S=e.suite||[];path+=S.map((x,i)=>step('todo'+(x.tour==='Finale'?' fin':''),x.court,x.tour==='Finale'?'':'',x.tour==='Finale'?TROPHY:'',x.tour+(x.cree?'':' (tirage à venir)'))).join('');
+  if(!S.length&&!nx&&e.statut!=='vainqueur')path+=step('todo','?','tirage','','Prochain tour : tirage à venir')}
+ const last=P[P.length-1];
+ const pill=e.statut==='vainqueur'?'<span class="pill win">Vainqueur</span>':alive?'<span class="pill on">En lice</span>':`<span class="pill off">Éliminée · ${esc(last?.court||'')}</span>`;
+ const lo=P.find(p=>p.resultat==='loss');
+ const info=nx?`<div class="nx"><span class="k">Prochain match</span><span><b>${esc(nx.tour)}</b> · ${quand(nx)}</span><span class="vs">${vs(nx)}</span>${nx.salle?(nx.maps?`<a class="lieu" href="${esc(nx.maps)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(nx.salle)}${nx.commune&&!nx.domicile?', '+esc(nx.commune):''}</a>`:`<span>${esc(nx.salle)}</span>`):''}</div>`
+  :alive&&e.statut!=='vainqueur'?`<div class="nx"><span class="k">Prochain tour</span><span><b>${esc(e.suite?.[0]?.tour||'Tour suivant')}</b> · tirage à venir</span></div>`
+  :lo?`<div class="nx out"><span>Éliminée en ${esc(lo.tour)} par ${esc(lo.adversaire)} (${esc(lo.score_vga)}-${esc(lo.score_adv)})</span></div>`:'';
+ const body=`<div class="rank"><p>Parcours</p><ul class="tour">${P.map(p=>`<li class="${p.resultat==='a_venir'?'us':''}"><span class="when">${esc(p.tour)} · ${quand(p)}</span><span class="t1 ${p.domicile&&p.resultat==='win'||!p.domicile&&p.resultat==='loss'?'w':''}">${p.domicile?'VGA':esc(p.adversaire||'Exempt')}</span><span class="sc">${p.resultat==='exempt'?'exempt':p.score_vga!=null?(p.domicile?`${esc(p.score_vga)} – ${esc(p.score_adv)}`:`${esc(p.score_adv)} – ${esc(p.score_vga)}`):'–'}</span><span class="t2 ${!p.domicile&&p.resultat==='win'||p.domicile&&p.resultat==='loss'?'w':''}">${p.domicile?esc(p.adversaire||'Exempt'):'VGA'}</span></li>`).join('')}</ul></div>${nx?.tour_cle&&TO[nx.tour_cle]?.rencontres?.length?tourBlock({tour_cle:nx.tour_cle,competition:''}):''}`;
+ return `<details class="cup ${alive?'alive':'out'}"><summary><div class="ch">${badge(e.categorie)}<div><h4>${esc(sexL(e.categorie,e.sexe))}</h4><span class="eq">${esc(e.equipe||'')}</span></div>${pill}</div><ol class="path">${path}</ol>${info}<div class="ft"><span class="more">${nx?.tour_cle&&TO[nx.tour_cle]?.rencontres?.length?'Parcours et tour':'Parcours'}</span></div></summary>${body}</details>`};
+const drawCoupes=()=>{const C=D.coupes||{familles:[]},Fm=C.familles||[],E=Fm.flatMap(f=>f.equipes),on=E.filter(e=>e.statut!=='eliminee').length,nx=E.filter(e=>e.prochain).length;
+document.getElementById('dates').textContent=C.saison?'Saison '+C.saison.replace('-','–'):'';
+document.getElementById('tally').innerHTML=[['u',on,'en lice'],['',E.length,'engagées'],['l',E.length-on,E.length-on>1?'éliminées':'éliminée'],['',nx,nx>1?'prochains matchs':'prochain match']].map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('');
+document.getElementById('filters').hidden=true;
+const c=document.getElementById('cols');c.className='';
+if(!E.length){c.innerHTML='<div class="empty">Aucune équipe engagée en coupe pour le moment.</div>';return}
+c.innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<section class="cupfam"><h2><i style="background:${CUPC[f.cle]||'#7d8aa3'}"></i>${esc(f.libelle)}<small>${n?`${n} équipe${n>1?'s':''} en lice sur ${f.equipes.length}`:`plus d’équipe en lice (${f.equipes.length} engagée${f.equipes.length>1?'s':''})`}</small></h2><div class="cups">${f.equipes.map(cupCard).join('')}</div></section>`}).join('')};
 const draw=()=>{const p=PAGES[page()];const M=(p.d.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
 document.querySelectorAll('.tabs a').forEach(a=>a.dataset.p===page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.getElementById('title').textContent=p.t;
+if(page()==='coupes')return drawCoupes();document.getElementById('filters').hidden=false;
 const w=p.d.weekend;document.getElementById('dates').textContent=w?('Du '+fd(w.debut,{weekday:'long',day:'numeric',month:'long'})+' au '+fd(w.fin,{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'';
 const R=M.map(res),wn=R.filter(x=>x==='win').length,ln=R.filter(x=>x==='loss').length,pn=R.filter(x=>x==='post').length,un=R.filter(x=>!x).length,dn=M.filter(m=>m.domicile).length;
 document.getElementById('tally').innerHTML=(page()==='a-venir'?[['',M.length,'matchs'],['u',dn,'à domicile'],['',M.length-dn,'à l’extérieur'],['',M.filter(m=>m.sexe==='F').length+' / '+M.filter(m=>m.sexe!=='F').length,'féminines / masculines']]:[['',M.length,'matchs'],['w',wn,wn>1?'victoires':'victoire'],['l',ln,ln>1?'défaites':'défaite'],['u',pn?pn:un,pn?(pn>1?'reportés':'reporté'):'à venir']]).map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('');

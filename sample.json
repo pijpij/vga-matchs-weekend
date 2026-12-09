@@ -3216,6 +3216,978 @@
      "vga": false
     }
    ]
+  },
+  "cup-u13m8": {
+   "nom": "8e de finale",
+   "competition": "Coupe du Val-de-Marne",
+   "rencontres": [
+    {
+     "date": "2026-12-12",
+     "heure": "14:00",
+     "equipe1": "Champigny Basket",
+     "equipe2": "Créteil Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "exempt": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "15:00",
+     "equipe1": "VGA Saint-Maur",
+     "equipe2": "Ivry Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "exempt": false,
+     "vga": true
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "15:00",
+     "equipe1": "Vincennes Basket",
+     "equipe2": "Nogent Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "exempt": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "16:00",
+     "equipe1": "Fontenay Basket",
+     "equipe2": "Thiais Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "exempt": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "",
+     "equipe1": "Charenton Basket",
+     "equipe2": "Exempt",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "exempt": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "16:30",
+     "equipe1": "Villejuif Basket",
+     "equipe2": "Bonneuil Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "exempt": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "17:00",
+     "equipe1": "Choisy Basket",
+     "equipe2": "Cachan Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "exempt": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-13",
+     "heure": "14:30",
+     "equipe1": "Sucy Basket",
+     "equipe2": "Le Perreux Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "exempt": false,
+     "vga": false
+    }
+   ]
   }
+ },
+ "coupes": {
+  "saison": "2026-2027",
+  "familles": [
+   {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "equipes": [
+     {
+      "cle": "200000002903197",
+      "categorie": "U11",
+      "sexe": "F",
+      "equipe": "VGA Saint-Maur",
+      "statut": "en_lice",
+      "elimine_au": null,
+      "entree_directe": false,
+      "parcours": [
+       {
+        "tour": "8e de finale",
+        "court": "8e",
+        "date": "2026-12-12",
+        "heure": "14:00",
+        "a_fixer": false,
+        "adversaire": "Vincennes Basket",
+        "domicile": false,
+        "score_vga": null,
+        "score_adv": null,
+        "resultat": "a_venir",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "Vincennes",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": {
+       "tour": "8e de finale",
+       "court": "8e",
+       "date": "2026-12-12",
+       "heure": "14:00",
+       "a_fixer": false,
+       "adversaire": "Vincennes Basket",
+       "domicile": false,
+       "score_vga": null,
+       "score_adv": null,
+       "resultat": "a_venir",
+       "forfait": false,
+       "salle": "Gymnase municipal",
+       "commune": "Vincennes",
+       "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+       "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      },
+      "suite": [
+       {
+        "tour": "Quart de finale",
+        "court": "¼",
+        "cree": false
+       },
+       {
+        "tour": "Demi-finale",
+        "court": "½",
+        "cree": false
+       },
+       {
+        "tour": "Finale",
+        "court": "Finale",
+        "cree": false
+       }
+      ],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002903196",
+      "categorie": "U13",
+      "sexe": "F",
+      "equipe": "VGA Saint-Maur",
+      "statut": "en_lice",
+      "elimine_au": null,
+      "entree_directe": false,
+      "parcours": [
+       {
+        "tour": "8e de finale",
+        "court": "8e",
+        "date": "2026-12-12",
+        "heure": "13:00",
+        "a_fixer": false,
+        "adversaire": "Val de Bièvre / Fresnes",
+        "domicile": true,
+        "score_vga": null,
+        "score_adv": null,
+        "resultat": "a_venir",
+        "forfait": false,
+        "salle": "Gymnase Paté",
+        "commune": "Saint-Maur-des-Fossés",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Paté",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": {
+       "tour": "8e de finale",
+       "court": "8e",
+       "date": "2026-12-12",
+       "heure": "13:00",
+       "a_fixer": false,
+       "adversaire": "Val de Bièvre / Fresnes",
+       "domicile": true,
+       "score_vga": null,
+       "score_adv": null,
+       "resultat": "a_venir",
+       "forfait": false,
+       "salle": "Gymnase Paté",
+       "commune": "Saint-Maur-des-Fossés",
+       "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Paté",
+       "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      },
+      "suite": [
+       {
+        "tour": "Quart de finale",
+        "court": "¼",
+        "cree": false
+       },
+       {
+        "tour": "Demi-finale",
+        "court": "½",
+        "cree": false
+       },
+       {
+        "tour": "Finale",
+        "court": "Finale",
+        "cree": false
+       }
+      ],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002900927",
+      "categorie": "U15",
+      "sexe": "F",
+      "equipe": "VGA Saint-Maur - 2",
+      "statut": "en_lice",
+      "elimine_au": null,
+      "entree_directe": true,
+      "parcours": [
+       {
+        "tour": "8e de finale",
+        "court": "8e",
+        "date": "2026-12-12",
+        "heure": "",
+        "a_fixer": true,
+        "adversaire": "Plessis-Trévise Basket",
+        "domicile": false,
+        "score_vga": null,
+        "score_adv": null,
+        "resultat": "a_venir",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "Plessis-Trévise",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": {
+       "tour": "8e de finale",
+       "court": "8e",
+       "date": "2026-12-12",
+       "heure": "",
+       "a_fixer": true,
+       "adversaire": "Plessis-Trévise Basket",
+       "domicile": false,
+       "score_vga": null,
+       "score_adv": null,
+       "resultat": "a_venir",
+       "forfait": false,
+       "salle": "Gymnase municipal",
+       "commune": "Plessis-Trévise",
+       "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+       "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      },
+      "suite": [
+       {
+        "tour": "Quart de finale",
+        "court": "¼",
+        "cree": false
+       },
+       {
+        "tour": "Demi-finale",
+        "court": "½",
+        "cree": false
+       },
+       {
+        "tour": "Finale",
+        "court": "Finale",
+        "cree": false
+       }
+      ],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002903195",
+      "categorie": "U18",
+      "sexe": "F",
+      "equipe": "VGA Saint-Maur - 2",
+      "statut": "en_lice",
+      "elimine_au": null,
+      "entree_directe": false,
+      "parcours": [
+       {
+        "tour": "8e de finale",
+        "court": "8e",
+        "date": "2026-12-13",
+        "heure": "11:00",
+        "a_fixer": false,
+        "adversaire": "Maisons-Alfort Basket",
+        "domicile": true,
+        "score_vga": null,
+        "score_adv": null,
+        "resultat": "a_venir",
+        "forfait": false,
+        "salle": "Gymnase des Corneilles",
+        "commune": "Saint-Maur-des-Fossés",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20des%20Corneilles",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": {
+       "tour": "8e de finale",
+       "court": "8e",
+       "date": "2026-12-13",
+       "heure": "11:00",
+       "a_fixer": false,
+       "adversaire": "Maisons-Alfort Basket",
+       "domicile": true,
+       "score_vga": null,
+       "score_adv": null,
+       "resultat": "a_venir",
+       "forfait": false,
+       "salle": "Gymnase des Corneilles",
+       "commune": "Saint-Maur-des-Fossés",
+       "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20des%20Corneilles",
+       "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      },
+      "suite": [
+       {
+        "tour": "Quart de finale",
+        "court": "¼",
+        "cree": false
+       },
+       {
+        "tour": "Demi-finale",
+        "court": "½",
+        "cree": false
+       },
+       {
+        "tour": "Finale",
+        "court": "Finale",
+        "cree": false
+       }
+      ],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002902177",
+      "categorie": "Seniors",
+      "sexe": "F",
+      "equipe": "VGA Saint-Maur",
+      "statut": "en_lice",
+      "elimine_au": null,
+      "entree_directe": false,
+      "parcours": [
+       {
+        "tour": "8e de finale",
+        "court": "8e",
+        "date": "2026-12-13",
+        "heure": "13:30",
+        "a_fixer": false,
+        "adversaire": "Créteil Basket",
+        "domicile": false,
+        "score_vga": null,
+        "score_adv": null,
+        "resultat": "a_venir",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "Créteil",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": {
+       "tour": "8e de finale",
+       "court": "8e",
+       "date": "2026-12-13",
+       "heure": "13:30",
+       "a_fixer": false,
+       "adversaire": "Créteil Basket",
+       "domicile": false,
+       "score_vga": null,
+       "score_adv": null,
+       "resultat": "a_venir",
+       "forfait": false,
+       "salle": "Gymnase municipal",
+       "commune": "Créteil",
+       "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+       "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      },
+      "suite": [
+       {
+        "tour": "Quart de finale",
+        "court": "¼",
+        "cree": false
+       },
+       {
+        "tour": "Demi-finale",
+        "court": "½",
+        "cree": false
+       },
+       {
+        "tour": "Finale",
+        "court": "Finale",
+        "cree": false
+       }
+      ],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002900633",
+      "categorie": "U13",
+      "sexe": "M",
+      "equipe": "VGA Saint-Maur",
+      "statut": "en_lice",
+      "elimine_au": null,
+      "entree_directe": false,
+      "parcours": [
+       {
+        "tour": "16e de finale",
+        "court": "16e",
+        "date": "2026-09-26",
+        "heure": "16:00",
+        "a_fixer": false,
+        "adversaire": "Bry Basket",
+        "domicile": false,
+        "score_vga": 79,
+        "score_adv": 24,
+        "resultat": "win",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "Bry",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       },
+       {
+        "tour": "8e de finale",
+        "court": "8e",
+        "date": "2026-12-12",
+        "heure": "15:00",
+        "a_fixer": false,
+        "adversaire": "Ivry Basket",
+        "domicile": true,
+        "score_vga": null,
+        "score_adv": null,
+        "resultat": "a_venir",
+        "forfait": false,
+        "salle": "Gymnase Paté",
+        "commune": "Saint-Maur-des-Fossés",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Paté",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+        "tour_cle": "cup-u13m8"
+       }
+      ],
+      "prochain": {
+       "tour": "8e de finale",
+       "court": "8e",
+       "date": "2026-12-12",
+       "heure": "15:00",
+       "a_fixer": false,
+       "adversaire": "Ivry Basket",
+       "domicile": true,
+       "score_vga": null,
+       "score_adv": null,
+       "resultat": "a_venir",
+       "forfait": false,
+       "salle": "Gymnase Paté",
+       "commune": "Saint-Maur-des-Fossés",
+       "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Paté",
+       "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+       "tour_cle": "cup-u13m8"
+      },
+      "suite": [
+       {
+        "tour": "Quart de finale",
+        "court": "¼",
+        "cree": false
+       },
+       {
+        "tour": "Demi-finale",
+        "court": "½",
+        "cree": false
+       },
+       {
+        "tour": "Finale",
+        "court": "Finale",
+        "cree": false
+       }
+      ],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002900634",
+      "categorie": "U15",
+      "sexe": "M",
+      "equipe": "VGA Saint-Maur",
+      "statut": "en_lice",
+      "elimine_au": null,
+      "entree_directe": false,
+      "parcours": [
+       {
+        "tour": "16e de finale",
+        "court": "16e",
+        "date": "2026-09-27",
+        "heure": "11:00",
+        "a_fixer": false,
+        "adversaire": "New Towns Kings",
+        "domicile": true,
+        "score_vga": 61,
+        "score_adv": 56,
+        "resultat": "win",
+        "forfait": false,
+        "salle": "Gymnase Paté",
+        "commune": "Saint-Maur-des-Fossés",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Paté",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       },
+       {
+        "tour": "8e de finale",
+        "court": "8e",
+        "date": "2026-12-12",
+        "heure": "15:30",
+        "a_fixer": false,
+        "adversaire": "Arcueil Basket",
+        "domicile": false,
+        "score_vga": null,
+        "score_adv": null,
+        "resultat": "a_venir",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "Arcueil",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": {
+       "tour": "8e de finale",
+       "court": "8e",
+       "date": "2026-12-12",
+       "heure": "15:30",
+       "a_fixer": false,
+       "adversaire": "Arcueil Basket",
+       "domicile": false,
+       "score_vga": null,
+       "score_adv": null,
+       "resultat": "a_venir",
+       "forfait": false,
+       "salle": "Gymnase municipal",
+       "commune": "Arcueil",
+       "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+       "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      },
+      "suite": [
+       {
+        "tour": "Quart de finale",
+        "court": "¼",
+        "cree": false
+       },
+       {
+        "tour": "Demi-finale",
+        "court": "½",
+        "cree": false
+       },
+       {
+        "tour": "Finale",
+        "court": "Finale",
+        "cree": false
+       }
+      ],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002900635",
+      "categorie": "U18",
+      "sexe": "M",
+      "equipe": "VGA Saint-Maur - 2",
+      "statut": "en_lice",
+      "elimine_au": null,
+      "entree_directe": false,
+      "parcours": [
+       {
+        "tour": "16e de finale",
+        "court": "16e",
+        "date": "2026-09-26",
+        "heure": "15:00",
+        "a_fixer": false,
+        "adversaire": "Vitry Basket",
+        "domicile": true,
+        "score_vga": 93,
+        "score_adv": 41,
+        "resultat": "win",
+        "forfait": false,
+        "salle": "Gymnase Paté",
+        "commune": "Saint-Maur-des-Fossés",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Paté",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       },
+       {
+        "tour": "8e de finale",
+        "court": "8e",
+        "date": "2026-12-13",
+        "heure": "15:30",
+        "a_fixer": false,
+        "adversaire": "VSG Basket",
+        "domicile": false,
+        "score_vga": null,
+        "score_adv": null,
+        "resultat": "a_venir",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "VSG",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": {
+       "tour": "8e de finale",
+       "court": "8e",
+       "date": "2026-12-13",
+       "heure": "15:30",
+       "a_fixer": false,
+       "adversaire": "VSG Basket",
+       "domicile": false,
+       "score_vga": null,
+       "score_adv": null,
+       "resultat": "a_venir",
+       "forfait": false,
+       "salle": "Gymnase municipal",
+       "commune": "VSG",
+       "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+       "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      },
+      "suite": [
+       {
+        "tour": "Quart de finale",
+        "court": "¼",
+        "cree": false
+       },
+       {
+        "tour": "Demi-finale",
+        "court": "½",
+        "cree": false
+       },
+       {
+        "tour": "Finale",
+        "court": "Finale",
+        "cree": false
+       }
+      ],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002900636",
+      "categorie": "U21",
+      "sexe": "M",
+      "equipe": "VGA Saint-Maur",
+      "statut": "en_lice",
+      "elimine_au": null,
+      "entree_directe": true,
+      "parcours": [
+       {
+        "tour": "8e de finale",
+        "court": "8e",
+        "date": "2026-12-12",
+        "heure": "19:00",
+        "a_fixer": false,
+        "adversaire": "Charenton Basket 2",
+        "domicile": true,
+        "score_vga": null,
+        "score_adv": null,
+        "resultat": "a_venir",
+        "forfait": false,
+        "salle": "Gymnase Pierre Brossolette",
+        "commune": "Saint-Maur-des-Fossés",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": {
+       "tour": "8e de finale",
+       "court": "8e",
+       "date": "2026-12-12",
+       "heure": "19:00",
+       "a_fixer": false,
+       "adversaire": "Charenton Basket 2",
+       "domicile": true,
+       "score_vga": null,
+       "score_adv": null,
+       "resultat": "a_venir",
+       "forfait": false,
+       "salle": "Gymnase Pierre Brossolette",
+       "commune": "Saint-Maur-des-Fossés",
+       "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pierre%20Brossolette",
+       "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      },
+      "suite": [
+       {
+        "tour": "Quart de finale",
+        "court": "¼",
+        "cree": false
+       },
+       {
+        "tour": "Demi-finale",
+        "court": "½",
+        "cree": false
+       },
+       {
+        "tour": "Finale",
+        "court": "Finale",
+        "cree": false
+       }
+      ],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002902175",
+      "categorie": "Seniors",
+      "sexe": "M",
+      "equipe": "VGA Saint-Maur",
+      "statut": "en_lice",
+      "elimine_au": null,
+      "entree_directe": true,
+      "parcours": [
+       {
+        "tour": "8e de finale",
+        "court": "8e",
+        "date": "2026-11-21",
+        "heure": "",
+        "a_fixer": true,
+        "adversaire": "L'Haÿ-les-Roses Basket",
+        "domicile": false,
+        "score_vga": null,
+        "score_adv": null,
+        "resultat": "a_venir",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "L'Haÿ-les-Roses",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": {
+       "tour": "8e de finale",
+       "court": "8e",
+       "date": "2026-11-21",
+       "heure": "",
+       "a_fixer": true,
+       "adversaire": "L'Haÿ-les-Roses Basket",
+       "domicile": false,
+       "score_vga": null,
+       "score_adv": null,
+       "resultat": "a_venir",
+       "forfait": false,
+       "salle": "Gymnase municipal",
+       "commune": "L'Haÿ-les-Roses",
+       "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+       "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      },
+      "suite": [
+       {
+        "tour": "Quart de finale",
+        "court": "¼",
+        "cree": false
+       },
+       {
+        "tour": "Demi-finale",
+        "court": "½",
+        "cree": false
+       },
+       {
+        "tour": "Finale",
+        "court": "Finale",
+        "cree": false
+       }
+      ],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002900585",
+      "categorie": "U11",
+      "sexe": "M",
+      "equipe": "VGA Saint-Maur",
+      "statut": "eliminee",
+      "elimine_au": "16e de finale",
+      "entree_directe": false,
+      "parcours": [
+       {
+        "tour": "16e de finale",
+        "court": "16e",
+        "date": "2026-10-17",
+        "heure": "14:00",
+        "a_fixer": false,
+        "adversaire": "Charenton Basket",
+        "domicile": false,
+        "score_vga": 9,
+        "score_adv": 78,
+        "resultat": "loss",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "Charenton",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": null,
+      "suite": [],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     }
+    ]
+   },
+   {
+    "cle": "cdf",
+    "libelle": "Coupe de France",
+    "equipes": [
+     {
+      "cle": "200000002898438",
+      "categorie": "U18",
+      "sexe": "F",
+      "equipe": "VGA Saint-Maur",
+      "statut": "eliminee",
+      "elimine_au": "2e tour",
+      "entree_directe": true,
+      "parcours": [
+       {
+        "tour": "2e tour",
+        "court": "T2",
+        "date": "2026-11-03",
+        "heure": "19:45",
+        "a_fixer": false,
+        "adversaire": "Paris Rive Gauche",
+        "domicile": false,
+        "score_vga": 59,
+        "score_adv": 76,
+        "resultat": "loss",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "Paris Rive Gauche",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": null,
+      "suite": [],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002898441",
+      "categorie": "U18",
+      "sexe": "M",
+      "equipe": "VGA Saint-Maur",
+      "statut": "eliminee",
+      "elimine_au": "2e tour",
+      "entree_directe": false,
+      "parcours": [
+       {
+        "tour": "1er tour",
+        "court": "T1",
+        "date": "2026-10-08",
+        "heure": "20:00",
+        "a_fixer": false,
+        "adversaire": "CTC Centre Essonne",
+        "domicile": false,
+        "score_vga": 76,
+        "score_adv": 73,
+        "resultat": "win",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "CTC Centre Essonne",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       },
+       {
+        "tour": "2e tour",
+        "court": "T2",
+        "date": "2026-11-03",
+        "heure": "19:30",
+        "a_fixer": false,
+        "adversaire": "Boulogne-Billancourt",
+        "domicile": true,
+        "score_vga": 68,
+        "score_adv": 109,
+        "resultat": "loss",
+        "forfait": false,
+        "salle": "Gymnase Paté",
+        "commune": "Saint-Maur-des-Fossés",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Paté",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": null,
+      "suite": [],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     }
+    ]
+   },
+   {
+    "cle": "tcf",
+    "libelle": "Trophée Coupe de France",
+    "equipes": [
+     {
+      "cle": "200000002898426",
+      "categorie": "Seniors",
+      "sexe": "F",
+      "equipe": "VGA Saint-Maur",
+      "statut": "eliminee",
+      "elimine_au": "2e tour",
+      "entree_directe": true,
+      "parcours": [
+       {
+        "tour": "2e tour",
+        "court": "T2",
+        "date": "2026-10-16",
+        "heure": "21:00",
+        "a_fixer": false,
+        "adversaire": "Stade Français",
+        "domicile": true,
+        "score_vga": 57,
+        "score_adv": 84,
+        "resultat": "loss",
+        "forfait": false,
+        "salle": "Gymnase Paté",
+        "commune": "Saint-Maur-des-Fossés",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Paté",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": null,
+      "suite": [],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     },
+     {
+      "cle": "200000002898415",
+      "categorie": "Seniors",
+      "sexe": "M",
+      "equipe": "VGA Saint-Maur",
+      "statut": "eliminee",
+      "elimine_au": "2e tour",
+      "entree_directe": true,
+      "parcours": [
+       {
+        "tour": "2e tour",
+        "court": "T2",
+        "date": "2026-10-08",
+        "heure": "20:30",
+        "a_fixer": false,
+        "adversaire": "Malakoff Basket",
+        "domicile": false,
+        "score_vga": 56,
+        "score_adv": 61,
+        "resultat": "loss",
+        "forfait": false,
+        "salle": "Gymnase municipal",
+        "commune": "Malakoff",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20municipal",
+        "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+       }
+      ],
+      "prochain": null,
+      "suite": [],
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+     }
+    ]
+   }
+  ]
  }
 }
