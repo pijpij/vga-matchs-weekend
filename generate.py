@@ -246,6 +246,8 @@ def fetch_weekend(base, token, cid, fri, sun):
         url = r.get("url_competition") or ""
         if url and not url.startswith("http"):
             url = "https://competitions.ffbb.com/" + url.lstrip("/")
+        # url_competition pointe vers la page du match : on garde la page de la compétition
+        url = re.sub(r"/match/[^/?#]+/?$", "", url)
         equipe_vga = r.get("nomEquipe1") if dom else r.get("nomEquipe2")
         cat, sexe = classify(comp, equipe_vga or "")
         matchs.append({
