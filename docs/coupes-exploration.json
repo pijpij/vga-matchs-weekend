@@ -1,0 +1,1297 @@
+{
+ "_note": "Extrait de l'API FFBB (api.ffbb.app, collections ffbbserver_rencontres et ffbbserver_competitions), club 11823, saison 2026-2027, relevé le 2026-12-10. Sans jeton ni donnée personnelle.",
+ "rencontres_vga_coupe": [
+  {
+   "id": "200000014807826",
+   "date_rencontre": "2026-09-26T15:00:00",
+   "nomEquipe1": "VIE AU GRAND AIR SAINT MAUR - 2",
+   "nomEquipe2": "ENTENTE SPORTIVE DE VITRY",
+   "resultatEquipe1": "93",
+   "resultatEquipe2": "41",
+   "joue": true,
+   "validee": true,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005386333",
+   "idEngagementEquipe2": "200000005386334",
+   "idOrganismeEquipe1": "11823",
+   "idOrganismeEquipe2": "11811",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u18m16/match/200000014807826",
+   "competition": {
+    "id": "200000002900635",
+    "code": "U18M16",
+    "nom": "CVM U18M 16EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "U18"
+   },
+   "poule": {
+    "id": "200000003061550",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": true
+  },
+  {
+   "id": "200000014807878",
+   "date_rencontre": "2026-09-26T16:00:00",
+   "nomEquipe1": "BRY SUR MARNE BASKET CLUB",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR",
+   "resultatEquipe1": "24",
+   "resultatEquipe2": "79",
+   "joue": true,
+   "validee": true,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005386406",
+   "idEngagementEquipe2": "200000005386407",
+   "idOrganismeEquipe1": "11820",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u13m16/match/200000014807878",
+   "competition": {
+    "id": "200000002900633",
+    "code": "U13M16",
+    "nom": "CVM U13M 16EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "U13"
+   },
+   "poule": {
+    "id": "200000003061552",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": false
+  },
+  {
+   "id": "200000014807865",
+   "date_rencontre": "2026-09-27T11:00:00",
+   "nomEquipe1": "VIE AU GRAND AIR SAINT MAUR",
+   "nomEquipe2": "NEW TOWNS KINGS",
+   "resultatEquipe1": "61",
+   "resultatEquipe2": "56",
+   "joue": true,
+   "validee": true,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005386380",
+   "idEngagementEquipe2": "200000005386381",
+   "idOrganismeEquipe1": "11823",
+   "idOrganismeEquipe2": "11799",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u15m16/match/200000014807865",
+   "competition": {
+    "id": "200000002900634",
+    "code": "U15M16",
+    "nom": "CVM U15M 16EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "U15"
+   },
+   "poule": {
+    "id": "200000003061551",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": true
+  },
+  {
+   "id": "200000014731601",
+   "date_rencontre": "2026-10-08T20:00:00",
+   "nomEquipe1": "IE - CTC CENTRE ESSONNE",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR",
+   "resultatEquipe1": "73",
+   "resultatEquipe2": "76",
+   "joue": true,
+   "validee": true,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005352475",
+   "idEngagementEquipe2": "200000005352486",
+   "idOrganismeEquipe1": "11692",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/competitions/cfu18m-1/match/200000014731601",
+   "competition": {
+    "id": "200000002898441",
+    "code": "CFU18M-1",
+    "nom": "Coupe de France U18M - 1er Tour Régional",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "U18"
+   },
+   "poule": {
+    "id": "200000003057036",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cdf",
+    "libelle": "Coupe de France",
+    "phase": null
+   },
+   "vga_domicile": false
+  },
+  {
+   "id": "200000014827542",
+   "date_rencontre": "2026-10-08T20:30:00",
+   "nomEquipe1": "USM MALAKOFF",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR",
+   "resultatEquipe1": "61",
+   "resultatEquipe2": "56",
+   "joue": true,
+   "validee": true,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005390551",
+   "idEngagementEquipe2": "200000005390543",
+   "idOrganismeEquipe1": "11747",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/competitions/tcsm-1/match/200000014827542",
+   "competition": {
+    "id": "200000002900978",
+    "code": "TCSM-2",
+    "nom": "Trophée Coupe de France Séniors Masculins 2ème Tour",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "SE"
+   },
+   "poule": {
+    "id": "200000003062090",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cdf",
+    "libelle": "Coupe de France",
+    "phase": null
+   },
+   "vga_domicile": false
+  },
+  {
+   "id": "200000014828053",
+   "date_rencontre": "2026-10-16T21:00:00",
+   "nomEquipe1": "VIE AU GRAND AIR SAINT MAUR",
+   "nomEquipe2": "STADE FRANCAIS BASKET",
+   "resultatEquipe1": "57",
+   "resultatEquipe2": "84",
+   "joue": true,
+   "validee": true,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005390657",
+   "idEngagementEquipe2": "200000005390650",
+   "idOrganismeEquipe1": "11823",
+   "idOrganismeEquipe2": "11506",
+   "url_competition": "/ligues/idf/competitions/tcsf-1/match/200000014828053",
+   "competition": {
+    "id": "200000002900984",
+    "code": "TCSF-2",
+    "nom": "Trophée Coupe de France Séniors Féminins 2ème Tour",
+    "typeCompetition": "COUPE",
+    "sexe": "F",
+    "categorie": "SE"
+   },
+   "poule": {
+    "id": "200000003062120",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cdf",
+    "libelle": "Coupe de France",
+    "phase": null
+   },
+   "vga_domicile": true
+  },
+  {
+   "id": "200000014806310",
+   "date_rencontre": "2026-10-17T14:00:00",
+   "nomEquipe1": "SAINT CHARLES CHARENTON SAINT MAURICE",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR",
+   "resultatEquipe1": "78",
+   "resultatEquipe2": "9",
+   "joue": true,
+   "validee": true,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005385868",
+   "idEngagementEquipe2": "200000005385869",
+   "idOrganismeEquipe1": "11818",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u11m16/match/200000014806310",
+   "competition": {
+    "id": "200000002900585",
+    "code": "U11M16",
+    "nom": "CVM U11M 16EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "U11"
+   },
+   "poule": {
+    "id": "200000003061490",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": false
+  },
+  {
+   "id": "200000014857278",
+   "date_rencontre": "2026-11-03T19:30:00",
+   "nomEquipe1": "VIE AU GRAND AIR SAINT MAUR",
+   "nomEquipe2": "AC BOULOGNE BILLANCOURT",
+   "resultatEquipe1": "68",
+   "resultatEquipe2": "109",
+   "joue": true,
+   "validee": true,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005403306",
+   "idEngagementEquipe2": "200000005403301",
+   "idOrganismeEquipe1": "11823",
+   "idOrganismeEquipe2": "11719",
+   "url_competition": "/ligues/idf/competitions/cfu18m-1/match/200000014857278",
+   "competition": {
+    "id": "200000002901887",
+    "code": "CFU18M-2",
+    "nom": "Coupe de France U18M - 2ème Tour Régional",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "U18"
+   },
+   "poule": {
+    "id": "200000003063777",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cdf",
+    "libelle": "Coupe de France",
+    "phase": null
+   },
+   "vga_domicile": true
+  },
+  {
+   "id": "200000014857271",
+   "date_rencontre": "2026-11-03T19:45:00",
+   "nomEquipe1": "IE - CTC PARIS RIVE GAUCHE",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR",
+   "resultatEquipe1": "76",
+   "resultatEquipe2": "59",
+   "joue": true,
+   "validee": true,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005403262",
+   "idEngagementEquipe2": "200000005403265",
+   "idOrganismeEquipe1": "11522",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/competitions/cfu18f-1/match/200000014857271",
+   "competition": {
+    "id": "200000002901886",
+    "code": "CFU18F-2",
+    "nom": "Coupe de France U18F - 2ème Tour Régional",
+    "typeCompetition": "COUPE",
+    "sexe": "F",
+    "categorie": "U18"
+   },
+   "poule": {
+    "id": "200000003063775",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cdf",
+    "libelle": "Coupe de France",
+    "phase": null
+   },
+   "vga_domicile": false
+  },
+  {
+   "id": "200000014965196",
+   "date_rencontre": "2026-11-21T00:00:00",
+   "nomEquipe1": "CA DE L'HAY LES ROSES",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR",
+   "resultatEquipe1": null,
+   "resultatEquipe2": null,
+   "joue": false,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005435068",
+   "idEngagementEquipe2": "200000005435078",
+   "idOrganismeEquipe1": "11807",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/comites/0094/competitions/sm16/match/200000014965196",
+   "competition": {
+    "id": "200000002903467",
+    "code": "SM8",
+    "nom": "CVM SENIOR M 8EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "SE"
+   },
+   "poule": {
+    "id": "200000003067865",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": false
+  },
+  {
+   "id": "200000014968033",
+   "date_rencontre": "2026-12-05T15:00:00",
+   "nomEquipe1": "VIE AU GRAND AIR SAINT MAUR",
+   "nomEquipe2": "CSM BONNEUIL SUR MARNE",
+   "resultatEquipe1": "32",
+   "resultatEquipe2": "62",
+   "joue": true,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005437390",
+   "idEngagementEquipe2": "200000005437389",
+   "idOrganismeEquipe1": "11823",
+   "idOrganismeEquipe2": "11832",
+   "url_competition": "/ligues/idf/comites/0094/competitions/dfu13-b1d/match/200000014968033",
+   "competition": {
+    "id": "200000002903663",
+    "code": "AR13F",
+    "nom": "ACCESSION REGION U13F",
+    "typeCompetition": "COUPE",
+    "sexe": "F",
+    "categorie": "U13"
+   },
+   "poule": {
+    "id": "200000003068103",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "championnat",
+    "libelle": "Régionale",
+    "phase": "R"
+   },
+   "vga_domicile": true
+  },
+  {
+   "id": "200000014960294",
+   "date_rencontre": "2026-12-12T00:00:00",
+   "nomEquipe1": "USM PLESSIS TREVISE",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR - 2",
+   "resultatEquipe1": null,
+   "resultatEquipe2": null,
+   "joue": false,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005430324",
+   "idEngagementEquipe2": "200000005430325",
+   "idOrganismeEquipe1": "11828",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u15f16/match/200000014960294",
+   "competition": {
+    "id": "200000002903193",
+    "code": "U15F8",
+    "nom": "CVM U15F 8EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "F",
+    "categorie": "U15"
+   },
+   "poule": {
+    "id": "200000003067403",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": false
+  },
+  {
+   "id": "200000014960303",
+   "date_rencontre": "2026-12-12T13:00:00",
+   "nomEquipe1": "VIE AU GRAND AIR SAINT MAUR",
+   "nomEquipe2": "IE - CTC VAL DE BIEVRE - AAS FRESNES",
+   "resultatEquipe1": null,
+   "resultatEquipe2": null,
+   "joue": false,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005430343",
+   "idEngagementEquipe2": "200000005430344",
+   "idOrganismeEquipe1": "11823",
+   "idOrganismeEquipe2": "11798",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u13f8/match/200000014960303",
+   "competition": {
+    "id": "200000002903196",
+    "code": "U13F8",
+    "nom": "CVM U13F 8EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "F",
+    "categorie": "U13"
+   },
+   "poule": {
+    "id": "200000003067405",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": true
+  },
+  {
+   "id": "200000014960314",
+   "date_rencontre": "2026-12-12T14:00:00",
+   "nomEquipe1": "BAC VINCENNES",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR",
+   "resultatEquipe1": null,
+   "resultatEquipe2": null,
+   "joue": false,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005430366",
+   "idEngagementEquipe2": "200000005430367",
+   "idOrganismeEquipe1": "11804",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u11f8/match/200000014960314",
+   "competition": {
+    "id": "200000002903197",
+    "code": "U11F8",
+    "nom": "CVM U11F 8EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "F",
+    "categorie": "U11"
+   },
+   "poule": {
+    "id": "200000003067407",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": false
+  },
+  {
+   "id": "200000014958821",
+   "date_rencontre": "2026-12-12T15:00:00",
+   "nomEquipe1": "VIE AU GRAND AIR SAINT MAUR",
+   "nomEquipe2": "UNION SPORTIVE IVRY BASKETBALL",
+   "resultatEquipe1": null,
+   "resultatEquipe2": null,
+   "joue": false,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005429996",
+   "idEngagementEquipe2": "200000005429998",
+   "idOrganismeEquipe1": "11823",
+   "idOrganismeEquipe2": "11826",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u13m8/match/200000014958821",
+   "competition": {
+    "id": "200000002903172",
+    "code": "U13M8",
+    "nom": "CVM U13M 8EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "U13"
+   },
+   "poule": {
+    "id": "200000003067371",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": true
+  },
+  {
+   "id": "200000014958829",
+   "date_rencontre": "2026-12-12T15:30:00",
+   "nomEquipe1": "COSM ARCUEIL",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR",
+   "resultatEquipe1": null,
+   "resultatEquipe2": null,
+   "joue": false,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005430016",
+   "idEngagementEquipe2": "200000005430018",
+   "idOrganismeEquipe1": "11830",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u15m8/match/200000014958829",
+   "competition": {
+    "id": "200000002903174",
+    "code": "U15M8",
+    "nom": "CVM U15M 8EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "U15"
+   },
+   "poule": {
+    "id": "200000003067373",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": false
+  },
+  {
+   "id": "200000014958841",
+   "date_rencontre": "2026-12-12T19:00:00",
+   "nomEquipe1": "VIE AU GRAND AIR SAINT MAUR",
+   "nomEquipe2": "SAINT CHARLES CHARENTON SAINT MAURICE - 2",
+   "resultatEquipe1": null,
+   "resultatEquipe2": null,
+   "joue": false,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005430052",
+   "idEngagementEquipe2": "200000005430040",
+   "idOrganismeEquipe1": "11823",
+   "idOrganismeEquipe2": "11818",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u21m8/match/200000014958841",
+   "competition": {
+    "id": "200000002903176",
+    "code": "U21M8",
+    "nom": "CVM U21M 8EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "U21"
+   },
+   "poule": {
+    "id": "200000003067375",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": true
+  },
+  {
+   "id": "200000014960301",
+   "date_rencontre": "2026-12-13T11:00:00",
+   "nomEquipe1": "VIE AU GRAND AIR SAINT MAUR - 2",
+   "nomEquipe2": "AS LIBERTE MAISONS ALFORT",
+   "resultatEquipe1": null,
+   "resultatEquipe2": null,
+   "joue": false,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005430340",
+   "idEngagementEquipe2": "200000005430331",
+   "idOrganismeEquipe1": "11823",
+   "idOrganismeEquipe2": "11802",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u18f8/match/200000014960301",
+   "competition": {
+    "id": "200000002903195",
+    "code": "U18F8",
+    "nom": "CVM U18F 8EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "F",
+    "categorie": "U18"
+   },
+   "poule": {
+    "id": "200000003067404",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": true
+  },
+  {
+   "id": "200000014867870",
+   "date_rencontre": "2026-12-13T13:30:00",
+   "nomEquipe1": "AS CRETEIL",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR",
+   "resultatEquipe1": null,
+   "resultatEquipe2": null,
+   "joue": false,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005407645",
+   "idEngagementEquipe2": "200000005407657",
+   "idOrganismeEquipe1": "11801",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/comites/0094/competitions/sf8/match/200000014867870",
+   "competition": {
+    "id": "200000002902177",
+    "code": "SF8",
+    "nom": "CVM SENIOR F 8EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "F",
+    "categorie": "SE"
+   },
+   "poule": {
+    "id": "200000003064468",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": false
+  },
+  {
+   "id": "200000014958832",
+   "date_rencontre": "2026-12-13T15:30:00",
+   "nomEquipe1": "VSG BASKET",
+   "nomEquipe2": "VIE AU GRAND AIR SAINT MAUR - 2",
+   "resultatEquipe1": null,
+   "resultatEquipe2": null,
+   "joue": false,
+   "validee": false,
+   "remise": false,
+   "forfaitEquipe1": false,
+   "forfaitEquipe2": false,
+   "defautEquipe1": false,
+   "defautEquipe2": false,
+   "idEngagementEquipe1": "200000005430023",
+   "idEngagementEquipe2": "200000005430026",
+   "idOrganismeEquipe1": "200000002678722",
+   "idOrganismeEquipe2": "11823",
+   "url_competition": "/ligues/idf/comites/0094/competitions/u18m8/match/200000014958832",
+   "competition": {
+    "id": "200000002903175",
+    "code": "U18M8",
+    "nom": "CVM U18M 8EME FINALE",
+    "typeCompetition": "COUPE",
+    "sexe": "M",
+    "categorie": "U18"
+   },
+   "poule": {
+    "id": "200000003067374",
+    "nom": "Poule A"
+   },
+   "type_compet_page": {
+    "cle": "cvm",
+    "libelle": "Coupe du Val-de-Marne",
+    "phase": null
+   },
+   "vga_domicile": false
+  }
+ ],
+ "chaines_de_tours": {
+  "200000002900636": {
+   "racine": "CVM U21M 16EME FINALE",
+   "sexe": "M",
+   "categorie": "U21",
+   "tours": [
+    {
+     "id": "200000002900636",
+     "code": "U21M16",
+     "nom": "CVM U21M 16EME FINALE",
+     "phase_code": "1/16",
+     "niveau": 1,
+     "nb_rencontres": 5,
+     "nb_jouees": 5,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002903176",
+     "code": "U21M8",
+     "nom": "CVM U21M 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 2,
+     "nb_rencontres": 8,
+     "nb_jouees": 1,
+     "exempts": 0,
+     "vga_presente": true
+    }
+   ]
+  },
+  "200000002903197": {
+   "racine": "CVM U11F 8EME FINALE",
+   "sexe": "F",
+   "categorie": "U11",
+   "tours": [
+    {
+     "id": "200000002903197",
+     "code": "U11F8",
+     "nom": "CVM U11F 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 1,
+     "nb_rencontres": 7,
+     "nb_jouees": 0,
+     "exempts": 0,
+     "vga_presente": true
+    }
+   ]
+  },
+  "200000002902177": {
+   "racine": "CVM SENIOR F 8EME FINALE",
+   "sexe": "F",
+   "categorie": "SE",
+   "tours": [
+    {
+     "id": "200000002902177",
+     "code": "SF8",
+     "nom": "CVM SENIOR F 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 1,
+     "nb_rencontres": 6,
+     "nb_jouees": 4,
+     "exempts": 0,
+     "vga_presente": true
+    }
+   ]
+  },
+  "200000002898438": {
+   "racine": "Coupe de France U18F - 1er Tour Régional",
+   "sexe": "F",
+   "categorie": "U18",
+   "tours": [
+    {
+     "id": "200000002898438",
+     "code": "CFU18F-1",
+     "nom": "Coupe de France U18F - 1er Tour Régional",
+     "phase_code": "T1",
+     "niveau": 1,
+     "nb_rencontres": 6,
+     "nb_jouees": 6,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002901886",
+     "code": "CFU18F-2",
+     "nom": "Coupe de France U18F - 2ème Tour Régional",
+     "phase_code": "T2",
+     "niveau": 2,
+     "nb_rencontres": 4,
+     "nb_jouees": 4,
+     "exempts": 0,
+     "vga_presente": true
+    },
+    {
+     "id": "200000002903166",
+     "code": "CFU18F-3",
+     "nom": "Coupe de France U18F - 3ème Tour Régional",
+     "phase_code": "T3",
+     "niveau": 3,
+     "nb_rencontres": 2,
+     "nb_jouees": 2,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002903454",
+     "code": "CFU18F-4",
+     "nom": "Coupe de France U18F - 4ème Tour Régional",
+     "phase_code": "1/4",
+     "niveau": 4,
+     "nb_rencontres": 1,
+     "nb_jouees": 1,
+     "exempts": 0,
+     "vga_presente": false
+    }
+   ]
+  },
+  "200000002900635": {
+   "racine": "CVM U18M 16EME FINALE",
+   "sexe": "M",
+   "categorie": "U18",
+   "tours": [
+    {
+     "id": "200000002900635",
+     "code": "U18M16",
+     "nom": "CVM U18M 16EME FINALE",
+     "phase_code": "1/16",
+     "niveau": 1,
+     "nb_rencontres": 15,
+     "nb_jouees": 15,
+     "exempts": 0,
+     "vga_presente": true
+    },
+    {
+     "id": "200000002903175",
+     "code": "U18M8",
+     "nom": "CVM U18M 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 2,
+     "nb_rencontres": 8,
+     "nb_jouees": 0,
+     "exempts": 0,
+     "vga_presente": true
+    }
+   ]
+  },
+  "200000002900634": {
+   "racine": "CVM U15M 16EME FINALE",
+   "sexe": "M",
+   "categorie": "U15",
+   "tours": [
+    {
+     "id": "200000002900634",
+     "code": "U15M16",
+     "nom": "CVM U15M 16EME FINALE",
+     "phase_code": "1/16",
+     "niveau": 1,
+     "nb_rencontres": 14,
+     "nb_jouees": 14,
+     "exempts": 0,
+     "vga_presente": true
+    },
+    {
+     "id": "200000002903174",
+     "code": "U15M8",
+     "nom": "CVM U15M 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 2,
+     "nb_rencontres": 8,
+     "nb_jouees": 0,
+     "exempts": 0,
+     "vga_presente": true
+    }
+   ]
+  },
+  "200000002902175": {
+   "racine": "CVM SENIOR M 16EME FINALE",
+   "sexe": "M",
+   "categorie": "SE",
+   "tours": [
+    {
+     "id": "200000002902175",
+     "code": "SM16",
+     "nom": "CVM SENIOR M 16EME FINALE",
+     "phase_code": "1/16",
+     "niveau": 1,
+     "nb_rencontres": 12,
+     "nb_jouees": 11,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002903467",
+     "code": "SM8",
+     "nom": "CVM SENIOR M 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 2,
+     "nb_rencontres": 6,
+     "nb_jouees": 0,
+     "exempts": 0,
+     "vga_presente": true
+    }
+   ]
+  },
+  "200000002901054": {
+   "racine": "Départementale féminine U13 - Brassage 1ere Division",
+   "sexe": "F",
+   "categorie": "U13",
+   "tours": [
+    {
+     "id": "200000002901054",
+     "code": "DFU13-B1D",
+     "nom": "Départementale féminine U13 - Brassage 1ere Division",
+     "phase_code": "B1",
+     "niveau": 1,
+     "nb_rencontres": 30,
+     "nb_jouees": 24,
+     "exempts": 5,
+     "vga_presente": true
+    },
+    {
+     "id": "200000002903663",
+     "code": "AR13F",
+     "nom": "ACCESSION REGION U13F",
+     "phase_code": "Phase 2",
+     "niveau": 2,
+     "nb_rencontres": 1,
+     "nb_jouees": 1,
+     "exempts": 0,
+     "vga_presente": true
+    }
+   ]
+  },
+  "200000002903196": {
+   "racine": "CVM U13F 8EME FINALE",
+   "sexe": "F",
+   "categorie": "U13",
+   "tours": [
+    {
+     "id": "200000002903196",
+     "code": "U13F8",
+     "nom": "CVM U13F 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 1,
+     "nb_rencontres": 7,
+     "nb_jouees": 0,
+     "exempts": 2,
+     "vga_presente": true
+    }
+   ]
+  },
+  "200000002898441": {
+   "racine": "Coupe de France U18M - 1er Tour Régional",
+   "sexe": "M",
+   "categorie": "U18",
+   "tours": [
+    {
+     "id": "200000002898441",
+     "code": "CFU18M-1",
+     "nom": "Coupe de France U18M - 1er Tour Régional",
+     "phase_code": "T1",
+     "niveau": 1,
+     "nb_rencontres": 13,
+     "nb_jouees": 13,
+     "exempts": 0,
+     "vga_presente": true
+    },
+    {
+     "id": "200000002901887",
+     "code": "CFU18M-2",
+     "nom": "Coupe de France U18M - 2ème Tour Régional",
+     "phase_code": "T2",
+     "niveau": 2,
+     "nb_rencontres": 7,
+     "nb_jouees": 7,
+     "exempts": 0,
+     "vga_presente": true
+    },
+    {
+     "id": "200000002903167",
+     "code": "CFU18M-3",
+     "nom": "Coupe de France U18M - 3ème Tour Régional",
+     "phase_code": "T3",
+     "niveau": 3,
+     "nb_rencontres": 4,
+     "nb_jouees": 4,
+     "exempts": 0,
+     "vga_presente": false
+    }
+   ]
+  },
+  "200000002900633": {
+   "racine": "CVM U13M 16EME FINALE",
+   "sexe": "M",
+   "categorie": "U13",
+   "tours": [
+    {
+     "id": "200000002900633",
+     "code": "U13M16",
+     "nom": "CVM U13M 16EME FINALE",
+     "phase_code": "1/16",
+     "niveau": 1,
+     "nb_rencontres": 13,
+     "nb_jouees": 13,
+     "exempts": 0,
+     "vga_presente": true
+    },
+    {
+     "id": "200000002903172",
+     "code": "U13M8",
+     "nom": "CVM U13M 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 2,
+     "nb_rencontres": 8,
+     "nb_jouees": 0,
+     "exempts": 0,
+     "vga_presente": true
+    }
+   ]
+  },
+  "200000002900585": {
+   "racine": "CVM U11M 16EME FINALE",
+   "sexe": "M",
+   "categorie": "U11",
+   "tours": [
+    {
+     "id": "200000002900585",
+     "code": "U11M16",
+     "nom": "CVM U11M 16EME FINALE",
+     "phase_code": "1/16",
+     "niveau": 1,
+     "nb_rencontres": 13,
+     "nb_jouees": 13,
+     "exempts": 0,
+     "vga_presente": true
+    },
+    {
+     "id": "200000002903171",
+     "code": "U11M8",
+     "nom": "CVM U11M 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 2,
+     "nb_rencontres": 8,
+     "nb_jouees": 1,
+     "exempts": 0,
+     "vga_presente": false
+    }
+   ]
+  },
+  "200000002900927": {
+   "racine": "CVM U15F 16EME FINALE",
+   "sexe": "F",
+   "categorie": "U15",
+   "tours": [
+    {
+     "id": "200000002900927",
+     "code": "U15F16",
+     "nom": "CVM U15F 16EME FINALE",
+     "phase_code": "1/16",
+     "niveau": 1,
+     "nb_rencontres": 1,
+     "nb_jouees": 1,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002903193",
+     "code": "U15F8",
+     "nom": "CVM U15F 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 2,
+     "nb_rencontres": 8,
+     "nb_jouees": 0,
+     "exempts": 1,
+     "vga_presente": true
+    }
+   ]
+  },
+  "200000002898415": {
+   "racine": "Trophée Coupe de France Séniors Masculins 1er Tour",
+   "sexe": "M",
+   "categorie": "SE",
+   "tours": [
+    {
+     "id": "200000002898415",
+     "code": "TCSM-1",
+     "nom": "Trophée Coupe de France Séniors Masculins 1er Tour",
+     "phase_code": "T1",
+     "niveau": 1,
+     "nb_rencontres": 19,
+     "nb_jouees": 19,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002900978",
+     "code": "TCSM-2",
+     "nom": "Trophée Coupe de France Séniors Masculins 2ème Tour",
+     "phase_code": "T2",
+     "niveau": 2,
+     "nb_rencontres": 16,
+     "nb_jouees": 16,
+     "exempts": 0,
+     "vga_presente": true
+    },
+    {
+     "id": "200000002901676",
+     "code": "TCSM-3",
+     "nom": "Trophée Coupe de France Séniors Masculins 3ème Tour",
+     "phase_code": "T3",
+     "niveau": 3,
+     "nb_rencontres": 8,
+     "nb_jouees": 8,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002903168",
+     "code": "TCSM-4",
+     "nom": "Trophée Coupe de France Séniors Masculins 4ème Tour",
+     "phase_code": "1/4",
+     "niveau": 4,
+     "nb_rencontres": 4,
+     "nb_jouees": 4,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002903453",
+     "code": "TCSM-5",
+     "nom": "Trophée Coupe de France Séniors Masculins 5ème Tour",
+     "phase_code": "T5",
+     "niveau": 5,
+     "nb_rencontres": 2,
+     "nb_jouees": 2,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002903748",
+     "code": "TCSM-6",
+     "nom": "Trophée Coupe de France Séniors Masculins 6ème Tour",
+     "phase_code": "T6",
+     "niveau": 6,
+     "nb_rencontres": 1,
+     "nb_jouees": 1,
+     "exempts": 0,
+     "vga_presente": false
+    }
+   ]
+  },
+  "200000002898426": {
+   "racine": "Trophée Coupe de France Séniors Féminins 1er Tour",
+   "sexe": "F",
+   "categorie": "SE",
+   "tours": [
+    {
+     "id": "200000002898426",
+     "code": "TCSF-1",
+     "nom": "Trophée Coupe de France Séniors Féminins 1er Tour",
+     "phase_code": "T1",
+     "niveau": 1,
+     "nb_rencontres": 6,
+     "nb_jouees": 6,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002900984",
+     "code": "TCSF-2",
+     "nom": "Trophée Coupe de France Séniors Féminins 2ème Tour",
+     "phase_code": "T2",
+     "niveau": 2,
+     "nb_rencontres": 8,
+     "nb_jouees": 8,
+     "exempts": 0,
+     "vga_presente": true
+    },
+    {
+     "id": "200000002902650",
+     "code": "TCSF-3",
+     "nom": "Trophée Coupe de France Séniors Féminins 3ème Tour",
+     "phase_code": "T3",
+     "niveau": 3,
+     "nb_rencontres": 4,
+     "nb_jouees": 4,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002903169",
+     "code": "TCSF-4",
+     "nom": "Trophée Coupe de France Séniors Féminins 4ème Tour",
+     "phase_code": "1/4",
+     "niveau": 4,
+     "nb_rencontres": 2,
+     "nb_jouees": 2,
+     "exempts": 0,
+     "vga_presente": false
+    },
+    {
+     "id": "200000002903610",
+     "code": "TCSF-5",
+     "nom": "Trophée Coupe de France Séniors Féminins 5ème Tour",
+     "phase_code": "T5",
+     "niveau": 5,
+     "nb_rencontres": 1,
+     "nb_jouees": 1,
+     "exempts": 0,
+     "vga_presente": false
+    }
+   ]
+  },
+  "200000002903195": {
+   "racine": "CVM U18F 8EME FINALE",
+   "sexe": "F",
+   "categorie": "U18",
+   "tours": [
+    {
+     "id": "200000002903195",
+     "code": "U18F8",
+     "nom": "CVM U18F 8EME FINALE",
+     "phase_code": "1/8",
+     "niveau": 1,
+     "nb_rencontres": 7,
+     "nb_jouees": 0,
+     "exempts": 1,
+     "vga_presente": true
+    }
+   ]
+  }
+ }
+}
