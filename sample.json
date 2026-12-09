@@ -647,6 +647,34 @@
     "adresse": "Maisons-Alfort",
     "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Saint-Exup%C3%A9ry%2C%20Maisons-Alfort",
     "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+   },
+   {
+    "date": "2026-12-12",
+    "heure": "16:00",
+    "competition": "U13 féminines · Accession Région",
+    "categorie": "U13",
+    "sexe": "F",
+    "journee": 213031,
+    "domicile": true,
+    "equipe_vga": "VGA Saint-Maur",
+    "adversaire": "Nogent Basket",
+    "score_vga": null,
+    "score_adv": null,
+    "joue": false,
+    "salle": "Gymnase Paté",
+    "salle_cle": "pate",
+    "commune": "Saint-Maur-des-Fossés",
+    "poule_id": "9901",
+    "type_compet": {
+     "cle": "championnat",
+     "libelle": "Barrage d'accession régionale",
+     "phase": "R"
+    },
+    "adresse": "Saint-Maur-des-Fossés",
+    "maps": null,
+    "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+    "barrage": true,
+    "tour_cle": "9901"
    }
   ]
  },
@@ -3156,6 +3184,32 @@
      "heure": "20:30",
      "equipe1": "Vincennes Basket 2",
      "equipe2": "Thiais Basket 2",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    }
+   ]
+  },
+  "9901": {
+   "nom": "Barrage d'accession",
+   "competition": "U13 féminines · Accession Région",
+   "rencontres": [
+    {
+     "date": "2026-12-12",
+     "heure": "16:00",
+     "equipe1": "VGA Saint-Maur",
+     "equipe2": "Nogent Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": true
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "14:00",
+     "equipe1": "Vincennes Basket",
+     "equipe2": "Ivry Basket",
      "score1": null,
      "score2": null,
      "joue": false,

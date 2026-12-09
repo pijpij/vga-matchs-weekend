@@ -172,7 +172,10 @@ def type_competition(comp):
            or re.search(r"\b[NRD][MF]?\s?(\d)\b", t)
            or re.search(r"\b(?:REGIONALE|DEPARTEMENTALE)\s+(\d)\b", t))
     n = num.group(1) if num else ""
-    if " TQR " in w or "QUALIF" in t:
+    if "ACCESSION" in t or "BARRAGE" in t:
+        phase = "R" if niveau == "R" or "REGION" in t else niveau
+        libelle = "Barrage d'accession" + (" régionale" if phase == "R" else " nationale" if phase == "N" else "")
+    elif " TQR " in w or "QUALIF" in t:
         phase, libelle = "TQR", "Tournoi qualificatif régional"
     elif niveau:
         phase = niveau + n
@@ -323,6 +326,11 @@ TOUR_FIELDS = ["id", "nom", "rencontres.id", "rencontres.numeroJournee", "rencon
                "rencontres.joue", "rencontres.date_rencontre", "rencontres.horaire"]
 
 
+def est_barrage(comp):
+    """Match de barrage pour l'accession (pas de classement : on montre les rencontres du barrage)."""
+    return bool(re.search(r"ACCESSION|BARRAGE", (comp or "").upper()))
+
+
 def nom_tour(*textes, nb_rencontres=None):
     """« 16e de finale », « 8e de finale », « Quart de finale »… d'après le nom, sinon le nombre de rencontres."""
     import re
@@ -367,7 +375,9 @@ def fetch_tour(base, token, match, club_nom):
             "score1": _int(r1) if joue else None, "score2": _int(r2) if joue else None, "joue": joue,
             "vga": str(r.get("id")) == str(match.get("id")) or (cle_club and (cle_club in e1.upper() or cle_club in e2.upper())),
         })
-    return {"nom": nom_tour(match.get("competition"), p.get("nom"), nb_rencontres=len(rencontres)),
+    nom = "Barrage d'accession" if est_barrage(match.get("competition")) else \
+        nom_tour(match.get("competition"), p.get("nom"), nb_rencontres=len(rencontres))
+    return {"nom": nom,
             "competition": (match.get("type_compet") or {}).get("libelle"), "rencontres": rencontres}
 
 
@@ -415,8 +425,10 @@ def fetch(day, etat=None):
     apply_trends(classements, etat if etat is not None else {})
     tours = {}
     for m in courant["matchs"] + a_venir["matchs"]:
-        if (m.get("type_compet") or {}).get("cle") in (None, "championnat") or not m.get("poule_id"):
+        barrage = est_barrage(m.get("competition"))
+        if not m.get("poule_id") or (not barrage and (m.get("type_compet") or {}).get("cle") in (None, "championnat")):
             continue
+        m["barrage"] = barrage
         cle = str(m["poule_id"])
         m["tour_cle"] = cle
         if cle not in tours:
