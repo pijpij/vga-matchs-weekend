@@ -115,9 +115,10 @@ def find_club(base, token):
 
 
 def weekend_for(day):
-    """Lun–mar : week-end précédent (résultats). Mer–dim : week-end à venir/en cours."""
+    """Lun–ven : week-end précédent (résultats). Sam–dim : week-end en cours.
+    Bascule à minuit dans la nuit du vendredi au samedi (heure de Paris)."""
     wd = day.weekday()  # lundi = 0
-    sat = day - dt.timedelta(days=wd + 2) if wd <= 1 else day + dt.timedelta(days=5 - wd)
+    sat = day - dt.timedelta(days=wd - 5) if wd >= 5 else day - dt.timedelta(days=wd + 2)
     return sat - dt.timedelta(days=1), sat + dt.timedelta(days=1)  # vendredi -> dimanche
 
 

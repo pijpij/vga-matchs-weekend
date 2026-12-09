@@ -1,6 +1,6 @@
 # Matchs du week-end de la VGA Saint-Maur
 
-Page qui résume les matchs du week-end (vendredi au dimanche) de toutes les équipes du club de basket VGA Saint-Maur, avec les données de l'API FFBB (client de référence : [nickdesi/ffbb-data-client](https://github.com/nickdesi/ffbb-data-client)). Le lundi et le mardi, elle montre les résultats du week-end passé ; à partir du mercredi, le week-end à venir.
+Page qui résume les matchs du week-end (vendredi au dimanche) de toutes les équipes du club de basket VGA Saint-Maur, avec les données de l'API FFBB (client de référence : [nickdesi/ffbb-data-client](https://github.com/nickdesi/ffbb-data-client)). Du lundi au vendredi, l'onglet « Ce week-end » montre les résultats du week-end passé ; il bascule sur le nouveau week-end à minuit dans la nuit du vendredi au samedi.
 
 ## Fichiers
 
@@ -25,7 +25,7 @@ Page qui résume les matchs du week-end (vendredi au dimanche) de toutes les éq
    ```
 4. L'adresse de la page est la sortie `PageUrl` de la pile (CloudFront met environ 5 minutes à s'activer).
 
-Mises à jour automatiques (heure de Paris) : vendredi 18 h, samedi et dimanche toutes les 2 h de 10 h à 22 h, lundi et mercredi 8 h.
+Mises à jour automatiques (heure de Paris) : vendredi 18 h, samedi 0 h 05 (bascule des onglets), samedi et dimanche toutes les 2 h de 10 h à 22 h, lundi et mercredi 8 h.
 
 Coût attendu : quelques centimes par mois au plus (une soixantaine d'exécutions Lambda par mois, quelques Ko dans S3, trafic CloudFront minime).
 

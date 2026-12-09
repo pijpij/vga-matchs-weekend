@@ -85,6 +85,11 @@ Resources:
           Properties:
             ScheduleExpression: cron(0 18 ? * FRI *)
             ScheduleExpressionTimezone: Europe/Paris
+        Bascule:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(5 0 ? * SAT *)
+            ScheduleExpressionTimezone: Europe/Paris
         WeekEnd:
           Type: ScheduleV2
           Properties:
