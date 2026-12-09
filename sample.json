@@ -147,7 +147,8 @@
      "cle": "coupe_reg",
      "libelle": "Coupe régionale",
      "phase": null
-    }
+    },
+    "tour_cle": "17539|8"
    },
    {
     "date": "2026-12-05",
@@ -216,7 +217,8 @@
      "cle": "cvm",
      "libelle": "Coupe du Val-de-Marne",
      "phase": null
-    }
+    },
+    "tour_cle": "2497|9"
    },
    {
     "date": "2026-12-06",
@@ -285,7 +287,8 @@
      "cle": "cdf",
      "libelle": "Coupe de France",
      "phase": null
-    }
+    },
+    "tour_cle": "16339|10"
    },
    {
     "date": "2026-12-06",
@@ -339,7 +342,8 @@
      "cle": "cvm",
      "libelle": "Coupe du Val-de-Marne",
      "phase": null
-    }
+    },
+    "tour_cle": "59180|10"
    },
    {
     "date": "2026-12-12",
@@ -500,7 +504,8 @@
      "cle": "cdf",
      "libelle": "Coupe de France",
      "phase": null
-    }
+    },
+    "tour_cle": "16339|11"
    },
    {
     "date": "2026-12-13",
@@ -714,7 +719,8 @@
     "cle": "coupe_reg",
     "libelle": "Coupe régionale",
     "phase": null
-   }
+   },
+   "tour_cle": "17539|8"
   },
   {
    "date": "2026-12-05",
@@ -783,7 +789,8 @@
     "cle": "cvm",
     "libelle": "Coupe du Val-de-Marne",
     "phase": null
-   }
+   },
+   "tour_cle": "2497|9"
   },
   {
    "date": "2026-12-06",
@@ -852,7 +859,8 @@
     "cle": "cdf",
     "libelle": "Coupe de France",
     "phase": null
-   }
+   },
+   "tour_cle": "16339|10"
   },
   {
    "date": "2026-12-06",
@@ -2528,6 +2536,518 @@
      "encaisses": 344,
      "difference": 106,
      "tendance": 0
+    }
+   ]
+  }
+ },
+ "tours": {
+  "17539|8": {
+   "nom": "Quart de finale",
+   "competition": "Coupe régionale",
+   "rencontres": [
+    {
+     "date": "2026-12-05",
+     "heure": "14:00",
+     "equipe1": "Maisons-Alfort Basket",
+     "equipe2": "Choisy Basket",
+     "score1": 78,
+     "score2": 69,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-05",
+     "heure": "15:30",
+     "equipe1": "VGA Saint-Maur",
+     "equipe2": "Fontenay-sous-Bois Basket",
+     "score1": 61,
+     "score2": 57,
+     "joue": true,
+     "vga": true
+    },
+    {
+     "date": "2026-12-05",
+     "heure": "16:00",
+     "equipe1": "Le Perreux Basket",
+     "equipe2": "Thiais Basket",
+     "score1": 70,
+     "score2": 85,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-05",
+     "heure": "16:00",
+     "equipe1": "Cachan Basket",
+     "equipe2": "Fontenay Basket",
+     "score1": 59,
+     "score2": 85,
+     "joue": true,
+     "vga": false
+    }
+   ]
+  },
+  "2497|9": {
+   "nom": "8e de finale",
+   "competition": "Coupe du Val-de-Marne",
+   "rencontres": [
+    {
+     "date": "2026-12-05",
+     "heure": "16:00",
+     "equipe1": "Créteil Basket",
+     "equipe2": "Joinville Basket",
+     "score1": 53,
+     "score2": 76,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-05",
+     "heure": "18:30",
+     "equipe1": "Villejuif Basket",
+     "equipe2": "Fontenay Basket",
+     "score1": 77,
+     "score2": 69,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-05",
+     "heure": "18:30",
+     "equipe1": "Bonneuil Basket",
+     "equipe2": "Thiais Basket",
+     "score1": 82,
+     "score2": 59,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-05",
+     "heure": "18:30",
+     "equipe1": "Villiers Basket",
+     "equipe2": "Nogent Basket",
+     "score1": 88,
+     "score2": 46,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-05",
+     "heure": "20:30",
+     "equipe1": "Vincennes Basket",
+     "equipe2": "Maisons-Alfort Basket",
+     "score1": 61,
+     "score2": 88,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-05",
+     "heure": "20:30",
+     "equipe1": "Champigny Basket",
+     "equipe2": "Alfortville Basket",
+     "score1": 85,
+     "score2": 64,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-05",
+     "heure": "20:30",
+     "equipe1": "VGA Saint-Maur",
+     "equipe2": "Le Perreux Basket",
+     "score1": 69,
+     "score2": 64,
+     "joue": true,
+     "vga": true
+    },
+    {
+     "date": "2026-12-05",
+     "heure": "20:30",
+     "equipe1": "Ivry Basket",
+     "equipe2": "Sucy Basket",
+     "score1": 79,
+     "score2": 82,
+     "joue": true,
+     "vga": false
+    }
+   ]
+  },
+  "16339|10": {
+   "nom": "16e de finale",
+   "competition": "Coupe de France",
+   "rencontres": [
+    {
+     "date": "2026-12-06",
+     "heure": "14:00",
+     "equipe1": "Sucy Basket",
+     "equipe2": "Nogent Basket",
+     "score1": 72,
+     "score2": 71,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "14:00",
+     "equipe1": "Ivry Basket",
+     "equipe2": "Cachan Basket",
+     "score1": 47,
+     "score2": 83,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "14:00",
+     "equipe1": "Vincennes Basket",
+     "equipe2": "Villiers Basket",
+     "score1": 47,
+     "score2": 64,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "14:00",
+     "equipe1": "Le Perreux Basket",
+     "equipe2": "Vitry Basket",
+     "score1": 49,
+     "score2": 51,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "14:00",
+     "equipe1": "Alfortville Basket",
+     "equipe2": "Maisons-Alfort Basket",
+     "score1": 78,
+     "score2": 69,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "15:30",
+     "equipe1": "Charenton Basket",
+     "equipe2": "VGA Saint-Maur 1",
+     "score1": 76,
+     "score2": 81,
+     "joue": true,
+     "vga": true
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "16:00",
+     "equipe1": "Fontenay Basket",
+     "equipe2": "Charenton Basket",
+     "score1": 80,
+     "score2": 62,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "16:00",
+     "equipe1": "Villejuif Basket",
+     "equipe2": "Créteil Basket",
+     "score1": 84,
+     "score2": 61,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "16:00",
+     "equipe1": "Sucy Basket 2",
+     "equipe2": "Nogent Basket 2",
+     "score1": 65,
+     "score2": 68,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "16:00",
+     "equipe1": "Vincennes Basket 2",
+     "equipe2": "Villiers Basket 2",
+     "score1": 72,
+     "score2": 85,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "18:30",
+     "equipe1": "Choisy Basket",
+     "equipe2": "Joinville Basket",
+     "score1": 54,
+     "score2": 46,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "18:30",
+     "equipe1": "Alfortville Basket 2",
+     "equipe2": "Maisons-Alfort Basket 2",
+     "score1": 69,
+     "score2": 90,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "18:30",
+     "equipe1": "Thiais Basket",
+     "equipe2": "Orly Basket",
+     "score1": 57,
+     "score2": 71,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "18:30",
+     "equipe1": "Choisy Basket 2",
+     "equipe2": "Joinville Basket 2",
+     "score1": 89,
+     "score2": 47,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "18:30",
+     "equipe1": "Fontenay Basket 2",
+     "equipe2": "Charenton Basket 2",
+     "score1": 84,
+     "score2": 77,
+     "joue": true,
+     "vga": false
+    },
+    {
+     "date": "2026-12-06",
+     "heure": "20:30",
+     "equipe1": "Ivry Basket 2",
+     "equipe2": "Cachan Basket 2",
+     "score1": 69,
+     "score2": 69,
+     "joue": true,
+     "vga": false
+    }
+   ]
+  },
+  "59180|10": {
+   "nom": "Quart de finale",
+   "competition": "Coupe du Val-de-Marne",
+   "rencontres": [
+    {
+     "date": "2026-12-11",
+     "heure": "18:30",
+     "equipe1": "Maisons-Alfort Basket",
+     "equipe2": "Alfortville Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-11",
+     "heure": "18:30",
+     "equipe1": "Bonneuil Basket",
+     "equipe2": "Orly Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-11",
+     "heure": "18:30",
+     "equipe1": "Joinville Basket",
+     "equipe2": "Champigny Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-11",
+     "heure": "20:45",
+     "equipe1": "Alfortville Basket",
+     "equipe2": "VGA Saint-Maur 2",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": true
+    }
+   ]
+  },
+  "16339|11": {
+   "nom": "16e de finale",
+   "competition": "Coupe de France",
+   "rencontres": [
+    {
+     "date": "2026-12-12",
+     "heure": "14:00",
+     "equipe1": "Vincennes Basket",
+     "equipe2": "Thiais Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "14:00",
+     "equipe1": "Charenton Basket",
+     "equipe2": "Fontenay Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "14:00",
+     "equipe1": "Charenton Basket 2",
+     "equipe2": "Fontenay Basket 2",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "14:00",
+     "equipe1": "Sucy Basket",
+     "equipe2": "Le Perreux Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "16:00",
+     "equipe1": "Sucy Basket 2",
+     "equipe2": "Le Perreux Basket 2",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "16:00",
+     "equipe1": "Alfortville Basket",
+     "equipe2": "Joinville Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "16:00",
+     "equipe1": "Cachan Basket",
+     "equipe2": "Ivry Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "16:00",
+     "equipe1": "Vitry Basket",
+     "equipe2": "Champigny Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "18:30",
+     "equipe1": "Villejuif Basket",
+     "equipe2": "Maisons-Alfort Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "18:30",
+     "equipe1": "Créteil Basket",
+     "equipe2": "Villiers Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "18:30",
+     "equipe1": "Bonneuil Basket",
+     "equipe2": "Orly Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "18:30",
+     "equipe1": "Villejuif Basket 2",
+     "equipe2": "Maisons-Alfort Basket 2",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "18:30",
+     "equipe1": "Alfortville Basket 2",
+     "equipe2": "Joinville Basket 2",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "20:30",
+     "equipe1": "Vitry Basket 2",
+     "equipe2": "Champigny Basket 2",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "20:30",
+     "equipe1": "VGA Saint-Maur 1",
+     "equipe2": "Ivry Basket",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": true
+    },
+    {
+     "date": "2026-12-12",
+     "heure": "20:30",
+     "equipe1": "Vincennes Basket 2",
+     "equipe2": "Thiais Basket 2",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false
     }
    ]
   }

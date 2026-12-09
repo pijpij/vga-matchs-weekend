@@ -95,6 +95,15 @@ tr.us .tm{color:var(--vga);font-weight:800}
 .lg.crest{background:#172e70 url("__CREST__") center/70% no-repeat}
 .tr{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 12px Barlow;border:1.5px solid}
 .tr.up{color:var(--win);background:rgba(95,227,154,.15)}.tr.dn{color:var(--loss);background:rgba(255,138,128,.15)}.tr.eq{color:var(--mute)}
+.tn{color:#ffce00}
+ul.tour{list-style:none;margin:0;padding:0}
+ul.tour li{display:grid;grid-template-columns:86px minmax(0,1fr) 72px minmax(0,1fr);gap:8px;align-items:center;padding:7px 6px;border-bottom:1px solid var(--line);font-size:14px}
+ul.tour li.us{background:rgba(255,206,0,.16);font-weight:700}
+ul.tour .when{color:var(--mute);font-size:12px;white-space:nowrap}
+ul.tour .t1{text-align:right}ul.tour .w{font-weight:800;color:#fff}
+ul.tour li.us .t1,ul.tour li.us .t2{color:var(--vga)}
+ul.tour .sc{text-align:center;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){ul.tour li{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);font-size:13px}ul.tour .when{grid-column:1/-1}}
 .empty{padding:26px 16px;text-align:center;color:var(--mute);background:rgba(255,255,255,.08);border-radius:10px;margin-top:14px}
 footer{background:var(--cobalt);color:#fff;padding:48px max(5vw,16px)}
 footer .wrap{display:flex;gap:20px;align-items:center}
@@ -159,11 +168,15 @@ const compIcon=tc=>{if(!tc)return'';const k=tc.cle;let g;
   g=`<path d="M6 5h20" stroke="${body}" stroke-width="2"/><path d="M8 4h16v7a8 8 0 0 1-16 0Z" fill="${body}"/>${k==='cdf'?'<path d="M13.3 4h5.4v14.4a8 8 0 0 1-5.4 0Z" fill="#fff"/><path d="M18.7 4H24v7a8 8 0 0 1-5.3 7.5Z" fill="#ef4135"/>':''}<path d="M8 6.5H4.5v2.5a5 5 0 0 0 4.6 5M24 6.5h3.5v2.5a5 5 0 0 1-4.6 5" fill="none" stroke="${body}" stroke-width="2"/><rect x="14.5" y="18.5" width="3" height="4" fill="${body}"/><rect x="10" y="22.5" width="12" height="4.5" rx="1" fill="${body}"/>${k==='cvm'?'<text x="16" y="13.5" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="800" font-size="6.5" fill="#fff">CVM</text>':''}`}
  return `<svg class="ci" viewBox="0 0 32 30" role="img" aria-label="${esc(tc.libelle)}">${g}</svg>`};
 const compLabel=tc=>!tc?'':tc.cle==='championnat'?(tc.libelle==='Championnat'&&tc.phase?'Championnat '+tc.phase:tc.libelle):tc.libelle;
+const TO=D.tours||{};
+const tourBlock=m=>{const t=TO[m.tour_cle];if(!t||!t.rencontres?.length)return '<div class="rank"><p>Rencontres du tour pas encore disponibles.</p></div>';
+ return `<div class="rank"><p>${esc(t.competition||m.competition)} · <b class="tn">${esc(t.nom)}</b> · ${t.rencontres.length} rencontre${t.rencontres.length>1?'s':''}</p><ul class="tour">${t.rencontres.map(r=>{const w1=r.joue&&+r.score1>+r.score2,w2=r.joue&&+r.score2>+r.score1;
+ return `<li class="${r.vga?'us':''}"><span class="when">${r.date?esc(fd(r.date,{weekday:'short',day:'numeric'})):''}${r.heure?' · '+esc(r.heure):''}</span><span class="t1 ${w1?'w':''}">${esc(r.equipe1)}</span><span class="sc">${r.joue?`${esc(r.score1)} – ${esc(r.score2)}`:'–'}</span><span class="t2 ${w2?'w':''}">${esc(r.equipe2)}</span></li>`}).join('')}</ul></div>`};
 const card=m=>{const r=res(m);const us=`<div class="row us"><span>${esc(m.equipe_vga)}</span><b>${m.joue?esc(m.score_vga):''}</b></div>`;const them=`<div class="row"><span>${esc(m.adversaire)}</span><b>${m.joue?esc(m.score_adv):''}</b></div>`;
 const rl={win:'Victoire',loss:'Défaite',draw:'Nul',post:'Reporté'}[r]||'';
 return `<details class="m ${r}"><summary><div class="ics">${badge(m.categorie)}${compIcon(m.type_compet)}</div><div class="hd"><b>${esc(m.heure||'--:--')}</b><span title="${esc(m.competition)}">${esc(m.competition)}${m.journee?' · J'+esc(m.journee):''}</span></div>
 ${m.domicile?us+them:them+us}
-<div class="meta">${m.type_compet?`<span class="ct ${esc(m.type_compet.cle)}">${esc(compLabel(m.type_compet))}</span>`:''}<span class="tag ${m.domicile?'':'ext'}">${m.domicile?'Domicile':'Extérieur'}</span>${rl?`<span class="res ${r}">${rl}</span>`:''}${m.salle?`<span>${esc(m.salle)}${m.commune&&!m.domicile?', '+esc(m.commune):''}</span>`:''}<span class="more">Classement</span></div></summary>${table(m)}</details>`};
+<div class="meta">${m.type_compet?`<span class="ct ${esc(m.type_compet.cle)}">${esc(compLabel(m.type_compet))}</span>`:''}<span class="tag ${m.domicile?'':'ext'}">${m.domicile?'Domicile':'Extérieur'}</span>${rl?`<span class="res ${r}">${rl}</span>`:''}${m.salle?`<span>${esc(m.salle)}${m.commune&&!m.domicile?', '+esc(m.commune):''}</span>`:''}<span class="more">${m.tour_cle?'Tour':'Classement'}</span></div></summary>${m.tour_cle?tourBlock(m):table(m)}</details>`};
 const column=(cls,label,L)=>{const days=[...new Set(L.map(m=>m.date))];
 return `<section class="col ${cls}"><h2>${label}<small>${L.length} match${L.length>1?'s':''}</small></h2>${L.length?days.map(d=>`<h3 class="day">${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}</h3><div class="list">${L.filter(m=>m.date===d).map(card).join('')}</div>`).join(''):'<div class="empty">Aucun match.</div>'}</section>`};
 const draw=()=>{const p=PAGES[page()];const M=(p.d.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));

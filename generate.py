@@ -277,6 +277,65 @@ def fetch_classement(base, token, poule_id, cid):
             "lignes": lignes}
 
 
+TOUR_FIELDS = ["id", "nom", "rencontres.id", "rencontres.numeroJournee", "rencontres.nomEquipe1",
+               "rencontres.nomEquipe2", "rencontres.resultatEquipe1", "rencontres.resultatEquipe2",
+               "rencontres.joue", "rencontres.date_rencontre", "rencontres.horaire"]
+
+
+def nom_tour(*textes, nb_rencontres=None):
+    """« 16e de finale », « 8e de finale », « Quart de finale »… d'après le nom, sinon le nombre de rencontres."""
+    import re
+    import unicodedata
+    for txt in textes:
+        t = unicodedata.normalize("NFD", txt or "").encode("ascii", "ignore").decode().upper()
+        m = re.search(r"\b(\d{1,2})\s?(?:E|EME|IEME|EMES)?\s+(?:DE\s+)?FINALE", t)
+        if m:
+            return f"{int(m.group(1))}e de finale"
+        if "QUART" in t:
+            return "Quart de finale"
+        if "DEMI" in t:
+            return "Demi-finale"
+        if re.search(r"\bFINALE\b", t):
+            return "Finale"
+        m = re.search(r"\b(\d{1,2})\s?(?:E|ER|EME|IEME)\s+TOUR\b", t)
+        if m:
+            return f"{int(m.group(1))}{'er' if m.group(1) == '1' else 'e'} tour"
+    if nb_rencontres:
+        return {1: "Finale", 2: "Demi-finale", 4: "Quart de finale"}.get(nb_rencontres, f"{nb_rencontres}e de finale")
+    return "Tour de coupe"
+
+
+def fetch_tour(base, token, match, club_nom):
+    """Rencontres du même tour de coupe que `match` (même poule, même journée)."""
+    q = [("fields[]", f) for f in TOUR_FIELDS] + [("deep[rencontres][_limit]", "300")]
+    data = get_json(f"{base}items/ffbbserver_poules/{match['poule_id']}?" + urllib.parse.urlencode(q), token)
+    p = data.get("data", data) if isinstance(data, dict) else {}
+    rows = p.get("rencontres") or []
+    j = match.get("journee")
+    meme = [r for r in rows if j is None or str(r.get("numeroJournee")) == str(j)] or rows
+    cle_club = (club_nom or "").upper()
+    rencontres = []
+    for r in sorted(meme, key=lambda r: (str(r.get("date_rencontre") or ""), str(r.get("horaire") or ""))):
+        e1, e2 = r.get("nomEquipe1") or "", r.get("nomEquipe2") or ""
+        r1, r2 = r.get("resultatEquipe1"), r.get("resultatEquipe2")
+        joue = bool(r.get("joue")) and r1 not in (None, "") and r2 not in (None, "")
+        rencontres.append({
+            "date": str(r.get("date_rencontre") or "")[:10], "heure": heure(r),
+            "equipe1": e1, "equipe2": e2,
+            "score1": _int(r1) if joue else None, "score2": _int(r2) if joue else None, "joue": joue,
+            "vga": str(r.get("id")) == str(match.get("id")) or (cle_club and (cle_club in e1.upper() or cle_club in e2.upper())),
+        })
+    return {"nom": nom_tour(match.get("competition"), p.get("nom"), nb_rencontres=len(rencontres)),
+            "competition": (match.get("type_compet") or {}).get("libelle"), "rencontres": rencontres}
+
+
+def _int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return v
+
+
 def apply_trends(classements, etat):
     """Tendance = place au classement précédent - place actuelle (> 0 : l'équipe monte).
 
@@ -312,8 +371,19 @@ def fetch(day, etat=None):
         except Exception as e:  # noqa: BLE001
             print(f"Classement de la poule {pid} indisponible ({e})", file=sys.stderr)
     apply_trends(classements, etat if etat is not None else {})
+    tours = {}
+    for m in courant["matchs"] + a_venir["matchs"]:
+        if (m.get("type_compet") or {}).get("cle") in (None, "championnat") or not m.get("poule_id"):
+            continue
+        cle = f"{m['poule_id']}|{m.get('journee') or ''}"
+        m["tour_cle"] = cle
+        if cle not in tours:
+            try:
+                tours[cle] = fetch_tour(base, token, m, club.get("nom"))
+            except Exception as e:  # noqa: BLE001
+                print(f"Tour de coupe {cle} indisponible ({e})", file=sys.stderr)
     return {"club": club, "maj": dt.datetime.now(dt.timezone.utc).isoformat(),
-            "courant": courant, "a_venir": a_venir, "classements": classements,
+            "courant": courant, "a_venir": a_venir, "classements": classements, "tours": tours,
             "weekend": courant["weekend"], "matchs": courant["matchs"]}
 
 
