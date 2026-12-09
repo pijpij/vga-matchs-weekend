@@ -31,10 +31,10 @@ body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 Barlow,"DIN P
 h1{font:400 clamp(36px,6vw,56px)/1.1 "Kaushan Script",cursive;margin:.1em 0 .1em;text-wrap:balance}
 .dates{font:600 17px Barlow;margin:0;opacity:.95}
 .tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;max-width:760px}
-.tally div{background:var(--navy);border-radius:10px;padding:10px 14px}
-.tally b{display:block;font:800 clamp(28px,5vw,40px)/1 Barlow;font-variant-numeric:tabular-nums}
-.tally span{font-size:14px;opacity:.9}
-.tally .w b{color:#7fe0ac}.tally .l b{color:#ffaaa3}.tally .u b{color:var(--yellow)}
+.tally div{background:#fff;color:var(--navy);border-radius:12px;padding:12px 10px;text-align:center;border-top:5px solid var(--cobalt);box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.tally b{display:block;font:800 clamp(28px,5vw,40px)/1 Barlow;font-variant-numeric:tabular-nums;color:var(--cobalt)}
+.tally span{display:block;margin-top:4px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.tally .w{border-top-color:#1b9e5a}.tally .w b{color:#14824a}.tally .l{border-top-color:#d93a32}.tally .l b{color:#c22f28}.tally .u{border-top-color:var(--yellow)}
 .note{display:inline-block;background:var(--yellow);color:var(--navy);font:700 13px Barlow;padding:2px 8px;margin-top:12px}
 .tabs{display:flex;gap:4px;margin-top:22px}
 .tabs a{font:700 16px Barlow;color:#fff;text-decoration:none;padding:12px 20px;min-height:44px;opacity:.75;border-bottom:3px solid transparent}
