@@ -181,7 +181,7 @@
     "poule_id": "61612",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Départementale 1re division",
      "phase": "D1"
     },
     "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
@@ -206,7 +206,7 @@
     "poule_id": "68896",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Régionale 1re division",
      "phase": "R1"
     },
     "adresse": "Ivry-sur-Seine",
@@ -257,7 +257,7 @@
     "poule_id": "75911",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Départementale 2e division",
      "phase": "D2"
     },
     "adresse": "Rue des Corneilles, 94100 Saint-Maur-des-Fossés",
@@ -282,7 +282,7 @@
     "poule_id": "76266",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Départementale 1re division",
      "phase": "D1"
     },
     "adresse": "Sucy-en-Brie",
@@ -333,8 +333,8 @@
     "poule_id": "98140",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
-     "phase": null
+     "libelle": "Régionale",
+     "phase": "R"
     },
     "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
     "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pat%C3%A9%2C%2030%20avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
@@ -392,8 +392,8 @@
     "poule_id": "9288",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
-     "phase": null
+     "libelle": "Départementale",
+     "phase": "D"
     },
     "adresse": "Vincennes",
     "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Berthelot%2C%20Vincennes"
@@ -417,7 +417,7 @@
     "poule_id": "23075",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Départementale 1re division",
      "phase": "D1"
     },
     "adresse": "Rue des Corneilles, 94100 Saint-Maur-des-Fossés",
@@ -442,7 +442,7 @@
     "poule_id": "79291",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Départementale 1re division",
      "phase": "D1"
     },
     "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
@@ -467,7 +467,7 @@
     "poule_id": "33175",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Régionale 1re division",
      "phase": "R1"
     },
     "adresse": "Champigny-sur-Marne",
@@ -492,7 +492,7 @@
     "poule_id": "61612",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Départementale 1re division",
      "phase": "D1"
     },
     "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
@@ -517,7 +517,7 @@
     "poule_id": "68896",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Régionale 1re division",
      "phase": "R1"
     },
     "adresse": "Avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
@@ -568,7 +568,7 @@
     "poule_id": "17539",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Régionale 2e division",
      "phase": "R2"
     },
     "adresse": "Joinville-le-Pont",
@@ -593,7 +593,7 @@
     "poule_id": "76266",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
+     "libelle": "Départementale 1re division",
      "phase": "D1"
     },
     "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
@@ -618,8 +618,8 @@
     "poule_id": "2497",
     "type_compet": {
      "cle": "championnat",
-     "libelle": "Championnat",
-     "phase": null
+     "libelle": "Nationale",
+     "phase": "N"
     },
     "adresse": "Maisons-Alfort",
     "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Saint-Exup%C3%A9ry%2C%20Maisons-Alfort"
@@ -801,7 +801,7 @@
    "poule_id": "61612",
    "type_compet": {
     "cle": "championnat",
-    "libelle": "Championnat",
+    "libelle": "Départementale 1re division",
     "phase": "D1"
    },
    "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
@@ -826,7 +826,7 @@
    "poule_id": "68896",
    "type_compet": {
     "cle": "championnat",
-    "libelle": "Championnat",
+    "libelle": "Régionale 1re division",
     "phase": "R1"
    },
    "adresse": "Ivry-sur-Seine",
@@ -877,7 +877,7 @@
    "poule_id": "75911",
    "type_compet": {
     "cle": "championnat",
-    "libelle": "Championnat",
+    "libelle": "Départementale 2e division",
     "phase": "D2"
    },
    "adresse": "Rue des Corneilles, 94100 Saint-Maur-des-Fossés",
@@ -902,7 +902,7 @@
    "poule_id": "76266",
    "type_compet": {
     "cle": "championnat",
-    "libelle": "Championnat",
+    "libelle": "Départementale 1re division",
     "phase": "D1"
    },
    "adresse": "Sucy-en-Brie",
@@ -953,8 +953,8 @@
    "poule_id": "98140",
    "type_compet": {
     "cle": "championnat",
-    "libelle": "Championnat",
-    "phase": null
+    "libelle": "Régionale",
+    "phase": "R"
    },
    "adresse": "30 avenue Pierre Brossolette, 94100 Saint-Maur-des-Fossés",
    "maps": "https://www.google.com/maps/search/?api=1&query=Gymnase%20Pat%C3%A9%2C%2030%20avenue%20Pierre%20Brossolette%2C%2094100%20Saint-Maur-des-Foss%C3%A9s"
@@ -2739,11 +2739,12 @@
      "date": "2026-12-05",
      "heure": "20:30",
      "equipe1": "Ivry Basket",
-     "equipe2": "Sucy Basket",
-     "score1": 79,
-     "score2": 82,
-     "joue": true,
-     "vga": false
+     "equipe2": "Exempt",
+     "score1": null,
+     "score2": null,
+     "joue": false,
+     "vga": false,
+     "exempt": true
     }
    ]
   },

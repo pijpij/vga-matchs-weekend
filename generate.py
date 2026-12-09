@@ -162,18 +162,24 @@ def type_competition(comp):
     if "COUPE" in t or " TROPHEE " in w:
         return {"cle": "coupe_reg", "libelle": "Coupe régionale", "phase": None}
     phase, libelle = None, "Championnat"
+    niveau = "N" if "NATIONAL" in t or re.search(r"\bN[MF]\s?\d\b", t) else \
+        "R" if "REGION" in t or re.search(r"\bR[MF]?\s?\d\b", t) else \
+        "D" if "DEPART" in t or re.search(r"\bD[MF]?\s?\d\b", t) else None
+    num = (re.search(r"\bDIVISION\s+(\d)\b", t) or re.search(r"\b(\d)\s?(?:ERE|EME|E|RE)\s+DIVISION\b", t)
+           or re.search(r"\bNATIONALE\s+(?:MASCULINE|FEMININE)?\s*(\d)\b", t)
+           or re.search(r"\b[NRD][MF]?\s?(\d)\b", t)
+           or re.search(r"\b(?:REGIONALE|DEPARTEMENTALE)\s+(\d)\b", t))
+    n = num.group(1) if num else ""
     if " TQR " in w or "QUALIF" in t:
         phase, libelle = "TQR", "Tournoi qualificatif régional"
-    elif "BRASSAGE" in t or "BRAS " in w:
-        reg = " REG" in w or "REGION" in t or re.search(r"\bR\s?[12]\b", t)
-        num = re.search(r"\b(1|2)\s?(ERE|EME|E)?\b", t) or re.search(r"\b[RD]\s?([12])\b", t)
-        n = num.group(1) if num else ""
-        phase = ("R" if reg else "D") + n
-        libelle = f"Brassage {'régional' if reg else 'départemental'}" + (f" {n}{'re' if n == '1' else 'e'} division" if n else "")
-    else:
-        m = re.search(r"\b(?:[A-Z]{0,2}([RD])|(REGIONALE|DEPARTEMENTALE))\s?([1-9])\b", t)
-        if m:
-            phase = ("R" if (m.group(1) == "R" or (m.group(2) or "").startswith("REG")) else "D") + m.group(3)
+    elif niveau:
+        phase = niveau + n
+        nom = {"N": "Nationale", "R": "Régionale", "D": "Départementale"}[niveau]
+        div = f" {n}{'re' if n == '1' else 'e'} division" if n and niveau != "N" else (f" {n}" if n else "")
+        if "BRASSAGE" in t:
+            libelle = f"Brassage {'régional' if niveau == 'R' else 'départemental' if niveau == 'D' else 'national'}{div}"
+        else:
+            libelle = f"{nom}{div}"
     return {"cle": "championnat", "libelle": libelle, "phase": phase}
 
 
@@ -196,18 +202,18 @@ def adresse_salle(salle):
 
 
 def maps_url(salle):
-    """Lien Google Maps : nom + adresse de la salle, sinon coordonnées GPS."""
+    """Lien Google Maps : coordonnées GPS de la salle, sinon nom + adresse."""
     if not isinstance(salle, dict):
         return None
-    adr = adresse_salle(salle)
-    if adr:
-        q = ", ".join(x for x in [salle.get("libelle"), adr] if x)
+    carto = salle.get("cartographie") or {}
+    lat, lng = carto.get("latitude"), carto.get("longitude")
+    if lat not in (None, "") and lng not in (None, ""):
+        q = f"{lat},{lng}"  # le plus fiable : certaines adresses FFBB sont incomplètes
     else:
-        carto = salle.get("cartographie") or {}
-        lat, lng = carto.get("latitude"), carto.get("longitude")
-        if lat in (None, "") or lng in (None, ""):
+        adr = adresse_salle(salle)
+        if not adr:
             return None
-        q = f"{lat},{lng}"
+        q = ", ".join(x for x in [salle.get("libelle"), adr] if x)
     return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q)
 
 
@@ -339,8 +345,16 @@ def fetch_tour(base, token, match, club_nom):
     data = get_json(f"{base}items/ffbbserver_poules/{match['poule_id']}?" + urllib.parse.urlencode(q), token)
     p = data.get("data", data) if isinstance(data, dict) else {}
     rows = p.get("rencontres") or []
-    j = match.get("journee")
-    meme = [r for r in rows if j is None or str(r.get("numeroJournee")) == str(j)] or rows
+    # En coupe, chaque rencontre a son propre numéro de journée : on garde les rencontres de la poule
+    # jouées à 3 jours au plus de celle de la VGA (même week-end).
+    d0 = dt.date.fromisoformat(match["date"]) if match.get("date") else None
+
+    def proche(r):
+        try:
+            return d0 is None or abs((dt.date.fromisoformat(str(r.get("date_rencontre"))[:10]) - d0).days) <= 3
+        except ValueError:
+            return False
+    meme = [r for r in rows if proche(r)] or rows
     cle_club = (club_nom or "").upper()
     rencontres = []
     for r in sorted(meme, key=lambda r: (str(r.get("date_rencontre") or ""), str(r.get("horaire") or ""))):
@@ -349,7 +363,7 @@ def fetch_tour(base, token, match, club_nom):
         joue = bool(r.get("joue")) and r1 not in (None, "") and r2 not in (None, "")
         rencontres.append({
             "date": str(r.get("date_rencontre") or "")[:10], "heure": heure(r),
-            "equipe1": e1, "equipe2": e2,
+            "equipe1": e1 or "Exempt", "equipe2": e2 or "Exempt", "exempt": not (e1 and e2),
             "score1": _int(r1) if joue else None, "score2": _int(r2) if joue else None, "joue": joue,
             "vga": str(r.get("id")) == str(match.get("id")) or (cle_club and (cle_club in e1.upper() or cle_club in e2.upper())),
         })
@@ -403,7 +417,7 @@ def fetch(day, etat=None):
     for m in courant["matchs"] + a_venir["matchs"]:
         if (m.get("type_compet") or {}).get("cle") in (None, "championnat") or not m.get("poule_id"):
             continue
-        cle = f"{m['poule_id']}|{m.get('journee') or ''}"
+        cle = f"{m['poule_id']}|{m.get('date') or ''}"
         m["tour_cle"] = cle
         if cle not in tours:
             try:
