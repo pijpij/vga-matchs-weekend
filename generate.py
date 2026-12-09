@@ -202,18 +202,21 @@ def adresse_salle(salle):
 
 
 def maps_url(salle):
-    """Lien Google Maps : coordonnées GPS de la salle, sinon nom + adresse."""
+    """Lien Google Maps : nom + adresse si l'adresse est complète, sinon coordonnées GPS."""
     if not isinstance(salle, dict):
         return None
+    import re
     carto = salle.get("cartographie") or {}
     lat, lng = carto.get("latitude"), carto.get("longitude")
-    if lat not in (None, "") and lng not in (None, ""):
-        q = f"{lat},{lng}"  # le plus fiable : certaines adresses FFBB sont incomplètes
-    else:
-        adr = adresse_salle(salle)
-        if not adr:
-            return None
+    adr = adresse_salle(salle)
+    gps = lat not in (None, "") and lng not in (None, "")
+    if adr and re.search(r"\d", salle.get("adresse") or "") or (adr and not gps):
+        # adresse complète (avec numéro) : Google Maps affiche le nom du gymnase
         q = ", ".join(x for x in [salle.get("libelle"), adr] if x)
+    elif gps:
+        q = f"{lat},{lng}"  # adresse incomplète dans la FFBB : coordonnées GPS
+    else:
+        return None
     return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q)
 
 
@@ -345,16 +348,9 @@ def fetch_tour(base, token, match, club_nom):
     data = get_json(f"{base}items/ffbbserver_poules/{match['poule_id']}?" + urllib.parse.urlencode(q), token)
     p = data.get("data", data) if isinstance(data, dict) else {}
     rows = p.get("rencontres") or []
-    # En coupe, chaque rencontre a son propre numéro de journée : on garde les rencontres de la poule
-    # jouées à 3 jours au plus de celle de la VGA (même week-end).
-    d0 = dt.date.fromisoformat(match["date"]) if match.get("date") else None
-
-    def proche(r):
-        try:
-            return d0 is None or abs((dt.date.fromisoformat(str(r.get("date_rencontre"))[:10]) - d0).days) <= 3
-        except ValueError:
-            return False
-    meme = [r for r in rows if proche(r)] or rows
+    # Une poule de coupe correspond à un tour : on montre toutes ses rencontres
+    # (elles peuvent s'étaler sur plusieurs semaines, et chacune a son propre numéro de journée).
+    meme = rows
     cle_club = (club_nom or "").upper()
     rencontres = []
     for r in sorted(meme, key=lambda r: (str(r.get("date_rencontre") or ""), str(r.get("horaire") or ""))):
@@ -417,7 +413,7 @@ def fetch(day, etat=None):
     for m in courant["matchs"] + a_venir["matchs"]:
         if (m.get("type_compet") or {}).get("cle") in (None, "championnat") or not m.get("poule_id"):
             continue
-        cle = f"{m['poule_id']}|{m.get('date') or ''}"
+        cle = str(m["poule_id"])
         m["tour_cle"] = cle
         if cle not in tours:
             try:
