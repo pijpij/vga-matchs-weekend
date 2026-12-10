@@ -242,7 +242,7 @@ document.getElementById('title').textContent=p.t;
 if(page()==='coupes')return drawCoupes();document.getElementById('filters').hidden=false;
 const w=p.d.weekend;document.getElementById('dates').textContent=w?('Du '+fd(w.debut,{weekday:'long',day:'numeric',month:'long'})+' au '+fd(w.fin,{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'';
 const R=M.map(res),wn=R.filter(x=>x==='win').length,ln=R.filter(x=>x==='loss').length,pn=R.filter(x=>x==='post').length,un=R.filter(x=>!x).length,dn=M.filter(m=>m.domicile).length;
-document.getElementById('tally').innerHTML=(page()==='a-venir'?[['',M.length,'matchs'],['u',dn,'à domicile'],['',M.length-dn,'à l’extérieur'],['',M.filter(m=>m.sexe==='F').length+' / '+M.filter(m=>m.sexe!=='F').length,'féminines / masculines']]:[['',M.length,'matchs'],['w',wn,wn>1?'victoires':'victoire'],['l',ln,ln>1?'défaites':'défaite'],['u',pn?pn:un,pn?(pn>1?'reportés':'reporté'):'à venir']]).map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('');
+document.getElementById('tally').innerHTML=(page()==='a-venir'?[['',M.length,'matchs'],['u',dn,'à domicile'],['',M.length-dn,'à l’extérieur']]:[['',M.length,'matchs'],['w',wn,wn>1?'victoires':'victoire'],['l',ln,ln>1?'défaites':'défaite'],['u',pn?pn:un,pn?(pn>1?'reportés':'reporté'):'à venir']]).map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('');
 const cats=CATS.filter(c=>M.some(m=>m.categorie===c)).concat([...new Set(M.map(m=>m.categorie))].filter(c=>c&&!CATS.includes(c)));
 if(st.cat!=='all'&&!cats.includes(st.cat))st.cat='all';
 const on=st.cat!=='all'||st.sexe!=='all'||st.lieu!=='all';
