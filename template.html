@@ -59,7 +59,16 @@ main{padding:clamp(18px,3vw,36px) max(4vw,14px)}
 .col h2{font:800 22px/1.1 Barlow;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin:0;padding-bottom:8px;border-bottom:3px solid var(--yellow);display:flex;gap:10px;align-items:baseline}
 .col h2 small{font:500 15px Barlow;color:var(--mute);text-transform:none;letter-spacing:0}
 .day{margin:18px 0 8px;font:700 15px Barlow;color:var(--mute)}.day::first-letter{text-transform:uppercase}
-.list{display:grid;gap:10px}
+.list{display:grid;gap:10px;position:relative;padding-left:24px}
+.list::before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:3px;border-radius:2px;background:#d5dbe8}
+.list .side{position:relative}
+.list .side::before{content:"";position:absolute;left:-37px;top:50%;margin-top:-8px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #9aa4bf;box-sizing:border-box}
+.list .win .side::before{background:#1b9e5a;border-color:#1b9e5a}.list .loss .side::before{background:#d93a32;border-color:#d93a32}.list .post .side::before{border-color:#b07d00}.list .draw .side::before{background:#5f6b88;border-color:#5f6b88}
+.day{position:relative;padding-left:24px}.day::before{content:"";position:absolute;left:3px;top:50%;width:13px;height:13px;margin-top:-6px;border-radius:3px;background:var(--cobalt)}
+.col{border-radius:12px;padding:16px clamp(10px,1.6vw,18px) 18px;border-top:6px solid}
+.col.cf{background:#fdf1f5;border-top-color:#d6336c}.col.cm{background:#eef3fb;border-top-color:var(--cobalt)}
+.col.cf h2{border-bottom-color:#d6336c}.col.cf h2::before,.col.cm h2::before{font:800 20px Barlow;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;align-self:center}
+.col.cf h2::before{content:"♀";background:#d6336c}.col.cm h2::before{content:"♂";background:var(--cobalt)}
 details.m{background:#fff;border-radius:10px;border:1px solid var(--line);box-shadow:0 1px 4px rgba(2,22,77,.08)}
 details.m.win{background:#e8f6ee;border-color:#b9e2c9;box-shadow:inset 5px 0 0 #1b9e5a,0 1px 4px rgba(2,22,77,.08)}details.m.loss{background:#fcebea;border-color:#f1c1bd;box-shadow:inset 5px 0 0 #d93a32,0 1px 4px rgba(2,22,77,.08)}
 summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 12px;padding:12px 14px}
@@ -114,7 +123,7 @@ ul.tour .sc{text-align:center;font-weight:800;font-variant-numeric:tabular-nums;
 @media(max-width:600px){ul.tour li{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);font-size:13px}ul.tour .when{grid-column:1/-1}}
 .cupfam{margin-top:22px}.cupfam h2{font:800 22px/1.1 Barlow;text-transform:uppercase;color:var(--ink);margin:0 0 12px;padding-bottom:8px;border-bottom:3px solid var(--yellow);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .cupfam h2 i{width:12px;height:12px;border-radius:3px;display:inline-block;align-self:center}.cupfam h2 small{font:500 15px Barlow;color:var(--mute);text-transform:none}
-.cupcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,28px)}.cupcol h3{margin:0 0 10px;font:800 16px Barlow;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);display:flex;gap:8px;align-items:baseline}.cupcol h3 small{font:600 13px Barlow}.cupcol .empty{margin-top:0}
+.cupcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,28px)}.cupcol{border-radius:12px;padding:14px clamp(10px,1.6vw,16px) 16px;border-top:6px solid var(--cobalt);background:#eef3fb}.cupcol.f{background:#fdf1f5;border-top-color:#d6336c}.cupcol.f h3{color:#d6336c}.cupcol.m h3{color:var(--cobalt)}.cupcol h3{margin:0 0 10px;font:800 16px Barlow;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);display:flex;gap:8px;align-items:baseline}.cupcol h3 small{font:600 13px Barlow}.cupcol .empty{margin-top:0}
 .cups{display:grid;gap:12px;align-items:start}.tro{font-style:normal;font:700 10px Barlow;text-transform:uppercase;letter-spacing:.04em;background:#0055a4;color:#fff;padding:1px 5px;border-radius:3px;margin-right:2px}
 details.cup .tour li{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);font-size:13px}details.cup .tour .when{grid-column:1/-1}
 details.cup{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 4px rgba(2,22,77,.08)}
@@ -240,7 +249,7 @@ document.getElementById('tally').innerHTML=Fm.map(f=>{const n=f.equipes.filter(e
 document.getElementById('filters').hidden=true;
 const c=document.getElementById('cols');c.className='';
 if(!E.length){c.innerHTML='<div class="empty">Aucune équipe engagée en coupe pour le moment.</div>';return}
-c.innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<section class="cupfam"><h2><i style="background:${CUPC[f.cle]||'#7d8aa3'}"></i>${esc(f.libelle)}<small>${n?`${n} équipe${n>1?'s':''} en lice sur ${f.equipes.length}`:`plus d’équipe en lice (${f.equipes.length} engagée${f.equipes.length>1?'s':''})`}</small></h2><div class="cupcols">${[['M','Masculines'],['F','Féminines']].map(([x,l])=>{const L=f.equipes.filter(e=>e.sexe===x).sort((a,b)=>CATS.indexOf(a.categorie)-CATS.indexOf(b.categorie));return `<div class="cupcol"><h3>${l}<small>${L.length}</small></h3>${L.length?`<div class="cups">${L.map(cupCard).join('')}</div>`:'<div class="empty">Aucune équipe engagée.</div>'}</div>`}).join('')}</div></section>`}).join('')};
+c.innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<section class="cupfam"><h2><i style="background:${CUPC[f.cle]||'#7d8aa3'}"></i>${esc(f.libelle)}<small>${n?`${n} équipe${n>1?'s':''} en lice sur ${f.equipes.length}`:`plus d’équipe en lice (${f.equipes.length} engagée${f.equipes.length>1?'s':''})`}</small></h2><div class="cupcols">${[['M','Masculines'],['F','Féminines']].map(([x,l])=>{const L=f.equipes.filter(e=>e.sexe===x).sort((a,b)=>CATS.indexOf(a.categorie)-CATS.indexOf(b.categorie));return `<div class="cupcol ${x.toLowerCase()}"><h3>${x==='F'?'♀':'♂'} ${l}<small>${L.length}</small></h3>${L.length?`<div class="cups">${L.map(cupCard).join('')}</div>`:'<div class="empty">Aucune équipe engagée.</div>'}</div>`}).join('')}</div></section>`}).join('')};
 const draw=()=>{const p=PAGES[page()];const M=(p.d.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
 document.querySelectorAll('.tabs a').forEach(a=>a.dataset.p===page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.getElementById('title').textContent=p.t;
