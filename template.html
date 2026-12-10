@@ -33,7 +33,7 @@ h1{font:400 clamp(36px,6vw,56px)/1.1 "Kaushan Script",cursive;margin:.1em 0 .1em
 .tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;max-width:760px}
 .tally div{background:#fff;color:var(--navy);border-radius:12px;padding:12px 10px;text-align:center;border-top:5px solid var(--cobalt);box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .tally b{display:block;font:800 clamp(28px,5vw,40px)/1 Barlow;font-variant-numeric:tabular-nums;color:var(--cobalt)}
-.tally span{display:block;margin-top:4px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.tally b small{font-size:.55em;font-weight:700;color:#6b7591}.tally span{display:block;margin-top:4px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
 .tally .w{border-top-color:#1b9e5a}.tally .w b{color:#14824a}.tally .l{border-top-color:#d93a32}.tally .l b{color:#c22f28}.tally .u{border-top-color:var(--yellow)}
 .note{display:inline-block;background:var(--yellow);color:var(--navy);font:700 13px Barlow;padding:2px 8px;margin-top:12px}
 .tabs{display:flex;gap:4px;margin-top:22px}
@@ -231,7 +231,7 @@ const cupCard=e=>{const P=e.parcours||[],nx=e.prochain,alive=e.statut!=='elimine
  return `<details class="cup ${alive?'alive':'out'}"><summary><div class="ch">${badge(e.categorie)}<div><h4>${esc(sexL(e.categorie,e.sexe))}</h4><span class="eq">${esc(e.equipe||'')}</span></div>${pill}</div><ol class="path">${path}</ol>${info}<div class="ft"><span class="more">${nx?.tour_cle&&TO[nx.tour_cle]?.rencontres?.length?'Parcours et tour':'Parcours'}</span></div></summary>${body}</details>`};
 const drawCoupes=()=>{const C=D.coupes||{familles:[]},Fm=C.familles||[],E=Fm.flatMap(f=>f.equipes),on=E.filter(e=>e.statut!=='eliminee').length,nx=E.filter(e=>e.prochain).length;
 document.getElementById('dates').textContent=C.saison?'Saison '+C.saison.replace('-','–'):'';
-document.getElementById('tally').innerHTML=[['u',on,'en lice'],['',E.length,'engagées'],['l',E.length-on,E.length-on>1?'éliminées':'éliminée'],['',nx,nx>1?'prochains matchs':'prochain match']].map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('');
+document.getElementById('tally').innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<div class="${n?'u':'l'}" style="border-top-color:${CUPC[f.cle]||'#7d8aa3'}"><b>${n}<small> / ${f.equipes.length}</small></b><span>${esc(f.libelle)}</span></div>`}).join('');
 document.getElementById('filters').hidden=true;
 const c=document.getElementById('cols');c.className='';
 if(!E.length){c.innerHTML='<div class="empty">Aucune équipe engagée en coupe pour le moment.</div>';return}
