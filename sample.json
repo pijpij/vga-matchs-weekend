@@ -3380,7 +3380,8 @@
         "cree": false
        }
       ],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002903196",
@@ -3443,7 +3444,8 @@
         "cree": false
        }
       ],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002900927",
@@ -3506,7 +3508,8 @@
         "cree": false
        }
       ],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002903195",
@@ -3569,7 +3572,8 @@
         "cree": false
        }
       ],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002902177",
@@ -3632,7 +3636,8 @@
         "cree": false
        }
       ],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002900633",
@@ -3714,7 +3719,8 @@
         "cree": false
        }
       ],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002900634",
@@ -3794,7 +3800,8 @@
         "cree": false
        }
       ],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002900635",
@@ -3874,7 +3881,8 @@
         "cree": false
        }
       ],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002900636",
@@ -3937,7 +3945,8 @@
         "cree": false
        }
       ],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002902175",
@@ -4000,7 +4009,8 @@
         "cree": false
        }
       ],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002900585",
@@ -4031,7 +4041,8 @@
       ],
       "prochain": null,
       "suite": [],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      }
     ]
    },
@@ -4068,7 +4079,8 @@
       ],
       "prochain": null,
       "suite": [],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
      },
      {
       "cle": "200000002898441",
@@ -4116,14 +4128,9 @@
       ],
       "prochain": null,
       "suite": [],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
-     }
-    ]
-   },
-   {
-    "cle": "tcf",
-    "libelle": "Trophée Coupe de France",
-    "equipes": [
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": false
+     },
      {
       "cle": "200000002898426",
       "categorie": "Seniors",
@@ -4153,7 +4160,8 @@
       ],
       "prochain": null,
       "suite": [],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": true
      },
      {
       "cle": "200000002898415",
@@ -4184,7 +4192,8 @@
       ],
       "prochain": null,
       "suite": [],
-      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple"
+      "url": "https://competitions.ffbb.com/ligues/idf/comites/0094/competitions/exemple",
+      "trophee": true
      }
     ]
    }

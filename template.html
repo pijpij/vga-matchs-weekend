@@ -114,7 +114,8 @@ ul.tour .sc{text-align:center;font-weight:800;font-variant-numeric:tabular-nums;
 @media(max-width:600px){ul.tour li{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);font-size:13px}ul.tour .when{grid-column:1/-1}}
 .cupfam{margin-top:22px}.cupfam h2{font:800 22px/1.1 Barlow;text-transform:uppercase;color:var(--ink);margin:0 0 12px;padding-bottom:8px;border-bottom:3px solid var(--yellow);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .cupfam h2 i{width:12px;height:12px;border-radius:3px;display:inline-block;align-self:center}.cupfam h2 small{font:500 15px Barlow;color:var(--mute);text-transform:none}
-.cups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px;align-items:start}
+.cupcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,28px)}.cupcol h3{margin:0 0 10px;font:800 16px Barlow;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);display:flex;gap:8px;align-items:baseline}.cupcol h3 small{font:600 13px Barlow}.cupcol .empty{margin-top:0}
+.cups{display:grid;gap:12px;align-items:start}.tro{font-style:normal;font:700 10px Barlow;text-transform:uppercase;letter-spacing:.04em;background:#0055a4;color:#fff;padding:1px 5px;border-radius:3px;margin-right:2px}
 details.cup .tour li{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);font-size:13px}details.cup .tour .when{grid-column:1/-1}
 details.cup{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px}
 details.cup.alive{background:linear-gradient(135deg,rgba(255,206,0,.16),rgba(255,255,255,.07));border-color:rgba(255,206,0,.55);box-shadow:inset 5px 0 0 var(--yellow)}
@@ -146,7 +147,7 @@ footer .wrap{display:flex;gap:20px;align-items:center}
 footer img{width:56px;height:auto;flex:none}
 footer h3{font:800 14px Barlow;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
 footer p{margin:0;font-size:14px;opacity:.85}
-@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cols,.cupcols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}.fr>span{width:100%}.tabs a{flex:1;text-align:center;padding:12px 8px}.top a > svg{height:40px}.top .soc a.site{padding:8px 9px}.top .soc{gap:6px}.frame{border-width:0 6px 6px}table{font-size:13px}td,th{padding-inline:3px}.tm .lg{display:none}th.sep,td.sep{padding-left:5px}.hero svg.ball{width:240px;height:240px;right:-80px}}
 </style>
 </head>
@@ -232,14 +233,14 @@ const cupCard=e=>{const P=e.parcours||[],nx=e.prochain,alive=e.statut!=='elimine
   :alive&&e.statut!=='vainqueur'?`<div class="nx"><span class="k">Prochain tour</span><span><b>${esc(e.suite?.[0]?.tour||'Tour suivant')}</b> · tirage à venir</span></div>`
   :lo?`<div class="nx out"><span>Éliminée en ${esc(lo.tour)} par ${esc(lo.adversaire)} (${esc(lo.score_vga)}-${esc(lo.score_adv)})</span></div>`:'';
  const body=`<div class="rank"><p>Parcours</p><ul class="tour pc">${P.map(p=>`<li class="${p.resultat==='a_venir'?'us':''}"><span class="when">${esc(p.tour)} · ${quand(p)}</span><span class="t1 ${p.domicile&&p.resultat==='win'||!p.domicile&&p.resultat==='loss'?'w':''}">${p.domicile?'<span class="v">VGA</span>':esc(p.adversaire||'Exempt')}</span><span class="sc">${p.resultat==='exempt'?'exempt':p.score_vga!=null?(p.domicile?`${esc(p.score_vga)} – ${esc(p.score_adv)}`:`${esc(p.score_adv)} – ${esc(p.score_vga)}`):'–'}</span><span class="t2 ${!p.domicile&&p.resultat==='win'||p.domicile&&p.resultat==='loss'?'w':''}">${p.domicile?esc(p.adversaire||'Exempt'):'<span class="v">VGA</span>'}</span></li>`).join('')}</ul></div>${nx?.tour_cle&&TO[nx.tour_cle]?.rencontres?.length?tourBlock({tour_cle:nx.tour_cle,competition:''}):''}`;
- return `<details class="cup ${alive?'alive':'out'}"><summary><div class="ch">${badge(e.categorie)}<div><h4>${esc(sexL(e.categorie,e.sexe))}</h4><span class="eq">${esc(e.equipe||'')}</span></div>${pill}</div><ol class="path">${path}</ol>${info}<div class="ft"><span class="more">${nx?.tour_cle&&TO[nx.tour_cle]?.rencontres?.length?'Parcours et tour':'Parcours'}</span></div></summary>${body}</details>`};
+ return `<details class="cup ${alive?'alive':'out'}"><summary><div class="ch">${badge(e.categorie)}<div><h4>${esc(sexL(e.categorie,e.sexe))}</h4><span class="eq">${e.trophee?'<em class="tro">Trophée</em> ':''}${esc(e.equipe||'')}</span></div>${pill}</div><ol class="path">${path}</ol>${info}<div class="ft"><span class="more">${nx?.tour_cle&&TO[nx.tour_cle]?.rencontres?.length?'Parcours et tour':'Parcours'}</span></div></summary>${body}</details>`};
 const drawCoupes=()=>{const C=D.coupes||{familles:[]},Fm=C.familles||[],E=Fm.flatMap(f=>f.equipes),on=E.filter(e=>e.statut!=='eliminee').length,nx=E.filter(e=>e.prochain).length;
 document.getElementById('dates').textContent=C.saison?'Saison '+C.saison.replace('-','–'):'';
 document.getElementById('tally').innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<div class="${n?'u':'l'}" style="border-top-color:${CUPC[f.cle]||'#7d8aa3'}"><b>${n}<small> / ${f.equipes.length}</small></b><span>${esc(f.libelle)}</span></div>`}).join('');
 document.getElementById('filters').hidden=true;
 const c=document.getElementById('cols');c.className='';
 if(!E.length){c.innerHTML='<div class="empty">Aucune équipe engagée en coupe pour le moment.</div>';return}
-c.innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<section class="cupfam"><h2><i style="background:${CUPC[f.cle]||'#7d8aa3'}"></i>${esc(f.libelle)}<small>${n?`${n} équipe${n>1?'s':''} en lice sur ${f.equipes.length}`:`plus d’équipe en lice (${f.equipes.length} engagée${f.equipes.length>1?'s':''})`}</small></h2><div class="cups">${f.equipes.map(cupCard).join('')}</div></section>`}).join('')};
+c.innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<section class="cupfam"><h2><i style="background:${CUPC[f.cle]||'#7d8aa3'}"></i>${esc(f.libelle)}<small>${n?`${n} équipe${n>1?'s':''} en lice sur ${f.equipes.length}`:`plus d’équipe en lice (${f.equipes.length} engagée${f.equipes.length>1?'s':''})`}</small></h2><div class="cupcols">${[['M','Masculines'],['F','Féminines']].map(([x,l])=>{const L=f.equipes.filter(e=>e.sexe===x).sort((a,b)=>CATS.indexOf(a.categorie)-CATS.indexOf(b.categorie));return `<div class="cupcol"><h3>${l}<small>${L.length}</small></h3>${L.length?`<div class="cups">${L.map(cupCard).join('')}</div>`:'<div class="empty">Aucune équipe engagée.</div>'}</div>`}).join('')}</div></section>`}).join('')};
 const draw=()=>{const p=PAGES[page()];const M=(p.d.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
 document.querySelectorAll('.tabs a').forEach(a=>a.dataset.p===page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.getElementById('title').textContent=p.t;

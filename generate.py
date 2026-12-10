@@ -519,9 +519,9 @@ def fetch_coupes(base, token, club, day, tours):
             print(f"Tours suivants de {cle} indisponibles ({ex})", file=sys.stderr)
             suite = []
         vainqueur = not elim and parcours and parcours[-1]["resultat"] == "win" and parcours[-1]["tour"] == "Finale"
-        fam = "tcf" if trophee else tc["cle"]
+        fam = tc["cle"]  # le Trophée Coupe de France fait partie de la Coupe de France
         familles.setdefault(fam, []).append({
-            "cle": cle, "categorie": cat, "sexe": sexe, "equipe": equipe,
+            "cle": cle, "categorie": cat, "sexe": sexe, "equipe": equipe, "trophee": trophee,
             "statut": "vainqueur" if vainqueur else "eliminee" if elim else "en_lice",
             "elimine_au": elim["tour"] if elim else None,
             "entree_directe": int(comp0.get("competition_origine_niveau") or 1) > 1,
@@ -529,14 +529,13 @@ def fetch_coupes(base, token, club, day, tours):
             "url": parcours[-1]["url"] if parcours else None,
         })
     ordre_cat = {c: i for i, c in enumerate(["U7", "U9", "U11", "U13", "U15", "U17", "U18", "U20", "U21", "Seniors"])}
-    libelles = {"cvm": "Coupe du Val-de-Marne", "coupe_reg": "Coupe régionale", "cdf": "Coupe de France",
-                "tcf": "Trophée Coupe de France"}
+    libelles = {"cvm": "Coupe du Val-de-Marne", "coupe_reg": "Coupe régionale", "cdf": "Coupe de France"}
     out = []
-    for fam in ["cvm", "coupe_reg", "cdf", "tcf"]:
+    for fam in ["cvm", "coupe_reg", "cdf"]:
         eq = familles.get(fam)
         if not eq:
             continue
-        eq.sort(key=lambda e: (e["statut"] == "eliminee", e["sexe"], ordre_cat.get(e["categorie"], 99)))
+        eq.sort(key=lambda e: (e["sexe"], ordre_cat.get(e["categorie"], 99)))
         out.append({"cle": fam, "libelle": libelles[fam], "equipes": eq})
     return {"saison": f"{an}-{an + 1}", "familles": out}
 
