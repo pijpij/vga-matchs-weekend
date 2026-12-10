@@ -132,9 +132,10 @@ ol.path li.next .dot{background:var(--yellow);border:2px solid #fff;box-shadow:0
 ol.path li.fin .dot{color:var(--yellow);border-color:var(--yellow)}
 ol.path b{font:800 13px Barlow;color:#fff}ol.path small{font:600 11px Barlow;color:var(--mute);font-variant-numeric:tabular-nums}
 ol.path li.next b{color:var(--yellow)}
-.nx{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;font-size:14px;color:#fff;background:rgba(2,22,77,.55);border-radius:8px;padding:8px 10px}
-.nx .k{font:700 11px Barlow;text-transform:uppercase;letter-spacing:.05em;color:var(--yellow);width:100%}.nx .vs{font-weight:700}.nx.out{color:var(--mute);background:none;padding:0 2px}
+.nx{display:grid;gap:3px;justify-items:start;font-size:14px;color:#fff;background:rgba(2,22,77,.55);border-radius:8px;padding:8px 10px}
+.nx .k{font:700 11px Barlow;text-transform:uppercase;letter-spacing:.05em;color:var(--yellow)}.nx .vs{font-weight:700}.nx.out{color:var(--mute);background:none;padding:0 2px}
 details.cup .ft{margin-top:6px}
+details.cup .pc li.us .t1,details.cup .pc li.us .t2{color:#fff}.pc .v{color:var(--vga);font-weight:800}
 .empty{padding:26px 16px;text-align:center;color:var(--mute);background:rgba(255,255,255,.08);border-radius:10px;margin-top:14px}
 footer{background:var(--cobalt);color:#fff;padding:48px max(5vw,16px)}
 footer .wrap{display:flex;gap:20px;align-items:center}
@@ -209,7 +210,7 @@ return `<section class="col ${cls}"><h2>${label}<small>${L.length} match${L.leng
 const CUPC={cvm:'#f28c00',coupe_reg:'#7d8aa3',cdf:'#0055a4',tcf:'#0055a4'};
 const sexL=(c,x)=>c+' '+(x==='F'?'féminines':'masculins');
 const vs=(e)=>e.domicile?`VGA – ${esc(e.adversaire)}`:`${esc(e.adversaire)} – VGA`;
-const quand=e=>e.a_fixer?'date à fixer':esc(fd(e.date,{weekday:'short',day:'numeric',month:'short'}))+(e.heure?' · '+esc(e.heure):'');
+const quand=e=>e.a_fixer?'date à fixer':esc(fd(e.date,{weekday:'short',day:'numeric',month:'short'}))+(e.heure?' · '+esc(e.heure):e.resultat==='a_venir'?' · heure à fixer':'');
 const step=(cls,lbl,sub,ic,title)=>`<li class="${cls}" title="${esc(title||lbl)}"><span class="dot">${ic||''}</span><b>${esc(lbl)}</b><small>${sub||'&nbsp;'}</small></li>`;
 const TROPHY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0Z" fill="currentColor"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M11 12h2v4h3v3H8v-3h3Z" fill="currentColor"/></svg>';
 const cupCard=e=>{const P=e.parcours||[],nx=e.prochain,alive=e.statut!=='eliminee';
@@ -226,7 +227,7 @@ const cupCard=e=>{const P=e.parcours||[],nx=e.prochain,alive=e.statut!=='elimine
  const info=nx?`<div class="nx"><span class="k">Prochain match</span><span><b>${esc(nx.tour)}</b> · ${quand(nx)}</span><span class="vs">${vs(nx)}</span>${nx.salle?(nx.maps?`<a class="lieu" href="${esc(nx.maps)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(nx.salle)}${nx.commune&&!nx.domicile?', '+esc(nx.commune):''}</a>`:`<span>${esc(nx.salle)}</span>`):''}</div>`
   :alive&&e.statut!=='vainqueur'?`<div class="nx"><span class="k">Prochain tour</span><span><b>${esc(e.suite?.[0]?.tour||'Tour suivant')}</b> · tirage à venir</span></div>`
   :lo?`<div class="nx out"><span>Éliminée en ${esc(lo.tour)} par ${esc(lo.adversaire)} (${esc(lo.score_vga)}-${esc(lo.score_adv)})</span></div>`:'';
- const body=`<div class="rank"><p>Parcours</p><ul class="tour">${P.map(p=>`<li class="${p.resultat==='a_venir'?'us':''}"><span class="when">${esc(p.tour)} · ${quand(p)}</span><span class="t1 ${p.domicile&&p.resultat==='win'||!p.domicile&&p.resultat==='loss'?'w':''}">${p.domicile?'VGA':esc(p.adversaire||'Exempt')}</span><span class="sc">${p.resultat==='exempt'?'exempt':p.score_vga!=null?(p.domicile?`${esc(p.score_vga)} – ${esc(p.score_adv)}`:`${esc(p.score_adv)} – ${esc(p.score_vga)}`):'–'}</span><span class="t2 ${!p.domicile&&p.resultat==='win'||p.domicile&&p.resultat==='loss'?'w':''}">${p.domicile?esc(p.adversaire||'Exempt'):'VGA'}</span></li>`).join('')}</ul></div>${nx?.tour_cle&&TO[nx.tour_cle]?.rencontres?.length?tourBlock({tour_cle:nx.tour_cle,competition:''}):''}`;
+ const body=`<div class="rank"><p>Parcours</p><ul class="tour pc">${P.map(p=>`<li class="${p.resultat==='a_venir'?'us':''}"><span class="when">${esc(p.tour)} · ${quand(p)}</span><span class="t1 ${p.domicile&&p.resultat==='win'||!p.domicile&&p.resultat==='loss'?'w':''}">${p.domicile?'<span class="v">VGA</span>':esc(p.adversaire||'Exempt')}</span><span class="sc">${p.resultat==='exempt'?'exempt':p.score_vga!=null?(p.domicile?`${esc(p.score_vga)} – ${esc(p.score_adv)}`:`${esc(p.score_adv)} – ${esc(p.score_vga)}`):'–'}</span><span class="t2 ${!p.domicile&&p.resultat==='win'||p.domicile&&p.resultat==='loss'?'w':''}">${p.domicile?esc(p.adversaire||'Exempt'):'<span class="v">VGA</span>'}</span></li>`).join('')}</ul></div>${nx?.tour_cle&&TO[nx.tour_cle]?.rencontres?.length?tourBlock({tour_cle:nx.tour_cle,competition:''}):''}`;
  return `<details class="cup ${alive?'alive':'out'}"><summary><div class="ch">${badge(e.categorie)}<div><h4>${esc(sexL(e.categorie,e.sexe))}</h4><span class="eq">${esc(e.equipe||'')}</span></div>${pill}</div><ol class="path">${path}</ol>${info}<div class="ft"><span class="more">${nx?.tour_cle&&TO[nx.tour_cle]?.rencontres?.length?'Parcours et tour':'Parcours'}</span></div></summary>${body}</details>`};
 const drawCoupes=()=>{const C=D.coupes||{familles:[]},Fm=C.familles||[],E=Fm.flatMap(f=>f.equipes),on=E.filter(e=>e.statut!=='eliminee').length,nx=E.filter(e=>e.prochain).length;
 document.getElementById('dates').textContent=C.saison?'Saison '+C.saison.replace('-','–'):'';

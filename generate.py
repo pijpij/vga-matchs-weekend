@@ -491,7 +491,7 @@ def fetch_coupes(base, token, club, day, tours):
             url = re.sub(r"/match/[^/?#]+/?$", "", url)
             h = heure(r)
             e = {"tour": nom_t, "court": court_tour(nom_t), "date": str(r.get("date_rencontre") or "")[:10],
-                 "heure": h, "a_fixer": resultat == "a_venir" and not h, "adversaire": adv or None,
+                 "heure": h, "a_fixer": resultat == "a_venir" and not h and str(r.get("date_rencontre") or "")[:10] < str(day), "adversaire": adv or None,
                  "domicile": dom, "score_vga": sv if joue else None, "score_adv": sa if joue else None,
                  "resultat": resultat, "forfait": bool(r.get("forfaitEquipe1") or r.get("forfaitEquipe2")),
                  "salle": salle.get("libelle") if isinstance(salle, dict) else None,
