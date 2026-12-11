@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Équipes féminines">
+  <title>Équipes féminines</title>
+  <circle cx="64" cy="64" r="60" fill="#FFCC00" stroke="#003DA5" stroke-width="6"/>
+  <g fill="none" stroke="#003DA5" stroke-width="5" stroke-linecap="round">
+    <path d="M4 64 H124"/><path d="M64 4 V124"/><path d="M30 30 Q52 64 30 98"/><path d="M98 30 Q76 64 98 98"/>
+  </g>
+  <circle cx="64" cy="64" r="26" fill="#003DA5"/>
+  <g transform="translate(41.7 43.8) scale(0.42)" fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="69" cy="8" r="8" stroke="none"/>
+    <circle cx="43" cy="29" r="8.5" stroke="none"/>
+    <path d="M36 24 C29 28 28 36 31 42" stroke-width="6" fill="none"/>
+    <path d="M50 42 L63 17" stroke-width="7" fill="none"/>
+    <path d="M53 45 L68 37 L73 18" stroke-width="7" fill="none"/>
+    <path d="M38 40 H54 L52 66 H41 Z" stroke-width="4"/>
+    <path d="M44 65 L39 81 L44 96" stroke-width="8" fill="none"/>
+    <path d="M50 65 L57 80 L54 94" stroke-width="8" fill="none"/>
+  </g>
+</svg>

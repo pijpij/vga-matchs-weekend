@@ -610,15 +610,17 @@ def assets():
     logo = (HERE / "assets" / "logo-vga.svg").read_text(encoding="utf-8")
     logo = logo[logo.index("<svg"):].replace("<svg ", '<svg role="img" aria-label="VGA Saint-Maur" ', 1)
     crest = "data:image/png;base64," + base64.b64encode((HERE / "assets" / "logo-vga-footer.png").read_bytes()).decode()
-    return logo, crest
+    ico = {k: "data:image/svg+xml;base64," + base64.b64encode((HERE / "assets" / f).read_bytes()).decode()
+           for k, f in (("F", "icone-feminines.svg"), ("M", "icone-masculins.svg"))}
+    return logo, crest, ico
 
 
 def render(data, out):
     tpl = (HERE / "template.html").read_text(encoding="utf-8")
-    logo, crest = assets()
+    logo, crest, ico = assets()
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     out.parent.mkdir(parents=True, exist_ok=True)
-    html = tpl.replace("__LOGO__", logo).replace("__CREST__", crest).replace("__DATA__", payload)
+    html = tpl.replace("__LOGO__", logo).replace("__CREST__", crest).replace("__ICO_F__", ico["F"]).replace("__ICO_M__", ico["M"]).replace("__DATA__", payload)
     out.write_text(html, encoding="utf-8")
     (out.parent / "matchs.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
