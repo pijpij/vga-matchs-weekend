@@ -32,12 +32,14 @@ body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 Barlow,"DIN P
 .hero{background:var(--cobalt);color:#fff;padding:clamp(26px,4vw,48px) max(5vw,16px) 0;position:relative;overflow:hidden}
 .hero svg.ball{position:absolute;right:-50px;top:-30px;width:360px;height:360px;opacity:.09;pointer-events:none}
 .kicker{font:700 13px Barlow;letter-spacing:.04em;text-transform:uppercase;color:var(--yellow);margin:0}
-h1{font:400 clamp(36px,6vw,56px)/1.1 "Kaushan Script",cursive;margin:.1em 0 .1em;text-wrap:balance}
+h1{font:400 clamp(32px,5vw,48px)/1.1 "Kaushan Script",cursive;margin:.1em 0 .1em;text-wrap:balance}
 .dates{font:600 17px Barlow;margin:0;opacity:.95}
-.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;max-width:760px}
-.tally div{background:#fff;color:var(--navy);border-radius:12px;padding:12px 10px;text-align:center;border-top:5px solid var(--cobalt);box-shadow:0 6px 18px rgba(0,0,0,.28)}
-.tally b{display:block;font:800 clamp(28px,5vw,40px)/1 Barlow;font-variant-numeric:tabular-nums;color:var(--cobalt)}
-.tally b small{font-size:.55em;font-weight:700;color:#6b7591}.tally span{display:block;margin-top:4px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;position:relative}.hero .wrap>*{grid-column:1/-1}
+.hero .kicker{grid-column:1;grid-row:1}.hero h1{grid-column:1;grid-row:2}.hero .dates{grid-column:1;grid-row:3}.hero .tally{grid-column:2;grid-row:2/4;align-self:center}.hero .note{justify-self:start}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin:0;justify-content:flex-end}
+.tally div{background:#fff;color:var(--navy);border-radius:8px;padding:6px 12px;text-align:center;border-top:4px solid var(--cobalt);box-shadow:0 3px 10px rgba(0,0,0,.22);min-width:74px}
+.tally b{display:block;font:800 24px/1 Barlow;font-variant-numeric:tabular-nums;color:var(--cobalt)}
+.tally b small{font-size:.6em;font-weight:700;color:#6b7591}.tally span{display:block;margin-top:2px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.2}
 .tally .w{border-top-color:#1b9e5a}.tally .w b{color:#14824a}.tally .l{border-top-color:#d93a32}.tally .l b{color:#c22f28}.tally .u{border-top-color:var(--yellow)}
 .note{display:inline-block;background:var(--yellow);color:var(--navy);font:700 13px Barlow;padding:2px 8px;margin-top:12px}
 .tabs{display:flex;gap:4px;margin-top:22px}
@@ -157,7 +159,7 @@ footer img{width:56px;height:auto;flex:none}
 footer h3{font:800 14px Barlow;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
 footer p{margin:0;font-size:14px;opacity:.85}
 @media(max-width:760px){.cols,.cupcols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.col{padding:12px 8px 14px}.list{padding-left:18px}.list::before{left:5px}.day{padding-left:18px}.day::before{left:0}.list .side::before{left:-29px}summary{grid-template-columns:50px minmax(0,1fr);gap:2px 8px;padding:10px 10px}.row span{white-space:normal;font-size:16px;line-height:1.2}.row b{font-size:26px}.sb{padding:6px 10px}.hd{flex-wrap:wrap;overflow:visible}.tally{grid-template-columns:repeat(2,minmax(0,1fr))}.fr>span{width:100%}.tabs a{flex:1;text-align:center;padding:12px 8px}.top a > svg{height:40px}.top .soc a.site{padding:8px 9px}.top .soc{gap:6px}table{font-size:13px}td,th{padding-inline:3px}.tm .lg{display:none}th.sep,td.sep{padding-left:5px}.hero svg.ball{width:240px;height:240px;right:-80px}}
+@media(max-width:600px){.col{padding:12px 8px 14px}.list{padding-left:18px}.list::before{left:5px}.day{padding-left:18px}.day::before{left:0}.list .side::before{left:-29px}summary{grid-template-columns:50px minmax(0,1fr);gap:2px 8px;padding:10px 10px}.row span{white-space:normal;font-size:16px;line-height:1.2}.row b{font-size:26px}.sb{padding:6px 10px}.hd{flex-wrap:wrap;overflow:visible}.hero .tally{grid-column:1;grid-row:auto;margin-top:12px;justify-content:flex-start;flex-wrap:nowrap;gap:6px}.tally div{min-width:0;flex:1;padding:5px 4px}.tally b{font-size:20px}.tally span{font-size:10px}.fr>span{width:100%}.tabs a{flex:1;text-align:center;padding:12px 8px}.top a > svg{height:40px}.top .soc a.site{padding:8px 9px}.top .soc{gap:6px}table{font-size:13px}td,th{padding-inline:3px}.tm .lg{display:none}th.sep,td.sep{padding-left:5px}.hero svg.ball{width:240px;height:240px;right:-80px}}
 </style>
 </head>
 <body>
