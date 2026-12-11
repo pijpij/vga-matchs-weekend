@@ -90,7 +90,7 @@ a.ct{text-decoration:none}a.ct:hover{filter:brightness(1.15)}
 .hd{align-items:center}
 .sb{background:var(--cobalt);border:1px solid var(--cobalt);border-radius:10px;padding:6px 12px;margin:6px 0 4px;display:grid;gap:2px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
-.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 18px/1.3 Barlow;color:#fff}
+.row span{overflow-wrap:anywhere;font:600 18px/1.25 Barlow;color:#fff}
 .row.us span{font-weight:800;color:var(--yellow)}
 .row b{font:800 30px/1.1 Barlow;font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right;color:#fff}
 .row.us b{color:var(--yellow)}
@@ -162,7 +162,7 @@ footer .wrap{display:flex;gap:20px;align-items:center}
 footer img{width:56px;height:auto;flex:none}
 footer h3{font:800 14px Barlow;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
 footer p{margin:0;font-size:14px;opacity:.85}
-@media(max-width:760px){.cols,.cupcols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cols,.cupcols{grid-template-columns:minmax(0,1fr)}}@media(min-width:601px) and (max-width:1000px){.col{padding:14px 10px 16px}.row span{font-size:16px}.row b{font-size:26px}}
 @media(max-width:600px){.col{padding:12px 8px 14px}.list{padding-left:18px}.list::before{left:5px}.day{padding-left:18px}.day::before{left:0}.list .side::before{left:-29px}summary{grid-template-columns:50px minmax(0,1fr);gap:2px 8px;padding:10px 10px}.row span{white-space:normal;font-size:16px;line-height:1.2}.row b{font-size:26px}.sb{padding:6px 10px}.hd{flex-wrap:wrap;overflow:visible}.hero .tally{grid-column:1;grid-row:auto;margin-top:12px;justify-content:flex-start;flex-wrap:nowrap;gap:6px}.tally div{min-width:0;flex:1;padding:5px 4px}.tally b{font-size:20px}.tally span{font-size:10px}.fr>span{width:100%}.tabs a{flex:1;text-align:center;padding:12px 8px}.top a > svg{height:40px}.top .soc a.site{padding:8px 9px}.top .soc{gap:6px}table{font-size:13px}td,th{padding-inline:3px}.tm .lg{display:none}th.sep,td.sep{padding-left:5px}.hero svg.ball{width:240px;height:240px;right:-80px}}
 </style>
 </head>
@@ -201,8 +201,8 @@ const SALLES=[['pate','Paté'],['brossolette','Brossolette'],['corneilles','Corn
 const PAGES={'resultats':{t:'Les matchs du week-end',d:D.courant||{weekend:D.weekend,matchs:D.matchs}},'a-venir':{t:'Les matchs à venir',d:D.a_venir||{matchs:[]}},'coupes':{t:'Le suivi des coupes',d:{matchs:[]}}};
 const CL=D.classements||{};
 let st={cat:'all',sexe:'all',lieu:'all'};
-try{st={...st,...JSON.parse(localStorage.getItem('vga-f3')||'{}')}}catch(e){}
-const save=()=>{try{localStorage.setItem('vga-f3',JSON.stringify(st))}catch(e){}};
+try{st={...st,...JSON.parse(localStorage.getItem('vga-f3')||'{}')}}catch(e){}st.open=false;
+const save=()=>{try{const{open,...f}=st;localStorage.setItem('vga-f3',JSON.stringify(f))}catch(e){}};
 const page=()=>PAGES[location.hash.slice(1)]?location.hash.slice(1):'resultats';
 if(D.exemple){const n=document.getElementById('note');n.hidden=false;n.textContent='Maquette avec des données d’exemple'}
 const keep=m=>(st.cat==='all'||m.categorie===st.cat)&&(st.sexe==='all'||m.sexe===st.sexe)&&
