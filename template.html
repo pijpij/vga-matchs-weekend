@@ -49,15 +49,9 @@ h1{font:400 clamp(32px,5vw,48px)/1.1 "Kaushan Script",cursive;margin:.1em 0 .1em
  --txt:#2f3a57;--ink:#02164d;--mute:#5f6b88;--line:#e3e6ef;--vga:#172e70;--card:#fff;--win:#13804b;--loss:#c0322b;--post:#8a5a00;color:var(--txt)}
 main{padding:clamp(18px,3vw,36px) max(4vw,14px)}
 .filters{display:grid;gap:10px}
-.fmdemo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#fff6d1;border:1px dashed #e0b300;border-radius:8px;font:600 13px Barlow;color:var(--ink)}
-.fmb{font:700 13px Barlow;border:1.5px solid #d5dbe8;background:#fff;color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}.fmb[aria-pressed=true]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
 .fbar{display:flex;gap:10px;align-items:center}.ftog{font:700 15px Barlow;background:var(--cobalt);color:#fff;border:0;border-radius:6px;padding:0 16px;min-height:42px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .ftog b{background:var(--yellow);color:var(--navy);border-radius:999px;padding:0 7px;font-size:13px}.ftog i{font-style:normal}
 .fpanel{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fafbfd}
-.fsel{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.fsel label{display:grid;gap:3px;flex:1 1 150px;max-width:240px}.fsel label span{font:700 12px Barlow;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
-.fsel select{font:600 15px Barlow;color:var(--ink);border:1.5px solid #d5dbe8;border-radius:6px;min-height:42px;padding:0 10px;background:#fff}
-.filters.fm-C{position:sticky;top:0;z-index:5;background:#fff;margin:0 calc(-1*max(4vw,14px));padding:8px max(4vw,14px);box-shadow:0 2px 8px rgba(2,22,77,.08)}
-.fstrip{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}.fstrip .chip{flex:none;min-height:36px;font-size:14px}.fsep{flex:none;width:1px;height:26px;background:#d5dbe8;margin:0 4px}.fstrip .reset{flex:none}
 
 .fr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .fr>span{font:700 13px Barlow;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);width:96px;flex:none}
@@ -207,7 +201,6 @@ const SALLES=[['pate','Paté'],['brossolette','Brossolette'],['corneilles','Corn
 const PAGES={'resultats':{t:'Les matchs du week-end',d:D.courant||{weekend:D.weekend,matchs:D.matchs}},'a-venir':{t:'Les matchs à venir',d:D.a_venir||{matchs:[]}},'coupes':{t:'Le suivi des coupes',d:{matchs:[]}}};
 const CL=D.classements||{};
 let st={cat:'all',sexe:'all',lieu:'all'};
-let FM='A';try{FM=localStorage.getItem('vga-fm')||'A'}catch(e){}
 try{st={...st,...JSON.parse(localStorage.getItem('vga-f3')||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem('vga-f3',JSON.stringify(st))}catch(e){}};
 const page=()=>PAGES[location.hash.slice(1)]?location.hash.slice(1):'resultats';
@@ -278,24 +271,17 @@ const rows=`<div class="fr" role="group" aria-label="Catégorie"><span>Catégori
 <div class="fr" role="group" aria-label="Équipes"><span>Équipes</span>${chip('sexe','all','Toutes')}${chip('sexe','F','Féminines')}${chip('sexe','M','Masculines')}</div>
 <div class="fr" role="group" aria-label="Lieu"><span>Lieu</span>${chip('lieu','all','Partout')}${chip('lieu','dom','À domicile')}${SALLES.map(([k,l])=>chip('lieu',k,l)).join('')}${chip('lieu','ext','À l’extérieur')}</div>`;
 const reset=on?'<button class="reset" id="reset">Effacer les filtres</button>':'';
-const opt=(k,v,l)=>`<option value="${esc(v)}"${st[k]===v?' selected':''}>${esc(l)}</option>`;
-const FE=document.getElementById('filters');FE.className='filters fm-'+FM;
-FE.innerHTML=(D.exemple?`<div class="fmdemo"><span>Proposition de filtres :</span>${[['A','A · repliables'],['B','B · listes déroulantes'],['C','C · barre fixe']].map(([k,l])=>`<button class="fmb" data-fm="${k}" aria-pressed="${FM===k}">${l}</button>`).join('')}</div>`:'')+
-(FM==='A'?`<div class="fbar"><button class="ftog" id="ftog" aria-expanded="${!!st.open}">Filtres${n?` <b>${n}</b>`:''} <i>${st.open?'▴':'▾'}</i></button>${reset}</div>${st.open?`<div class="fpanel">${rows}</div>`:''}`
-:FM==='B'?`<div class="fsel"><label><span>Catégorie</span><select data-k="cat">${opt('cat','all','Toutes')}${cats.map(c=>opt('cat',c,c)).join('')}</select></label><label><span>Équipes</span><select data-k="sexe">${opt('sexe','all','Toutes')}${opt('sexe','F','Féminines')}${opt('sexe','M','Masculines')}</select></label><label><span>Lieu</span><select data-k="lieu">${opt('lieu','all','Partout')}${opt('lieu','dom','À domicile')}${SALLES.map(([k,l])=>opt('lieu',k,l)).join('')}${opt('lieu','ext','À l’extérieur')}</select></label>${reset}</div>`
-:`<div class="fstrip">${chip('cat','all','Toutes')}${cats.map(c=>chip('cat',c,c,badge(c,''))).join('')}<i class="fsep"></i>${chip('sexe','F','Féminines')}${chip('sexe','M','Masculines')}<i class="fsep"></i>${chip('lieu','dom','Domicile')}${SALLES.map(([k,l])=>chip('lieu',k,l)).join('')}${chip('lieu','ext','Extérieur')}${reset}</div>`);
+const FE=document.getElementById('filters');
+FE.innerHTML=`<div class="fbar"><button class="ftog" id="ftog" aria-expanded="${!!st.open}">Filtres${n?` <b>${n}</b>`:''} <i>${st.open?'▴':'▾'}</i></button>${reset}</div>${st.open?`<div class="fpanel">${rows}</div>`:''}`;
 const L=M.filter(keep);const F=L.filter(m=>m.sexe==='F'),H=L.filter(m=>m.sexe!=='F');
 const c=document.getElementById('cols');
 if(!M.length){c.className='';c.innerHTML=`<div class="empty">${page()==='a-venir'?'Le calendrier du week-end suivant n’est pas encore publié.':'Pas de match officiel du club ce week-end.'}</div>`;return}
 c.className='cols'+(st.sexe!=='all'?' one':'');
 c.innerHTML=(st.sexe!=='M'?column('cf','Féminines',F):'')+(st.sexe!=='F'?column('cm','Masculines',H):'')};
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.fm){FM=b.dataset.fm;try{localStorage.setItem('vga-fm',FM)}catch(x){}draw();return}
 if(b.id==='ftog'){st.open=!st.open;save();draw();return}
 if(b.id==='reset')st={cat:'all',sexe:'all',lieu:'all',open:st.open};
-else if(FM==='C'&&st[b.dataset.k]===b.dataset.v&&b.dataset.k!=='cat')st[b.dataset.k]='all';
 else st[b.dataset.k]=b.dataset.v;save();draw()});
-document.getElementById('filters').addEventListener('change',e=>{const t=e.target;if(t.dataset.k){st[t.dataset.k]=t.value;save();draw()}});
 addEventListener('hashchange',draw);
 const maj=D.maj?new Date(D.maj):null;
 document.getElementById('foot').textContent=`Données : API FFBB (competitions.ffbb.com)${maj?' · mises à jour le '+maj.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'}):''}. Résultats officiels sous réserve d’homologation. « Reporté » : match sans score 8 h après son début. Les équipes mixtes apparaissent avec les masculines.`;
