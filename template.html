@@ -189,7 +189,7 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pd=s=>{const[y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
 const fd=(s,o)=>pd(s).toLocaleDateString('fr-FR',o);
-const NOW=Date.now();
+const NOW=D.exemple&&D.courant?.weekend?.fin?pd(D.courant.weekend.fin).getTime()+3*864e5:Date.now();
 const start=m=>{const d=pd(m.date);const[h,mi]=(m.heure||'23:59').split(':').map(Number);d.setHours(h||0,mi||0);return d.getTime()};
 const res=m=>{if(m.joue&&m.score_vga!=null&&m.score_adv!=null)return+m.score_vga>+m.score_adv?'win':+m.score_vga<+m.score_adv?'loss':'draw';
  return m.heure&&NOW-start(m)>8*3600e3?'post':''};
