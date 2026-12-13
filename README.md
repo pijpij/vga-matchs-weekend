@@ -1,6 +1,6 @@
 # Matchs du week-end de la VGA Saint-Maur
 
-Page qui résume les matchs du week-end (vendredi au dimanche) de toutes les équipes du club de basket VGA Saint-Maur, avec les données de l'API FFBB (client de référence : [nickdesi/ffbb-data-client](https://github.com/nickdesi/ffbb-data-client)). Du lundi au vendredi, l'onglet « Ce week-end » montre les résultats du week-end passé ; il bascule sur le nouveau week-end à minuit dans la nuit du vendredi au samedi.
+Page qui résume les matchs du week-end (vendredi au dimanche) de toutes les équipes du club de basket VGA Saint-Maur, avec les données de l'API FFBB (client de référence : [nickdesi/ffbb-data-client](https://github.com/nickdesi/ffbb-data-client)). Du lundi au vendredi, l'onglet « Résultats » montre les résultats du week-end passé ; il bascule sur le nouveau week-end à minuit dans la nuit du vendredi au samedi.
 
 ## Fichiers
 
