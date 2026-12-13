@@ -1,6 +1,7 @@
 """Point d'entrée AWS Lambda : génère la page et la dépose dans le bucket S3."""
 import json
 import os
+import time
 from pathlib import Path
 
 import boto3
@@ -9,9 +10,44 @@ import generate
 
 TYPES = {".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8"}
 ETAT_KEY = "etat-classements.json"  # classements vus au passage précédent (pour les flèches de tendance)
+DELAI_MIN = 180  # bouton « Mettre à jour » : au plus une interrogation de la FFBB toutes les 3 minutes
+
+
+def _url_publique(context):
+    """Adresse de la fonction (URL de fonction Lambda), injectée dans la page pour le bouton."""
+    try:
+        return boto3.client("lambda").get_function_url_config(FunctionName=context.function_name)["FunctionUrl"]
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _reponse(code, corps):
+    return {"statusCode": code, "headers": {"Content-Type": "application/json", "Cache-Control": "no-store"},
+            "body": json.dumps(corps)}
 
 
 def handler(event, context):
+    bouton = isinstance(event, dict) and "http" in (event.get("requestContext") or {})
+    if bouton:
+        s3 = boto3.client("s3")
+        try:
+            tete = s3.head_object(Bucket=os.environ["BUCKET"], Key="index.html")
+            age = time.time() - tete["LastModified"].timestamp()
+            if age < DELAI_MIN:
+                maj = tete["Metadata"].get("maj") or tete["LastModified"].isoformat()
+                return _reponse(429, {"maj": maj, "recent": True})
+        except Exception:  # noqa: BLE001
+            pass
+        res = generer({}, context)
+        boto3.client("cloudfront").create_invalidation(
+            DistributionId=os.environ["DISTRIBUTION_ID"],
+            InvalidationBatch={"Paths": {"Quantity": 2, "Items": ["/", "/index.html"]},
+                               "CallerReference": str(time.time())})
+        return _reponse(200, res)
+    return generer(event, context)
+
+
+def generer(event, context):
     day = generate.today_paris()
     if isinstance(event, dict) and event.get("date"):
         day = generate.dt.date.fromisoformat(event["date"])
@@ -22,6 +58,7 @@ def handler(event, context):
     except Exception:  # noqa: BLE001  (premier passage : pas encore d'état)
         etat = {}
     data = generate.fetch(day, etat)
+    data["refresh_url"] = _url_publique(context)
     out = Path("/tmp/site/index.html")
     generate.render(data, out)
     for f in out.parent.iterdir():
@@ -30,8 +67,9 @@ def handler(event, context):
         s3.upload_file(str(f), bucket, f.name, ExtraArgs={
             "ContentType": TYPES.get(f.suffix, "application/octet-stream"),
             "CacheControl": "public, max-age=300",
+            "Metadata": {"maj": data["maj"]},
         })
     s3.put_object(Bucket=bucket, Key=ETAT_KEY, Body=json.dumps(etat).encode(),
                   ContentType="application/json")
-    return {"matchs": len(data["matchs"]), "weekend": data["weekend"],
+    return {"maj": data["maj"], "matchs": len(data["matchs"]), "weekend": data["weekend"],
             "classements": len(data.get("classements", {}))}

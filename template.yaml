@@ -76,9 +76,23 @@ Resources:
         Variables:
           BUCKET: !Ref SiteBucket
           FFBB_CLUB_ID: !Ref ClubId
+          DISTRIBUTION_ID: !Ref Distribution
+      # Bouton « Mettre à jour » de la page : URL publique, limitée à un passage FFBB toutes les 3 min dans le code
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins: [!Sub "https://${Distribution.DomainName}"]
+          AllowMethods: [POST]
       Policies:
         - S3CrudPolicy:
             BucketName: !Ref SiteBucket
+        - Statement:
+            - Effect: Allow
+              Action: cloudfront:CreateInvalidation
+              Resource: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+            - Effect: Allow
+              Action: lambda:GetFunctionUrlConfig
+              Resource: !Sub "arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-*"
       Events:
         Vendredi:
           Type: ScheduleV2
@@ -105,6 +119,15 @@ Resources:
           Properties:
             ScheduleExpression: cron(0 8 ? * WED *)
             ScheduleExpressionTimezone: Europe/Paris
+
+  # Depuis fin 2025, une URL de fonction publique exige aussi lambda:InvokeFunction (limité aux appels via l'URL)
+  GeneratorUrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref GeneratorFunction
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
 
   GeneratorLogs:
     Type: AWS::Logs::LogGroup
