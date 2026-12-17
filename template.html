@@ -165,6 +165,28 @@ footer .wrap{display:flex;gap:20px;align-items:center}
 footer img{width:56px;height:auto;flex:none}
 footer h3{font:800 14px Barlow;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
 footer p{margin:0;font-size:14px;opacity:.85}
+/* Bilan des équipes */
+.blhead{margin-top:22px;color:var(--txt);font-size:15px;max-width:900px}.blhead p{margin:0 0 6px}
+.bls{display:grid;gap:12px;margin-top:12px}
+.bl{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;border-left:6px solid #9aa4bf}
+.bl.up{border-left-color:#1b9e5a}.bl.down{border-left-color:#c22f28}.bl.same{border-left-color:var(--cobalt)}.bl.wait{border-left-color:#e0b300}
+.bl .bh{display:flex;align-items:center;gap:12px;padding:12px 14px 6px}.bl .bh .badge{width:36px;height:43px;flex:none}.bl .bh>div{flex:1;min-width:0}
+.bl h4{margin:0;font:800 18px/1.15 Barlow;color:var(--ink)}.bl .eq{font-size:12px;color:var(--mute);display:block}
+.bl .lv{display:inline-block;margin-top:4px;font:700 11px/1.3 Barlow;letter-spacing:.04em;text-transform:uppercase;color:var(--cobalt);background:#e9edf7;border-radius:999px;padding:3px 8px}
+.verdict{display:flex;gap:10px;align-items:flex-start;margin:6px 14px 4px;padding:9px 12px;border-radius:8px;background:#eef1f8;color:var(--navy)}
+.verdict i{font:800 18px/1 Barlow;font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--cobalt);color:#fff}
+.bl.up .verdict{background:#e3f5ea}.bl.up .verdict i{background:#1b9e5a}.bl.down .verdict{background:#fbe6e4}.bl.down .verdict i{background:#c22f28}.bl.wait .verdict{background:#fff6d1}.bl.wait .verdict i{background:#e0b300;color:var(--navy)}
+.verdict b{display:block;font:800 16px/1.2 Barlow}.verdict small{display:block;font-size:12.5px;color:var(--txt);line-height:1.35;margin-top:2px}
+.kpis{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px 14px 2px;font-size:13px;color:var(--mute)}
+.kpis b{font:800 18px Barlow;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:3px}
+.form{display:inline-flex;gap:3px;vertical-align:middle}.form span{width:16px;height:16px;border-radius:4px;display:inline-grid;place-items:center;font:800 10px Barlow;color:#fff;background:#9aa4bf}
+.form .w{background:#1b9e5a}.form .l{background:#c22f28}
+.bl .txt{padding:6px 14px 4px;font-size:14.5px;line-height:1.5}.bl .txt p{margin:0 0 8px}
+.bl .avis{border-left:3px solid var(--yellow);padding:2px 0 2px 10px;color:var(--ink)}.bl .avis em{font:700 11px Barlow;letter-spacing:.05em;text-transform:uppercase;font-style:normal;color:var(--mute);display:block}
+.bl details summary{display:block;cursor:pointer;padding:8px 14px 12px;list-style:none}.bl details summary::-webkit-details-marker{display:none}
+.bl details summary span{font:700 13px Barlow;color:var(--cobalt)}.bl details summary span::after{content:" ▾"}.bl details[open] summary span::after{content:" ▴"}
+.bl tr.q td:first-child{box-shadow:inset 3px 0 0 #1b9e5a}.bl tr.r td:first-child{box-shadow:inset 3px 0 0 #c22f28}
+.blsec{margin-top:26px}.blsec>h2{font:800 22px/1.1 Barlow;text-transform:uppercase;color:var(--ink);margin:0 0 4px;padding-bottom:8px;border-bottom:3px solid var(--yellow)}.blsec>p{margin:6px 0 0;color:var(--mute);font-size:14px}
 @media(max-width:760px){.cols,.cupcols{grid-template-columns:minmax(0,1fr)}}@media(min-width:601px) and (max-width:1000px){.col{padding:14px 10px 16px}.row span{font-size:16px}.row b{font-size:26px}}
 @media(max-width:600px){.col{padding:12px 8px 14px}.list{padding-left:18px}.list::before{left:5px}.day{padding-left:18px}.day::before{left:0}.list .side::before{left:-29px}summary{grid-template-columns:50px minmax(0,1fr);gap:2px 8px;padding:10px 10px}.row span{white-space:normal;font-size:16px;line-height:1.2}.row b{font-size:26px}.sb{padding:6px 10px}.hd{flex-wrap:wrap;overflow:visible}.hero .tally{grid-column:1;grid-row:auto;margin-top:12px;justify-content:flex-start;flex-wrap:nowrap;gap:6px}.tally div{min-width:0;flex:1;padding:5px 4px}.tally b{font-size:20px}.tally span{font-size:10px}.fr>span{width:100%}.tabs a{flex:1;text-align:center;padding:12px 8px}.top a > svg{height:40px}.top .soc a.site{padding:8px 9px}.top .soc{gap:6px}table{font-size:13px}td,th{padding-inline:3px}.tm .lg{display:none}th.sep,td.sep{padding-left:5px}.hero svg.ball{width:240px;height:240px;right:-80px}}
 </style>
@@ -178,7 +200,7 @@ footer p{margin:0;font-size:14px;opacity:.85}
 <p class="dates" id="dates"></p>
 <div class="tally" id="tally"></div>
 <span class="note" id="note" hidden></span>
-<nav class="tabs" aria-label="Pages"><a href="#resultats" data-p="resultats">Résultats</a><a href="#a-venir" data-p="a-venir">Prochain week-end</a><a href="#coupes" data-p="coupes">Coupes</a></nav>
+<nav class="tabs" aria-label="Pages"><a href="#resultats" data-p="resultats">Résultats</a><a href="#a-venir" data-p="a-venir">Prochain week-end</a><a href="#coupes" data-p="coupes">Coupes</a><a href="#bilan" data-p="bilan">Bilan</a></nav>
 </div></header>
 <div class="frame"><main><div class="wrap">
 <div class="filters" id="filters"></div>
@@ -201,7 +223,7 @@ const CC={U7:'#00a19a',U9:'#2fa84f',U11:'#f28c00',U13:'#e2001a',U15:'#8b3fa8',U1
 const badge=(c,cls='badge')=>{const col=CC[c]||'#6d6e71',t=c==='Seniors'?'SEN':c==='Loisirs'?'LOI':c;
  return `<svg class="${cls}" viewBox="0 0 44 52" aria-label="${esc(c)}" role="img"><path d="M22 2 41 8v17c0 12-8 20-19 25C11 45 3 37 3 25V8Z" fill="${col}" stroke="#fff" stroke-width="1.5"/><path d="M22 2 41 8v17c0 12-8 20-19 25" fill="#000" opacity=".12"/><path d="M8 11 22 6l14 5" stroke="#ffce00" stroke-width="2.5" fill="none"/><text x="22" y="${t.length>3?33:34}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="800" font-size="${t.length>3?12:14}" fill="#fff">${esc(t)}</text></svg>`};
 const SALLES=[['pate','Paté'],['brossolette','Brossolette'],['corneilles','Corneilles']];
-const PAGES={'resultats':{t:'Les matchs du week-end',d:D.courant||{weekend:D.weekend,matchs:D.matchs}},'a-venir':{t:'Les matchs à venir',d:D.a_venir||{matchs:[]}},'coupes':{t:'Le suivi des coupes',d:{matchs:[]}}};
+const PAGES={'resultats':{t:'Les matchs du week-end',d:D.courant||{weekend:D.weekend,matchs:D.matchs}},'a-venir':{t:'Les matchs à venir',d:D.a_venir||{matchs:[]}},'coupes':{t:'Le suivi des coupes',d:{matchs:[]}},'bilan':{t:(D.bilan&&D.bilan.titre)||'Le bilan des équipes',d:{matchs:[]}}};
 const CL=D.classements||{};
 let st={cat:'all',sexe:'all',lieu:'all'};
 try{st={...st,...JSON.parse(localStorage.getItem('vga-f3')||'{}')}}catch(e){}st.open=false;
@@ -213,9 +235,10 @@ const keep=m=>(st.cat==='all'||m.categorie===st.cat)&&(st.sexe==='all'||m.sexe==
 const chip=(k,v,l,ic='')=>`<button class="chip" data-k="${k}" data-v="${esc(v)}" aria-pressed="${st[k]===v}">${ic}${esc(l)}</button>`;
 const ini=n=>String(n||'?').replace(/\b(DE|DU|DES|LA|LE|LES|SUR|ET|D|L)\b/gi,'').split(/[\s\-']+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const hue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return h};
-const table=m=>{const c=CL[m.poule_id];if(!c||!c.lignes?.length)return '<div class="rank"><p>Classement pas encore disponible pour cette poule.</p></div>';
- return `<div class="rank"><p>Classement · ${esc(c.nom||m.competition)}${c.journee?' · après la J'+esc(c.journee):''}</p><div class="scroll"><table><thead><tr><th>Rg</th><th>Équipe</th><th title="Points">Pts</th><th class="sep" title="Matchs joués">J</th><th title="Victoires">V</th><th title="Défaites">D</th><th class="sep" title="Points marqués">M</th><th title="Points encaissés">E</th><th title="Différence">Diff</th><th></th></tr></thead><tbody>${c.lignes.map(l=>{const t=l.tendance>0?['up','↑','monte de '+l.tendance]:l.tendance<0?['dn','↓','descend de '+(-l.tendance)]:['eq','–','stable'];
- return `<tr class="${l.vga?'us':''}"><td>${esc(l.position)}</td><td><span class="tm">${l.vga?'<span class="lg crest"></span>':`<span class="lg" style="background:hsl(${hue(l.nom)} 45% 42%)">${esc(ini(l.nom))}</span>`}${esc(l.nom)}</span></td><td><b>${esc(l.points)}</b></td><td class="sep">${esc(l.joues)}</td><td>${esc(l.gagnes)}</td><td>${esc(l.perdus)}</td><td class="sep">${esc(l.marques)}</td><td>${esc(l.encaisses)}</td><td>${l.difference>0?'+':''}${esc(l.difference)}</td><td><span class="tr ${t[0]}" title="${t[2]}" aria-label="${t[2]}">${t[1]}</span></td></tr>`}).join('')}</tbody></table></div></div>`};
+const table=m=>{const c=CL[m.poule_id];if(!c||!c.lignes?.length)return '<div class="rank"><p>Classement pas encore disponible pour cette poule.</p></div>';return rankTable(c,m.competition)};
+const rankTable=(c,titre,mark,noTr)=>{
+ return `<div class="rank"><p>Classement · ${esc(c.nom||titre)}${c.journee?' · après la J'+esc(c.journee):''}</p><div class="scroll"><table><thead><tr><th>Rg</th><th>Équipe</th><th title="Points">Pts</th><th class="sep" title="Matchs joués">J</th><th title="Victoires">V</th><th title="Défaites">D</th><th class="sep" title="Points marqués">M</th><th title="Points encaissés">E</th><th title="Différence">Diff</th>${noTr?'':'<th></th>'}</tr></thead><tbody>${c.lignes.map(l=>{const t=l.tendance>0?['up','↑','monte de '+l.tendance]:l.tendance<0?['dn','↓','descend de '+(-l.tendance)]:['eq','–','stable'];
+ return `<tr class="${l.vga?'us':''}${mark?' '+(mark(l)||''):''}"><td>${esc(l.position)}</td><td><span class="tm">${l.vga?'<span class="lg crest"></span>':`<span class="lg" style="background:hsl(${hue(l.nom)} 45% 42%)">${esc(ini(l.nom))}</span>`}${esc(l.nom)}</span></td><td><b>${esc(l.points)}</b></td><td class="sep">${esc(l.joues)}</td><td>${esc(l.gagnes)}</td><td>${esc(l.perdus)}</td><td class="sep">${esc(l.marques)}</td><td>${esc(l.encaisses)}</td><td>${l.difference>0?'+':''}${esc(l.difference)}</td>${noTr?'':`<td><span class="tr ${t[0]}" title="${t[2]}" aria-label="${t[2]}">${t[1]}</span></td>`}</tr>`}).join('')}</tbody></table></div></div>`};
 const SEN={cvm:'#f28c00',coupe_reg:'#7d8aa3'};
 const compLabel=tc=>!tc?'':tc.cle==='championnat'?(tc.libelle==='Championnat'&&tc.phase?'Championnat '+tc.phase:tc.libelle):tc.libelle;
 const TO=D.tours||{};
@@ -259,6 +282,26 @@ document.getElementById('filters').hidden=true;
 const c=document.getElementById('cols');c.className='';
 if(!E.length){c.innerHTML='<div class="empty">Aucune équipe engagée en coupe pour le moment.</div>';return}
 c.innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<section class="cupfam"><h2><i style="background:${CUPC[f.cle]||'#7d8aa3'}"></i>${esc(f.libelle)}<small>${n?`${n} équipe${n>1?'s':''} en lice sur ${f.equipes.length}`:`plus d’équipe en lice (${f.equipes.length} engagée${f.equipes.length>1?'s':''})`}</small></h2><div class="cupcols">${[['M','Masculines'],['F','Féminines']].map(([x,l])=>{const L=f.equipes.filter(e=>e.sexe===x).sort((a,b)=>CATS.indexOf(a.categorie)-CATS.indexOf(b.categorie));return `<div class="cupcol ${x.toLowerCase()}"><h3>${l}<small>${L.length}</small></h3>${L.length?`<div class="cups">${L.map(cupCard).join('')}</div>`:'<div class="empty">Aucune équipe engagée.</div>'}</div>`}).join('')}</div></section>`}).join('')};
+const BV={up:['↑','monte'],same:['=','reste'],down:['↓','descend'],wait:['…','en attente']};
+const blCard=e=>{const v=e.qualification||{},k=BV[v.sens]?v.sens:'wait',c=e.classement,me=c?.lignes?.find(l=>l.vga);
+ const fo=(e.forme||[]).map(x=>`<span class="${x==='V'?'w':x==='D'?'l':''}" title="${x==='V'?'Victoire':x==='D'?'Défaite':'Nul'}">${esc(x)}</span>`).join('');
+ const Q=new Set((v.lignes_qualifiees||[]).map(String)),R=new Set((v.lignes_releguees||[]).map(String));
+ const mk=l=>Q.has(String(l.position))?'q':R.has(String(l.position))?'r':'';
+ return `<article class="bl ${k}"><div class="bh">${badge(e.categorie)}<div><h4>${esc(e.titre||sexL(e.categorie,e.sexe))}</h4><span class="eq">${esc(e.equipe||'')}${e.poule?' · '+esc(e.poule):''}</span>${e.niveau?`<span class="lv">${esc(e.niveau)}</span>`:''}</div></div>
+<div class="verdict"><i aria-hidden="true">${BV[k][0]}</i><div><b>${esc(v.libelle||'Qualification à venir')}</b>${v.detail?`<small>${esc(v.detail)}</small>`:''}</div></div>
+<div class="kpis">${me?`<span><b>${esc(me.position)}<sup>${me.position===1?'er':'e'}</sup></b>sur ${c.lignes.length}</span><span><b>${esc(me.gagnes)}</b>V <b>${esc(me.perdus)}</b>D</span><span><b>${me.difference>0?'+':''}${esc(me.difference)}</b>diff.</span>`:''}${fo?`<span class="form" aria-label="Derniers résultats">${fo}</span>`:''}</div>
+<div class="txt">${e.parcours?`<p>${esc(e.parcours)}</p>`:''}${e.avis?`<p class="avis"><em>Notre avis</em>${esc(e.avis)}</p>`:''}</div>
+${c?.lignes?.length?`<details><summary><span>Classement ${esc(e.moment==='mi-saison'?'à mi-saison':'final')}</span></summary>${rankTable(c,e.niveau,mk,true)}</details>`:''}</article>`};
+const drawBilan=()=>{const B=D.bilan||{},E=B.equipes||[];
+document.getElementById('dates').textContent=B.sous_titre||'';
+const Bq=E.filter(e=>(e.moment||'brassage')==='brassage'),n=s=>Bq.filter(e=>(e.qualification||{}).sens===s).length,mi=E.length-Bq.length;
+document.getElementById('tally').innerHTML=E.length?[['w',n('up'),'montée'+(n('up')>1?'s':'')],['',n('same'),'même niveau'],['l',n('down'),'niveau inférieur']].concat(mi?[['u',mi,'à mi-saison']]:[]).map(([c,x,t])=>`<div class="${c}"><b>${x}</b><span>${t}</span></div>`).join(''):'';
+document.getElementById('filters').hidden=true;
+const c=document.getElementById('cols');c.className='';
+if(!E.length){c.innerHTML='<div class="empty">Le bilan des équipes n’est pas encore publié.</div>';return}
+const sec=(id,titre,sous)=>{const L=E.filter(e=>(e.moment||'brassage')===id);if(!L.length)return '';
+ return `<section class="blsec"><h2>${esc(titre)}</h2>${sous?`<p>${esc(sous)}</p>`:''}<div class="cupcols" style="margin-top:14px">${[['F','Féminines'],['M','Masculines']].map(([x,l])=>{const S=L.filter(e=>e.sexe===x).sort((a,b)=>CATS.indexOf(a.categorie)-CATS.indexOf(b.categorie)||String(a.equipe).localeCompare(String(b.equipe)));return `<div class="cupcol ${x.toLowerCase()}"><h3>${l}<small>${S.length}</small></h3>${S.length?`<div class="bls">${S.map(blCard).join('')}</div>`:'<div class="empty">Aucune équipe.</div>'}</div>`}).join('')}</div></section>`};
+c.innerHTML=(B.intro?`<div class="blhead">${B.intro.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:'')+sec('brassage',B.titre_brassage||'Fin des brassages',B.sous_brassage)+sec('mi-saison',B.titre_mi_saison||'Bilan à mi-saison',B.sous_mi_saison)};
 const MAJ=D.maj?new Date(D.maj):null;
 const ago=()=>{if(!MAJ)return'';const m=Math.round(((D.exemple?NOW:Date.now())-MAJ)/6e4);return m<1?'à l’instant':m<60?`il y a ${m} min`:m<1440?`il y a ${Math.floor(m/60)} h${String(m%60).padStart(2,'0')}`:'le '+MAJ.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
 const SPIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -279,7 +322,7 @@ const refresh=async b=>{b.disabled=true;b.classList.add('busy');b.lastChild.text
 const draw=()=>{const p=PAGES[page()];const M=(p.d.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
 document.querySelectorAll('.tabs a').forEach(a=>a.dataset.p===page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.getElementById('title').textContent=p.t;
-if(page()==='coupes')return drawCoupes();document.getElementById('filters').hidden=false;
+if(page()==='coupes')return drawCoupes();if(page()==='bilan')return drawBilan();document.getElementById('filters').hidden=false;
 const w=p.d.weekend;document.getElementById('dates').textContent=w?('Du '+fd(w.debut,{weekday:'long',day:'numeric',month:'long'})+' au '+fd(w.fin,{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'';
 const R=M.map(res),wn=R.filter(x=>x==='win').length,ln=R.filter(x=>x==='loss').length,pn=R.filter(x=>x==='post').length,un=R.filter(x=>!x).length,dn=M.filter(m=>m.domicile).length;
 document.getElementById('tally').innerHTML=(page()==='a-venir'?[['',M.length,'matchs'],['u',dn,'à domicile'],['',M.length-dn,'à l’extérieur']]:[['',M.length,'matchs'],['w',wn,wn>1?'victoires':'victoire'],['l',ln,ln>1?'défaites':'défaite'],['u',pn?pn:un,pn?'en attente':'à venir']]).map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('');

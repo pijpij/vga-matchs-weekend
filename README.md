@@ -9,6 +9,14 @@ Page qui résume les matchs du week-end (vendredi au dimanche) de toutes les éq
 - `lambda_handler.py` : version AWS Lambda, dépose la page dans S3.
 - `template.yaml` : infrastructure AWS (SAM) : bucket S3 privé, CloudFront (HTTPS), Lambda, planifications.
 
+## Onglet « Bilan »
+
+Bilan des équipes à la fin des brassages (jeunes) et à mi-saison (seniors), deux fois par saison. Les chiffres viennent de la FFBB, les textes (division obtenue, parcours, avis) sont rédigés à la main :
+
+1. `python outils/bilan_donnees.py` (machine qui joint l'API FFBB) : écrit `data/bilan-brut.json`.
+2. Compléter `data/bilan-textes.json` (une entrée par poule VGA, clé = identifiant de poule).
+3. `python outils/bilan_construire.py` : écrit `bilan.json`, que `generate.py` injecte dans la page.
+
 ## Déploiement sur AWS (depuis CloudShell, rien à installer)
 
 1. Ouvrir **CloudShell** dans la console AWS, dans la région voulue (par exemple `eu-west-3`, Paris).

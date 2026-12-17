@@ -618,6 +618,9 @@ def assets():
 def render(data, out):
     tpl = (HERE / "template.html").read_text(encoding="utf-8")
     logo, crest, ico = assets()
+    bilan_f = HERE / "bilan.json"  # bilan des équipes : rédigé à la main, mis à jour deux fois par saison
+    if "bilan" not in data and bilan_f.exists():
+        data = {**data, "bilan": json.loads(bilan_f.read_text(encoding="utf-8"))}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     out.parent.mkdir(parents=True, exist_ok=True)
     html = tpl.replace("__LOGO__", logo).replace("__CREST__", crest).replace("__ICO_F__", ico["F"]).replace("__ICO_M__", ico["M"]).replace("__DATA__", payload)
