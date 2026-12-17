@@ -16,9 +16,29 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import generate as g  # noqa: E402
+import time  # noqa: E402
+import urllib.error  # noqa: E402
+
+_get_json_brut = g.get_json
+
+
+def _get_json_poli(url, token=None):
+    """Espace les appels et réessaie sur HTTP 429 (limite de débit de l'API FFBB)."""
+    for essai in range(6):
+        time.sleep(0.4)
+        try:
+            return _get_json_brut(url, token)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or essai == 5:
+                raise
+            attente = int(e.headers.get("Retry-After") or 0) or 5 * (essai + 1)
+            time.sleep(attente)
+
+
+g.get_json = _get_json_poli
 
 COMP_FIELDS = ["id", "nom", "code", "typeCompetition", "sexe", "categorie.code", "categorie.libelle",
-               "niveau", "idCompetitionPere", "competition_origine", "competition_origine_niveau",
+               "idCompetitionPere", "competition_origine", "competition_origine_niveau",
                "phase_code", "organisateur.id", "organisateur.nom", "organisateur.code",
                "poules.id", "poules.nom"]
 POULE_FIELDS = g.CLASSEMENT_FIELDS + [
