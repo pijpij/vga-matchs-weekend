@@ -80,7 +80,7 @@ def main():
                            "journee": max((l["joues"] or 0) for l in lignes) if lignes else None, "lignes": lignes},
             "forme": jouees[-5:], "qualification": t["qualification"],
             "parcours": t.get("parcours"), "avis": t.get("avis")})
-    out = {k: v for k, v in textes.items() if k != "equipes"}
+    out = {k: v for k, v in textes.items() if k not in ("equipes", "archives_mi_saison")}
     out["donnees_du"] = brut.get("extrait_le")
     out["equipes"] = equipes
     (RACINE / "bilan.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

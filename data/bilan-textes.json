@@ -1,6 +1,6 @@
 {
  "titre": "Le bilan des équipes",
- "sous_titre": "Fin des brassages et mi-saison · classements FFBB au 17 décembre 2026",
+ "sous_titre": "Fin des brassages · classements FFBB au 17 décembre 2026",
  "titre_brassage": "Fin des brassages",
  "sous_brassage": "Classement final de la première phase et division obtenue pour la deuxième phase, qui démarre en janvier.",
  "titre_mi_saison": "Bilan à mi-saison",
@@ -211,7 +211,9 @@
    },
    "parcours": "2es de leur poule de TQR puis battus en demi-finale par Charenton (56-76). En brassage, quatre victoires (dont 110-48 contre NTK et 100-45 à Arcueil) et deux défaites : d’un point à Bonneuil (76-77) et à Créteil (57-83), premier.",
    "avis": "Une équipe qui marque beaucoup (81 points par match) mais qui a calé dans les deux matchs au sommet. La D1 est le bon niveau ; Créteil reste la référence."
-  },
+  }
+ },
+ "archives_mi_saison": {
   "200000003054401": {
    "moment": "mi-saison",
    "titre": "Seniors féminines 1",
