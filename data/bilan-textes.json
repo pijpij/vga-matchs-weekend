@@ -1,10 +1,6 @@
 {
  "titre": "Le bilan des équipes",
- "sous_titre": "Fin des brassages et mi-saison · saison 2026–2027",
- "intro": [
-  "Les brassages de l’automne sont terminés : voici où chaque équipe de jeunes de la VGA jouera la deuxième phase, d’après le règlement du comité du Val-de-Marne pour les championnats départementaux et celui de la Ligue d’Île-de-France pour les championnats régionaux. Les équipes seniors, nationales et régionales, ont droit à un bilan à mi-saison.",
-  "Classements FFBB arrêtés au 17 décembre 2026. Les divisions indiquées découlent de l’application des règlements ; la composition officielle des poules reste publiée par le comité et la ligue."
- ],
+ "sous_titre": "Fin des brassages et mi-saison · classements FFBB au 17 décembre 2026",
  "titre_brassage": "Fin des brassages",
  "sous_brassage": "Classement final de la première phase et division obtenue pour la deuxième phase, qui démarre en janvier.",
  "titre_mi_saison": "Bilan à mi-saison",
@@ -12,138 +8,230 @@
  "equipes": {
   "200000003062227": {
    "niveau": "Brassage départemental long",
-   "qualification": {"sens": "same", "libelle": "Qualifiées en poule A de la 2e phase", "detail": "Règlement départemental : les deux premiers des poules A, B et C du brassage long forment la poule A (plus haut niveau)."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiées en poule A de la 2e phase",
+    "detail": "Règlement départemental : les deux premiers des poules A, B et C du brassage long forment la poule A (plus haut niveau)."
+   },
    "parcours": "Quatre victoires en cinq matchs, dont deux larges succès (99-0 à Villejuif, 74-0 contre Orly) et un 36-19 contre Bonneuil. Seule défaite à Champigny (31-42), qui laisse le Red Star devant à égalité de points.",
    "avis": "Meilleure attaque (298 points) et meilleure défense (64 encaissés) de la poule : le niveau est là. Le match perdu au Red Star montre qu’il faut gagner en régularité face aux équipes de même calibre, celles qu’on retrouvera en poule A."
   },
   "200000003062225": {
-   "qualification": {"sens": "same", "libelle": "Qualifiées en 1re division départementale", "detail": "1res de la poule B, elles ont perdu la finale d’accession à la région contre Bonneuil (32-62) : elles restent en D1."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiées en 1re division départementale",
+    "detail": "1res de la poule B, elles ont perdu la finale d’accession à la région contre Bonneuil (32-62) : elles restent en D1."
+   },
    "parcours": "Après un TQR terminé en demi-finale (défaite 22-45 contre Ivry), les U13 ont survolé leur poule de brassage : quatre victoires, 206 points marqués pour 85 encaissés. La finale d’accession du 5 décembre contre Bonneuil a été à sens unique (32-62).",
    "avis": "Le groupe domine le niveau départemental mais bute sur Bonneuil, déjà vainqueur au TQR (15-32). La D1 doit servir à combler cet écart avec des matchs plus disputés : c’est là que se prépare la montée en région des futures U15."
   },
   "200000003055002": {
    "titre": "U15 féminines 1",
-   "qualification": {"sens": "up", "libelle": "Montée en Régionale 2e division", "detail": "Règlement régional : les deux premiers de chaque poule de Division 3 montent en Division 2 pour la phase 2."},
+   "qualification": {
+    "sens": "up",
+    "libelle": "Montée en Régionale 2e division",
+    "detail": "Règlement régional : les deux premiers de chaque poule de Division 3 montent en Division 2 pour la phase 2."
+   },
    "parcours": "Sorties du TQR sans perdre (36-18, 43-16 puis 77-16 et 78-43 en demi-finale), les U15 ont réussi un parcours parfait en Division 3 : dix victoires en dix matchs, 88 points marqués et 43 encaissés en moyenne. Le choc contre Meaux, 2e, a été gagné deux fois (94-52 et 88-60).",
-   "avis": "La meilleure campagne de jeunes du club cet automne, avec +445 de différence. L’écart avec la D3 est tel que la montée était attendue ; la Division 2, avec des équipes qui ont joué ce niveau toute la saison passée, dira où se situe vraiment ce groupe. Le premier vrai test arrive en janvier."
+   "avis": "La meilleure campagne de jeunes du club cet automne, avec +445 de différence. L’écart avec la D3 est tel que la montée était attendue ; la Division 2, avec des équipes qui ont joué ce niveau toute la saison passée, dira où se situe vraiment ce groupe. Le premier vrai test arrive en janvier.",
+   "equipe": "VGA Saint-Maur 1"
   },
   "200000003062222": {
    "titre": "U15 féminines 2",
-   "qualification": {"sens": "same", "libelle": "Qualifiées en 1re division départementale", "detail": "Règlement départemental : les équipes classées 1 à 3 de chaque poule et le meilleur 4e participent au championnat de 1re division."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiées en 1re division départementale",
+    "detail": "Règlement départemental : les équipes classées 1 à 3 de chaque poule et le meilleur 4e participent au championnat de 1re division."
+   },
    "parcours": "Un brassage contrasté : deux lourdes défaites contre les deux premiers (6-124 à Ivry, 10-48 contre Bonneuil), une courte défaite contre Charenton (27-33), mais deux victoires décisives à Sucy (57-49) et à Villejuif (52-34). La victoire à Sucy départage les deux équipes à égalité de points pour la 3e place.",
    "avis": "Une qualification en D1 arrachée avec du caractère, mais la différence (-136) rappelle l’écart avec le haut du tableau. En deuxième phase, l’objectif réaliste est de gagner les matchs contre les équipes de son niveau, comme à Sucy, et de limiter la casse contre les grosses écuries."
   },
   "200000003054988": {
    "titre": "U18 féminines 1",
-   "qualification": {"sens": "same", "libelle": "Maintien en Régionale 3e division", "detail": "Règlement régional : les équipes classées 3e et 4e de chaque poule de Division 3 restent en Division 3 (5e et 6e descendent en Division 4)."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Maintien en Régionale 3e division",
+    "detail": "Règlement régional : les équipes classées 3e et 4e de chaque poule de Division 3 restent en Division 3 (5e et 6e descendent en Division 4)."
+   },
    "parcours": "Quatre victoires (Mont-Valérien, Montévrain, Stains deux fois) et six défaites, dont trois sur le fil à l’automne : 54-57 contre La Courneuve, invaincue, 52-55 à Montévrain et 67-70 contre Ivry. La victoire finale contre Stains (61-56) assure la 4e place.",
-   "avis": "Le maintien est mérité et la progression est visible : battue de 57 points par La Courneuve en octobre, l’équipe ne s’est inclinée que de 3 points au retour. Trois défaites de 3 points ont coûté la 3e place : la gestion des fins de match est le chantier de la deuxième phase."
+   "avis": "Le maintien est mérité et la progression est visible : battue de 57 points par La Courneuve en octobre, l’équipe ne s’est inclinée que de 3 points au retour. Trois défaites de 3 points ont coûté la 3e place : la gestion des fins de match est le chantier de la deuxième phase.",
+   "equipe": "VGA Saint-Maur 1"
   },
   "200000003062220": {
    "titre": "U18 féminines 2",
-   "qualification": {"sens": "down", "libelle": "Qualifiées en 2e division départementale", "detail": "Règlement départemental : en U18 féminines, les équipes classées 4e à 6e (hors meilleur 4e) participent au championnat de 2e division."},
+   "qualification": {
+    "sens": "down",
+    "libelle": "Qualifiées en 2e division départementale",
+    "detail": "Règlement départemental : en U18 féminines, les équipes classées 4e à 6e (hors meilleur 4e) participent au championnat de 2e division."
+   },
    "parcours": "Cinq défaites en cinq matchs face aux meilleures équipes du département (Créteil, Bonneuil, Fresnes, Alfortville, Le Perreux), avec un écart moyen de plus de 100 points.",
    "avis": "Le brassage de 1re division était trop haut pour ce groupe cette saison. La 2e division doit offrir des matchs à sa mesure, où l’on peut jouer pour gagner et faire progresser les joueuses : c’est la bonne place pour la deuxième phase."
   },
   "200000003062248": {
    "niveau": "Brassage départemental",
    "titre": "U9",
-   "qualification": {"sens": "same", "libelle": "Qualifiés en poule A de la 2e phase", "detail": "Règlement départemental : les trois premiers des poules A et B forment la poule A de la deuxième phase. Les deux matchs non joués ne peuvent plus faire sortir la VGA du top 3."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiés en poule A de la 2e phase",
+    "detail": "Règlement départemental : les trois premiers des poules A et B forment la poule A de la deuxième phase. Les deux matchs non joués ne peuvent plus faire sortir la VGA du top 3."
+   },
    "parcours": "Trois victoires en trois matchs joués, dont un 109-80 à Créteil et un 78-65 contre Alfortville, 1er de la poule. Les rencontres contre Mandres et Arcueil n’ont pas été jouées.",
    "avis": "Seule équipe invaincue de la poule : avec les matchs en retard, elle aurait sans doute fini première. Le groupe a les moyens de jouer les premiers rôles en poule A."
   },
   "200000003062232": {
    "niveau": "Brassage départemental long",
    "titre": "U11 masculins 1",
-   "qualification": {"sens": "same", "libelle": "Qualifiés en poule A de la 2e phase", "detail": "Règlement départemental : les deux premiers des poules A, B et C du brassage long forment la poule A (plus haut niveau)."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiés en poule A de la 2e phase",
+    "detail": "Règlement départemental : les deux premiers des poules A, B et C du brassage long forment la poule A (plus haut niveau)."
+   },
    "parcours": "Un sans-faute : cinq victoires, 318 points marqués pour 92 encaissés. Le match décisif a été gagné à Thiais (48-40), seule équipe à avoir tenu tête.",
    "avis": "Premiers de leur poule avec une défense de fer (18 points encaissés en moyenne). La poule A de la deuxième phase réunit les six meilleures équipes du département : de vrais matchs serrés en perspective, comme à Thiais."
   },
   "200000003062236": {
    "niveau": "Brassage départemental long",
    "titre": "U11 masculins 2",
-   "qualification": {"sens": "same", "libelle": "Qualifiés pour la 2e phase (poules de niveau suivant)", "detail": "Règlement départemental : les équipes des poules D à G complètent le championnat de deuxième phase, derrière les poules A, B et C."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiés pour la 2e phase (poules de niveau suivant)",
+    "detail": "Règlement départemental : les équipes des poules D à G complètent le championnat de deuxième phase, derrière les poules A, B et C."
+   },
    "parcours": "Une victoire nette contre Charenton (62-7) et quatre défaites, dont trois d’une dizaine de points (Villejuif, Maisons-Alfort, Santeny) et une lourde contre Chennevières (17-77).",
    "avis": "Les écarts sont raisonnables contre trois des quatre adversaires : avec un peu plus d’adresse, la moitié de tableau était accessible. La deuxième phase, avec des poules plus homogènes, doit permettre d’accumuler les victoires."
   },
   "200000003062238": {
    "niveau": "Brassage départemental large",
    "titre": "U11 masculins 3",
-   "qualification": {"sens": "same", "libelle": "Qualifiés en poule A de la 2e phase", "detail": "Règlement départemental : les trois premiers des poules A et B du brassage (terrain en travers) forment la poule A de la deuxième phase."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiés en poule A de la 2e phase",
+    "detail": "Règlement départemental : les trois premiers des poules A et B du brassage (terrain en travers) forment la poule A de la deuxième phase."
+   },
    "parcours": "Cinq victoires en cinq matchs et plus de 100 points par match, dont 124-42 contre Nogent, 2e, et 134-50 à Orly.",
    "avis": "Une domination totale (+282). La poule A sera nettement plus relevée : bon test pour voir si ce collectif tient la cadence face à une opposition qui défend."
   },
   "200000003062212": {
    "titre": "U13 masculins 1",
-   "qualification": {"sens": "same", "libelle": "Qualifiés en 1re division départementale", "detail": "4es de leur poule avec 12 points, ils sont le meilleur 4e (La Lorraine de Saint-Mandé, 4e de l’autre poule, a 11 points). Règlement : les trois premiers et le meilleur 4e de chaque poule vont en 1re division."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiés en 1re division départementale",
+    "detail": "4es de leur poule avec 12 points, ils sont le meilleur 4e (La Lorraine de Saint-Mandé, 4e de l’autre poule, a 11 points). Règlement : les trois premiers et le meilleur 4e de chaque poule vont en 1re division."
+   },
    "parcours": "Après un TQR difficile (trois défaites), les U13 ont signé cinq victoires en sept matchs, dont une belle contre Charenton (61-55), finalement 1er de la poule. Les deux défaites, à Nogent (42-80) et à Vincennes (34-86), ont été très lourdes.",
    "avis": "Le rebond après le TQR est réel et la D1 est méritée, de justesse. Mais les deux défaites de plus de 35 points montrent qu’un palier reste à franchir contre les meilleurs : la victoire contre Charenton prouve qu’il est atteignable."
   },
   "200000003062213": {
    "titre": "U13 masculins 2",
-   "qualification": {"sens": "down", "libelle": "Qualifiés en 3e division départementale", "detail": "Règlement départemental : seuls le premier de chaque poule et le meilleur 2e de la 2e division restent en 2e division."},
+   "qualification": {
+    "sens": "down",
+    "libelle": "Qualifiés en 3e division départementale",
+    "detail": "Règlement départemental : seuls le premier de chaque poule et le meilleur 2e de la 2e division restent en 2e division."
+   },
    "parcours": "Trois victoires (61-38 contre Le Plessis, 88-39 au Red Star, 45-31 contre NTK) et trois défaites, dont une d’un point contre Ivry (26-27) lors de la première journée.",
    "avis": "Le point perdu contre Ivry, finalement 2e, pèse lourd. Avec la meilleure différence de la poule (+64), cette équipe fait partie des favorites de la 3e division : l’objectif est de la jouer pour la gagner."
   },
   "200000003062215": {
    "titre": "U13 masculins 3",
-   "qualification": {"sens": "down", "libelle": "Qualifiés en 3e division départementale", "detail": "Règlement départemental : seuls le premier de chaque poule et le meilleur 2e de la 2e division restent en 2e division."},
+   "qualification": {
+    "sens": "down",
+    "libelle": "Qualifiés en 3e division départementale",
+    "detail": "Règlement départemental : seuls le premier de chaque poule et le meilleur 2e de la 2e division restent en 2e division."
+   },
    "parcours": "Six défaites en six matchs ; la plus serrée contre Alfortville (42-53).",
    "avis": "Un brassage d’apprentissage pour un groupe sans doute jeune. La 3e division doit offrir des adversaires plus proches de son niveau ; la première victoire sera un objectif en soi."
   },
   "200000003062195": {
    "titre": "U15 masculins 1",
-   "qualification": {"sens": "same", "libelle": "Qualifiés en 1re division départementale", "detail": "2es de leur poule, derrière Val de Bièvre à égalité de points (défaite 50-53 dans la confrontation directe), ils ont manqué la finale d’accession."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiés en 1re division départementale",
+    "detail": "2es de leur poule, derrière Val de Bièvre à égalité de points (défaite 50-53 dans la confrontation directe), ils ont manqué la finale d’accession."
+   },
    "parcours": "Vainqueurs de leur poule de TQR (55-24, 40-36, 64-19), éliminés en demi-finale par NTK (73-81). En brassage, six victoires en sept matchs ; la seule défaite, 50-53 contre Val de Bièvre, a donné la 1re place et la finale d’accession à l’adversaire.",
    "avis": "La meilleure équipe de garçons du club à l’échelon départemental, à quelques points de la région : 8 points au TQR, 3 points en brassage. NTK et Val de Bièvre seront les références en D1 ; les battre, c’est viser la région la saison prochaine."
   },
   "200000003062207": {
    "titre": "U15 masculins 2",
-   "qualification": {"sens": "same", "libelle": "Qualifiés en 2e division départementale", "detail": "Meilleur 2e des quatre poules : 11 points comme Villejuif (poule D), mais une meilleure différence (+245 contre +207). Règlement : le premier de chaque poule et le meilleur 2e vont en 2e division. Départage à confirmer par le comité."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiés en 2e division départementale",
+    "detail": "Meilleur 2e des quatre poules : 11 points comme Villejuif (poule D), mais une meilleure différence (+245 contre +207). Règlement : le premier de chaque poule et le meilleur 2e vont en 2e division. Départage à confirmer par le comité."
+   },
    "parcours": "Cinq victoires en six matchs, souvent larges (100-6 contre Rungis-Chevilly, 92-35 contre Villiers, 78-14 à Villejuif). Seule défaite à Thiais, premier, de 4 points (35-39).",
    "avis": "La plus grosse différence de la poule (+245) malgré la 2e place : l’équipe est clairement au-dessus du niveau 3e division. Le match de Thiais montre qu’elle peut rivaliser avec les meilleurs de 2e division."
   },
   "200000003062210": {
    "titre": "U15 masculins 3",
-   "qualification": {"sens": "down", "libelle": "Qualifiés en 3e division départementale", "detail": "Règlement départemental : seuls le premier de chaque poule et le meilleur 2e de la 2e division restent en 2e division."},
+   "qualification": {
+    "sens": "down",
+    "libelle": "Qualifiés en 3e division départementale",
+    "detail": "Règlement départemental : seuls le premier de chaque poule et le meilleur 2e de la 2e division restent en 2e division."
+   },
    "parcours": "Une victoire contre Santeny (57-21) et cinq défaites contre des équipes plus aguerries (Valenton, Fresnes, Villejuif, Le Perreux, Champigny).",
    "avis": "Brassage compliqué, sans surprise pour une 3e équipe. La 3e division doit permettre de jouer plus de matchs équilibrés, comme celui contre Santeny."
   },
   "200000003054992": {
    "titre": "U18 masculins 1",
-   "qualification": {"sens": "same", "libelle": "Maintien en Régionale 2e division", "detail": "Règlement régional : l’équipe classée 4e de chaque poule de Division 2 reste en Division 2 (les trois premiers montent en Division 1, 5e et 6e descendent)."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Maintien en Régionale 2e division",
+    "detail": "Règlement régional : l’équipe classée 4e de chaque poule de Division 2 reste en Division 2 (les trois premiers montent en Division 1, 5e et 6e descendent)."
+   },
    "parcours": "Quatre victoires, toutes serrées (81-78 à Charenton, 69-66 à Bonneuil, 66-65 au Mée, 59-54 contre Le Mée), et six défaites. À égalité avec Charenton (14 points), la VGA est 4e à cause de la confrontation directe (81-78 puis 60-70).",
-   "avis": "Une phase sur le fil dans les deux sens : la confrontation directe avec Charenton a privé l’équipe de la Division 1, et un point seulement la sépare de Bonneuil, 5e et relégué. Le maintien est logique ; Levallois et Saint-Leu sont encore un cran au-dessus."
+   "avis": "Une phase sur le fil dans les deux sens : la confrontation directe avec Charenton a privé l’équipe de la Division 1, et un point seulement la sépare de Bonneuil, 5e et relégué. Le maintien est logique ; Levallois et Saint-Leu sont encore un cran au-dessus.",
+   "equipe": "VGA Saint-Maur 1"
   },
   "200000003062200": {
    "titre": "U18 masculins 2",
-   "qualification": {"sens": "down", "libelle": "Qualifiés en 2e division départementale", "detail": "5es d’une poule très serrée. Règlement départemental : les trois premiers et le meilleur 4e vont en 1re division, les 5e à 7e en 2e division."},
+   "qualification": {
+    "sens": "down",
+    "libelle": "Qualifiés en 2e division départementale",
+    "detail": "5es d’une poule très serrée. Règlement départemental : les trois premiers et le meilleur 4e vont en 1re division, les 5e à 7e en 2e division."
+   },
    "parcours": "Quatre victoires (Valenton, Charenton, Alfortville, Joinville) et trois défaites, dont deux sur le fil : 62-63 contre Bonneuil et 96-103 à Orly-Thiais. Quatre équipes ont fini entre 11 et 12 points derrière Charenton.",
    "avis": "Malchanceux : une différence nettement positive (+90) et un point seulement derrière les 2e, 3e et 4e. Le 62-63 contre Bonneuil a coûté la 1re division. En 2e division, l’équipe doit jouer le titre."
   },
   "200000003062204": {
    "titre": "U18 masculins 3",
-   "qualification": {"sens": "down", "libelle": "Qualifiés en 3e division départementale", "detail": "Règlement départemental : seuls le premier de chaque poule et le meilleur 2e de la 2e division restent en 2e division."},
+   "qualification": {
+    "sens": "down",
+    "libelle": "Qualifiés en 3e division départementale",
+    "detail": "Règlement départemental : seuls le premier de chaque poule et le meilleur 2e de la 2e division restent en 2e division."
+   },
    "parcours": "Deux victoires (115-26 à Fresnes, 68-65 contre Champigny) et quatre défaites, dont un 61-62 contre Maisons-Alfort, premier invaincu, et un 49-54 contre Mandres.",
    "avis": "Une différence positive (+19) malgré la 4e place : à quelques points près, la 2e place était possible. Avoir fait jeu égal avec le leader promet une bonne deuxième phase en 3e division."
   },
   "200000003062197": {
    "titre": "U21 masculins",
-   "qualification": {"sens": "same", "libelle": "Qualifiés en 1re division départementale", "detail": "2es de leur poule (10 points, à égalité avec Bonneuil et Val de Bièvre). Règlement : les trois premiers et le meilleur 4e de chaque poule vont en 1re division."},
+   "qualification": {
+    "sens": "same",
+    "libelle": "Qualifiés en 1re division départementale",
+    "detail": "2es de leur poule (10 points, à égalité avec Bonneuil et Val de Bièvre). Règlement : les trois premiers et le meilleur 4e de chaque poule vont en 1re division."
+   },
    "parcours": "2es de leur poule de TQR puis battus en demi-finale par Charenton (56-76). En brassage, quatre victoires (dont 110-48 contre NTK et 100-45 à Arcueil) et deux défaites : d’un point à Bonneuil (76-77) et à Créteil (57-83), premier.",
    "avis": "Une équipe qui marque beaucoup (81 points par match) mais qui a calé dans les deux matchs au sommet. La D1 est le bon niveau ; Créteil reste la référence."
   },
   "200000003054401": {
    "moment": "mi-saison",
    "titre": "Seniors féminines 1",
-   "qualification": {"sens": "wait", "libelle": "À mi-saison : 2es, à la lutte pour la 1re place", "detail": "Trois équipes à 10 victoires et 1 défaite : Massy devance la VGA à la différence, Palaiseau suit."},
+   "qualification": {
+    "sens": "wait",
+    "libelle": "À mi-saison : 2es, à la lutte pour la 1re place",
+    "detail": "Trois équipes à 10 victoires et 1 défaite : Massy devance la VGA à la différence, Palaiseau suit."
+   },
    "parcours": "Dix victoires pour commencer la saison, dont le choc contre Palaiseau (76-64) à la 1re journée et un 61-55 contre Avrillé. Seule défaite à Massy (61-76) le 29 novembre, puis victoire à Laval (63-52).",
-   "avis": "Un début de saison remarquable en Nationale 3, avec la meilleure défense de la poule (55 points encaissés par match). Le titre se jouera sur deux rendez-vous : à Palaiseau le 10 janvier et contre Massy le 10 avril, où il faudra gagner de plus de 15 points pour reprendre l’avantage particulier."
+   "avis": "Un début de saison remarquable en Nationale 3, avec la meilleure défense de la poule (55 points encaissés par match). Le titre se jouera sur deux rendez-vous : à Palaiseau le 10 janvier et contre Massy le 10 avril, où il faudra gagner de plus de 15 points pour reprendre l’avantage particulier.",
+   "equipe": "VGA Saint-Maur 1"
   },
   "200000003054379": {
    "moment": "mi-saison",
    "titre": "Seniors masculins 1",
-   "qualification": {"sens": "wait", "libelle": "À mi-saison : 3es, à 1 point de la tête", "detail": "Croix 21 points, Charenton et la VGA 20 points, puis Lambersart et Juvisy 19 points."},
+   "qualification": {
+    "sens": "wait",
+    "libelle": "À mi-saison : 3es, à 1 point de la tête",
+    "detail": "Croix 21 points, Charenton et la VGA 20 points, puis Lambersart et Juvisy 19 points."
+   },
    "parcours": "Huit victoires et quatre défaites, toutes de 5 points ou moins (57-58 à Juvisy, 69-71 contre Drancy, 55-60 à Charenton, 62-66 contre Croix). Depuis fin octobre, cinq victoires de suite, dont 67-64 à Lambersart le 12 décembre.",
    "avis": "La meilleure différence de la poule (+126) : la VGA est sans doute l’équipe la plus solide de la poule F, mais elle a laissé filer les matchs serrés en début de saison. La série en cours et les réceptions de Juvisy et Charenton au retour permettent de viser le haut du classement."
   },
@@ -151,14 +239,22 @@
    "niveau": "Pré-régionale",
    "moment": "mi-saison",
    "titre": "Seniors féminines 2",
-   "qualification": {"sens": "wait", "libelle": "À mi-saison : 6es, à 2 points du podium", "detail": "Poule de Pré-régionale très serrée : 4 points séparent le 1er du 9e."},
+   "qualification": {
+    "sens": "wait",
+    "libelle": "À mi-saison : 6es, à 2 points du podium",
+    "detail": "Poule de Pré-régionale très serrée : 4 points séparent le 1er du 9e."
+   },
    "parcours": "Trois victoires (dont une par forfait du Red Star) et quatre défaites, dont trois serrées : 37-43 à Maisons-Alfort, 70-77 à Bonneuil et 57-59 contre Vincennes.",
    "avis": "L’équipe n’est pas loin : avec les points perdus de peu, elle serait sur le podium. Le retour commence par la réception de Créteil, 2e, le 10 janvier : bon test pour savoir si elle peut viser le haut de tableau."
   },
   "200000003054962": {
    "moment": "mi-saison",
    "titre": "Seniors masculins 2",
-   "qualification": {"sens": "wait", "libelle": "À mi-saison : 11es, en zone de relégation", "detail": "2 victoires en 10 matchs ; Le Chesnay (10e) a le même nombre de points, Le Vésinet (12e) un de moins."},
+   "qualification": {
+    "sens": "wait",
+    "libelle": "À mi-saison : 11es, en zone de relégation",
+    "detail": "2 victoires en 10 matchs ; Le Chesnay (10e) a le même nombre de points, Le Vésinet (12e) un de moins."
+   },
    "parcours": "Victoire d’entrée contre Le Vésinet (71-67), puis sept défaites de suite, souvent de moins de 10 points, avant un succès à Ermont (59-55). Défaite contre Domrémy (51-70) pour finir l’année.",
    "avis": "Une phase aller difficile en Régionale 3, mais l’équipe reste au contact. Tout se jouera en janvier : Alfortville, puis Le Vésinet et Le Chesnay, deux concurrents directs pour le maintien. Deux victoires sur ces trois matchs changeraient la saison."
   },
@@ -166,17 +262,27 @@
    "niveau": "Régionale vétérans",
    "moment": "mi-saison",
    "titre": "Vétérans masculins 1",
-   "qualification": {"sens": "wait", "libelle": "À mi-saison : 5es, à 2 points du podium", "detail": "Quatre équipes devant, entre 14 et 15 points ; la VGA a 12 points."},
+   "qualification": {
+    "sens": "wait",
+    "libelle": "À mi-saison : 5es, à 2 points du podium",
+    "detail": "Quatre équipes devant, entre 14 et 15 points ; la VGA a 12 points."
+   },
    "parcours": "Quatre victoires à domicile (Bezons, Noisy, Ermont, Levallois) et quatre défaites à l’extérieur (Cergy, Mandres, Tremblay, Thiais).",
-   "avis": "Invaincus à la maison, jamais vainqueurs en déplacement : c’est toute l’histoire de la phase aller. Gagner un ou deux matchs à l’extérieur suffirait pour viser le podium."
+   "avis": "Invaincus à la maison, jamais vainqueurs en déplacement : c’est toute l’histoire de la phase aller. Gagner un ou deux matchs à l’extérieur suffirait pour viser le podium.",
+   "court": "VÉT"
   },
   "200000003054968": {
    "niveau": "Régionale vétérans 2e division",
    "moment": "mi-saison",
    "titre": "Vétérans masculins 2",
-   "qualification": {"sens": "wait", "libelle": "À mi-saison : 8es, dans le peloton", "detail": "Trois équipes à 11 points entre la 7e et la 9e place."},
+   "qualification": {
+    "sens": "wait",
+    "libelle": "À mi-saison : 8es, dans le peloton",
+    "detail": "Trois équipes à 11 points entre la 7e et la 9e place."
+   },
    "parcours": "Trois victoires (Paris Jean-Bouin, Chatou, Ivry) et cinq défaites, dont un 59-60 à Moissy, leader invaincu.",
-   "avis": "Une équipe capable de bousculer le leader mais irrégulière. La deuxième moitié de saison démarre contre Combs-la-Ville, 4e : une victoire ferait remonter l’équipe dans la première moitié du classement."
+   "avis": "Une équipe capable de bousculer le leader mais irrégulière. La deuxième moitié de saison démarre contre Combs-la-Ville, 4e : une victoire ferait remonter l’équipe dans la première moitié du classement.",
+   "court": "VÉT"
   }
  }
 }
