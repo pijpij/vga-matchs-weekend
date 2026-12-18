@@ -49,7 +49,7 @@ h1{font:400 clamp(32px,5vw,48px)/1.1 "Kaushan Script",cursive;margin:.1em 0 .1em
 .frame{color-scheme:light;background:#fff;border-bottom:6px solid var(--yellow);
  --txt:#2f3a57;--ink:#02164d;--mute:#5f6b88;--line:#e3e6ef;--vga:#172e70;--card:#fff;--win:#13804b;--loss:#c0322b;--post:#8a5a00;color:var(--txt)}
 main{padding:clamp(18px,3vw,36px) max(4vw,14px)}
-.filters{display:grid;gap:10px}.filters[hidden]{display:none}
+.tally.eqw{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.filters{display:grid;gap:10px}.filters[hidden]{display:none}
 .fbar{display:flex;gap:10px;align-items:center}.ftog{font:700 15px Barlow;background:var(--cobalt);color:#fff;border:0;border-radius:6px;padding:0 16px;min-height:42px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .ftog b{background:var(--yellow);color:var(--navy);border-radius:999px;padding:0 7px;font-size:13px}.ftog i{font-style:normal}
 .fpanel{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fafbfd}
@@ -289,7 +289,7 @@ const cupCard=e=>{const P=e.parcours||[],nx=e.prochain,alive=e.statut!=='elimine
  return `<details class="cup ${alive?'alive':'out'}"><summary><div class="ch">${badge(e.categorie)}<div><h4>${esc(sexL(e.categorie,e.sexe))}</h4><span class="eq">${e.trophee?'<em class="tro">Trophée</em> ':''}${esc(e.equipe||'')}</span></div>${pill}</div><ol class="path">${path}</ol>${info}<div class="ft"><span class="more">${nx?.tour_cle&&TO[nx.tour_cle]?.rencontres?.length?'Parcours et tour':'Parcours'}</span></div></summary>${body}</details>`};
 const drawCoupes=()=>{const C=D.coupes||{familles:[]},Fm=C.familles||[],E=Fm.flatMap(f=>f.equipes),on=E.filter(e=>e.statut!=='eliminee').length,nx=E.filter(e=>e.prochain).length;
 document.getElementById('dates').textContent=C.saison?'Saison '+C.saison.replace('-','–'):'';
-document.getElementById('tally').innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<div class="${n?'u':'l'}" style="border-top-color:${CUPC[f.cle]||'#7d8aa3'}"><b>${n}<small> / ${f.equipes.length}</small></b><span>${esc(f.libelle)}</span></div>`}).join('');
+document.getElementById('tally').classList.add('eqw');document.getElementById('tally').innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<div class="${n?'u':'l'}" style="border-top-color:${CUPC[f.cle]||'#7d8aa3'}"><b>${n}<small> / ${f.equipes.length}</small></b><span>${esc(f.libelle)}</span></div>`}).join('');
 {const F=document.getElementById('filters');F.hidden=true;F.innerHTML=''}
 const c=document.getElementById('cols');c.className='';
 if(!E.length){c.innerHTML='<div class="empty">Aucune équipe engagée en coupe pour le moment.</div>';return}
@@ -341,7 +341,7 @@ const refresh=async b=>{b.disabled=true;b.classList.add('busy');b.lastChild.text
   sessionStorage.setItem('vga-avant',JSON.stringify(played()));location.reload()}
  catch(e){fin('La vérification a échoué. Réessayez dans un instant.')}};
 const draw=()=>{const p=PAGES[page()];const M=(p.d.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
-document.getElementById('tally').classList.remove('bilan-k');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.p===page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.getElementById('tally').classList.remove('bilan-k','eqw');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.p===page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.getElementById('title').textContent=p.t;
 if(page()==='coupes')return drawCoupes();if(page()==='bilan')return drawBilan();document.getElementById('filters').hidden=false;
 const w=p.d.weekend;document.getElementById('dates').textContent=w?('Du '+fd(w.debut,{weekday:'long',day:'numeric',month:'long'})+' au '+fd(w.fin,{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'';
