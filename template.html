@@ -49,7 +49,7 @@ h1{font:400 clamp(32px,5vw,48px)/1.1 "Kaushan Script",cursive;margin:.1em 0 .1em
 .frame{color-scheme:light;background:#fff;border-bottom:6px solid var(--yellow);
  --txt:#2f3a57;--ink:#02164d;--mute:#5f6b88;--line:#e3e6ef;--vga:#172e70;--card:#fff;--win:#13804b;--loss:#c0322b;--post:#8a5a00;color:var(--txt)}
 main{padding:clamp(18px,3vw,36px) max(4vw,14px)}
-.filters{display:grid;gap:10px}
+.filters{display:grid;gap:10px}.filters[hidden]{display:none}
 .fbar{display:flex;gap:10px;align-items:center}.ftog{font:700 15px Barlow;background:var(--cobalt);color:#fff;border:0;border-radius:6px;padding:0 16px;min-height:42px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .ftog b{background:var(--yellow);color:var(--navy);border-radius:999px;padding:0 7px;font-size:13px}.ftog i{font-style:normal}
 .fpanel{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fafbfd}
@@ -290,7 +290,7 @@ const cupCard=e=>{const P=e.parcours||[],nx=e.prochain,alive=e.statut!=='elimine
 const drawCoupes=()=>{const C=D.coupes||{familles:[]},Fm=C.familles||[],E=Fm.flatMap(f=>f.equipes),on=E.filter(e=>e.statut!=='eliminee').length,nx=E.filter(e=>e.prochain).length;
 document.getElementById('dates').textContent=C.saison?'Saison '+C.saison.replace('-','–'):'';
 document.getElementById('tally').innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<div class="${n?'u':'l'}" style="border-top-color:${CUPC[f.cle]||'#7d8aa3'}"><b>${n}<small> / ${f.equipes.length}</small></b><span>${esc(f.libelle)}</span></div>`}).join('');
-document.getElementById('filters').hidden=true;
+{const F=document.getElementById('filters');F.hidden=true;F.innerHTML=''}
 const c=document.getElementById('cols');c.className='';
 if(!E.length){c.innerHTML='<div class="empty">Aucune équipe engagée en coupe pour le moment.</div>';return}
 c.innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<section class="cupfam"><h2><i style="background:${CUPC[f.cle]||'#7d8aa3'}"></i>${esc(f.libelle)}<small>${n?`${n} équipe${n>1?'s':''} en lice sur ${f.equipes.length}`:`plus d’équipe en lice (${f.equipes.length} engagée${f.equipes.length>1?'s':''})`}</small></h2>${(()=>{const K=[...new Set(f.equipes.map(e=>e.categorie))].sort((a,b)=>CATS.indexOf(a)-CATS.indexOf(b));return `<div class="cupcols al" style="--n:${K.length}">${[['M','Masculines'],['F','Féminines']].map(([x,l])=>{const L=f.equipes.filter(e=>e.sexe===x);return `<div class="cupcol ${x.toLowerCase()}"><h3>${l}<small>${L.length}</small></h3>${L.length?K.map(k=>{const S=L.filter(e=>e.categorie===k);return S.length?`<div class="cups">${S.map(cupCard).join('')}</div>`:'<div class="slot" aria-hidden="true"></div>'}).join(''):`<div class="empty">Aucune équipe engagée.</div>${'<div class="slot"></div>'.repeat(Math.max(K.length-1,0))}`}</div>`}).join('')}</div>`})()}</section>`}).join('')};
