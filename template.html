@@ -168,6 +168,21 @@ footer h3{font:800 14px Barlow;text-transform:uppercase;letter-spacing:.04em;mar
 footer p{margin:0;font-size:14px;opacity:.85}
 .cupcols.al{grid-template-rows:auto repeat(var(--n),auto);row-gap:0}.cupcols.al>.cupcol{display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:12px;align-content:start}.cupcols.al .cups{align-self:stretch;display:grid}.cupcols.al .cups>details{height:100%}
 @media(max-width:760px){.cupcols.al>.cupcol{display:block}.cupcols.al .slot{display:none}.cupcols.al .cups+.cups{margin-top:12px}}
+/* Équipes et Club (base des résultats) */
+.eqs{display:grid;gap:10px}.eqc{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 2px 8px rgba(2,22,77,.06)}
+.eqc:hover{border-color:var(--cobalt)}.eqc>div{flex:1;min-width:0}.eqc h4{margin:0;font:800 16px/1.2 Barlow;color:var(--ink)}.eqc small{color:var(--mute);font-size:13px}
+.eqc .vd{font:800 18px/1 Barlow;color:var(--ink);text-align:right;white-space:nowrap}.eqc .vd small{display:block;font:500 12px Barlow;margin-top:3px}
+.forme{display:inline-flex;gap:3px;margin-top:5px}.forme i{width:16px;height:16px;border-radius:4px;font:800 10px/16px Barlow;font-style:normal;text-align:center;color:#fff;background:#8a8f9c}.forme i.V{background:#1b9e5a}.forme i.D{background:#c22f28}
+.fnav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.fnav a{font:700 14px Barlow;color:var(--ink);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff}.fnav a:hover{border-color:var(--cobalt)}.fnav .all{margin-right:auto}
+.fiche h2,.club h2{font:800 20px/1.1 Barlow;text-transform:uppercase;color:var(--ink);margin:22px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--yellow)}
+.fh{display:flex;align-items:center;gap:14px}.fh h3{margin:0;font:800 22px/1.15 Barlow;color:var(--ink)}.fh small{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px}.box h4{margin:0 0 8px;font:700 14px Barlow;color:var(--mute);text-transform:uppercase}
+.st{width:100%;border-collapse:collapse;font-size:14px}.st th{font:700 12px Barlow;color:var(--mute);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}.st td{padding:6px;border-bottom:1px solid var(--line)}.st td.n,.st th.n{text-align:right}.st a{color:var(--ink);font-weight:700;text-decoration:none}
+.bar{height:8px;border-radius:4px;background:#f8d6d9;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:#1b9e5a}
+.ssel{font:600 14px Barlow;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.load{padding:26px;text-align:center;color:var(--mute)}
+.st .cat{width:32px;height:22px;font-size:11px;border-radius:5px;display:inline-grid;vertical-align:middle;margin-right:6px}.club .grid2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.fiche .day{margin:14px 0 6px}
 /* Bilan des équipes */
 .bls{display:grid;gap:16px;margin-top:12px}
 .bl{border:2px solid #c3cbe0;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 2px 0 #c3cbe0,0 6px 16px rgba(2,22,77,.08)}
@@ -212,7 +227,7 @@ footer p{margin:0;font-size:14px;opacity:.85}
 <p class="dates" id="dates"></p>
 <div class="tally" id="tally"></div>
 <span class="note" id="note" hidden></span>
-<nav class="tabs" aria-label="Pages"><a href="#resultats" data-p="resultats">Résultats</a><a href="#a-venir" data-p="a-venir">Prochain week-end</a><a href="#coupes" data-p="coupes">Coupes</a><a href="#bilan" data-p="bilan">Bilan</a></nav>
+<nav class="tabs" aria-label="Pages"><a href="#resultats" data-p="resultats">Résultats</a><a href="#a-venir" data-p="a-venir">Prochain week-end</a><a href="#coupes" data-p="coupes">Coupes</a><a href="#bilan" data-p="bilan">Bilan</a><a href="#equipes" data-p="equipes">Équipes</a><a href="#club" data-p="club">Club</a></nav>
 </div></header>
 <div class="frame"><main><div class="wrap">
 <div class="filters" id="filters"></div>
@@ -235,12 +250,12 @@ const CC={U7:'#00a19a',U9:'#2fa84f',U11:'#f28c00',U13:'#e2001a',U15:'#8b3fa8',U1
 const PAST={U7:['#d3efed','#0b6e69'],U9:['#d8efdc','#256b38'],U11:['#fde4c8','#9a5a00'],U13:['#f8d6d9','#a3222f'],U15:['#e9dcf2','#6b3a86'],U17:['#d4e8f6','#1e5f8c'],U18:['#d4e8f6','#1e5f8c'],U20:['#dde3f2','#2b3f7a'],U21:['#dde3f2','#2b3f7a'],Seniors:['#e2e5ec','#2c3550'],'VÉT':['#ece6dc','#5e4f37']};
 const badge=(c,cls='badge')=>{const[b,f]=PAST[c]||['#e6e8ee','#3d4660'],t=c==='Seniors'?'SEN':c==='Loisirs'?'LOI':c;return `<span class="cat ${cls}" style="background:${b};color:${f}" role="img" aria-label="${esc(c)}">${esc(t)}</span>`};
 const SALLES=[['pate','Paté'],['brossolette','Brossolette'],['corneilles','Corneilles']];
-const PAGES={'resultats':{t:'Les matchs du week-end',d:D.courant||{weekend:D.weekend,matchs:D.matchs}},'a-venir':{t:'Les matchs à venir',d:D.a_venir||{matchs:[]}},'coupes':{t:'Le suivi des coupes',d:{matchs:[]}},'bilan':{t:(D.bilan&&D.bilan.titre)||'Le bilan des équipes',d:{matchs:[]}}};
+const PAGES={'resultats':{t:'Les matchs du week-end',d:D.courant||{weekend:D.weekend,matchs:D.matchs}},'a-venir':{t:'Les matchs à venir',d:D.a_venir||{matchs:[]}},'coupes':{t:'Le suivi des coupes',d:{matchs:[]}},'bilan':{t:(D.bilan&&D.bilan.titre)||'Le bilan des équipes',d:{matchs:[]}},'equipes':{t:'Les équipes',d:{matchs:[]}},'club':{t:'Le club en chiffres',d:{matchs:[]}}};
 const CL=D.classements||{};
 let st={cat:'all',sexe:'all',lieu:'all'};
 try{st={...st,...JSON.parse(localStorage.getItem('vga-f3')||'{}')}}catch(e){}st.open=false;
 const save=()=>{try{const{open,...f}=st;localStorage.setItem('vga-f3',JSON.stringify(f))}catch(e){}};
-const page=()=>PAGES[location.hash.slice(1)]?location.hash.slice(1):'resultats';
+const page=()=>location.hash.startsWith('#equipe/')?'equipes':PAGES[location.hash.slice(1)]?location.hash.slice(1):'resultats';
 if(D.exemple){const n=document.getElementById('note');n.hidden=false;n.textContent='Maquette avec des données d’exemple'}
 const keep=m=>(st.cat==='all'||m.categorie===st.cat)&&(st.sexe==='all'||m.sexe===st.sexe)&&
  (st.lieu==='all'||(st.lieu==='dom'&&m.domicile)||(st.lieu==='ext'&&!m.domicile)||(m.domicile&&m.salle_cle===st.lieu));
@@ -323,6 +338,62 @@ if(!E.length){c.innerHTML='<div class="empty">Le bilan des équipes n’est pas 
 const sec=(id,titre,sous)=>{const L=E.filter(e=>(e.moment||'brassage')===id&&bKeep(e));if(!L.length)return '';
  return `<section class="blsec"><h2>${esc(titre)}</h2>${sous?`<p>${esc(sous)}</p>`:''}<div class="cupcols" style="margin-top:14px">${[['F','Féminines'],['M','Masculines']].map(([x,l])=>{const S=L.filter(e=>e.sexe===x).sort((a,b)=>CATS.indexOf(a.categorie)-CATS.indexOf(b.categorie)||String(a.equipe).localeCompare(String(b.equipe)));return `<div class="cupcol ${x.toLowerCase()}"><h3>${l}<small>${S.length}</small></h3>${S.length?`<div class="bls">${S.map(blCard).join('')}</div>`:'<div class="empty">Aucune équipe.</div>'}</div>`}).join('')}</div></section>`};
 c.innerHTML=(sec('brassage',B.titre_brassage||'Fin des brassages',B.sous_brassage)+sec('mi-saison',B.titre_mi_saison||'Bilan à mi-saison',B.sous_mi_saison))||'<div class="empty">Aucune équipe ne correspond à ces filtres.</div>'};
+/* Onglets Équipes et Club : lus dans la base des résultats (API /api, ou données d'exemple dans la maquette) */
+const AC=new Map();
+const api=p=>{if(D.api_exemple)return Promise.resolve(D.api_exemple[p.split('?')[0]]||null);
+ if(!AC.has(p))AC.set(p,fetch('/api'+p).then(r=>r.ok?r.json():null).catch(()=>null));return AC.get(p)};
+let saison=null;const sq=()=>saison?'?saison='+saison:'';
+const pct=b=>b.pourcentage==null?'–':b.pourcentage+' %';
+const dif=v=>v>0?'+'+v:String(v);
+const forme=F=>F?.length?`<span class="forme" title="5 derniers matchs">${F.map(r=>`<i class="${r}">${r}</i>`).join('')}</span>`:'';
+const noFilters=()=>{const F=document.getElementById('filters');F.hidden=true;F.innerHTML=''};
+const loading=()=>{const c=document.getElementById('cols');c.className='';c.innerHTML='<div class="load">Chargement…</div>'};
+const tallyBox=L=>{const T=document.getElementById('tally');T.classList.add('eqw');T.innerHTML=L.map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('')};
+const saisonSel=async()=>{const S=(await api('/saisons'))?.saisons||[];if(S.length<2)return '';
+ return `<select class="ssel" id="ssel" aria-label="Saison">${S.map(s=>`<option value="${esc(s)}"${s===(saison||S[0])?' selected':''}>Saison ${esc(s.replace('-','–'))}</option>`).join('')}</select>`};
+const bindSel=()=>{const s=document.getElementById('ssel');if(s)s.onchange=()=>{saison=s.value;draw()}};
+const eqCard=e=>`<a class="eqc" href="#equipe/${esc(e.cle)}">${badge(e.categorie)}<div><h4>${esc(sexL(e.categorie,e.sexe))}</h4><small>${esc(e.nom)}</small><br>${forme(e.forme)}</div><div class="vd">${e.bilan.victoires}–${e.bilan.defaites}<small>${pct(e.bilan)}${e.serie?' · série '+esc(e.serie):''}</small></div></a>`;
+const drawEquipes=async()=>{const tok=location.hash;noFilters();loading();
+ const cle=location.hash.startsWith('#equipe/')?decodeURIComponent(location.hash.slice(8)):null;
+ const L=await api('/equipes'+sq());if(location.hash!==tok)return;
+ const c=document.getElementById('cols'),E=L?.equipes||[];
+ if(!E.length){document.getElementById('tally').innerHTML='';c.innerHTML='<div class="empty">Les résultats des équipes ne sont pas encore disponibles.</div>';return}
+ document.getElementById('dates').textContent='Saison '+L.saison.replace('-','–');
+ if(!cle){const tot=E.reduce((a,e)=>(a.v+=e.bilan.victoires,a.d+=e.bilan.defaites,a),{v:0,d:0});
+  tallyBox([['',E.length,'équipes'],['w',tot.v,'victoires'],['l',tot.d,'défaites']]);
+  const sel=await saisonSel();const F=E.filter(e=>e.sexe==='F'),H=E.filter(e=>e.sexe!=='F');
+  c.className='cols';c.innerHTML=(sel?`<div class="fnav" style="grid-column:1/-1">${sel}</div>`:'')+[['cf','Féminines',F],['cm','Masculines',H]].map(([k,t,X])=>`<section class="col ${k}"><h2>${t}<small>${X.length} équipe${X.length>1?'s':''}</small></h2><div class="eqs">${X.map(eqCard).join('')||'<div class="empty">Aucune équipe.</div>'}</div></section>`).join('');bindSel();return}
+ const i=E.findIndex(e=>e.cle===cle),f=await api('/equipes/'+encodeURIComponent(cle)+sq());if(location.hash!==tok)return;
+ if(!f){c.innerHTML='<div class="empty">Équipe introuvable. <a href="#equipes">Voir toutes les équipes</a></div>';return}
+ const e=f.equipe,b=f.bilan,pr=E[(i-1+E.length)%E.length],nx=E[(i+1)%E.length];
+ document.getElementById('title').textContent=sexL(e.categorie,e.sexe);
+ tallyBox([['',b.joues,'matchs joués'],['w',b.victoires,b.victoires>1?'victoires':'victoire'],['l',b.defaites,b.defaites>1?'défaites':'défaite'],['u',dif(b.difference),'différence']]);
+ const M=f.matchs||[],J=M.filter(m=>m.joue).reverse(),A=M.filter(m=>!m.joue);
+ Object.assign(CL,f.classements||{});
+ const cls=Object.entries(f.classements||{}).map(([pid,cl])=>rankTable(cl,(e.poules||{})[pid]?.nom)).join('');
+ const lig=(t,x)=>`<tr><td>${t}</td><td class="n">${x.joues}</td><td class="n">${x.victoires}</td><td class="n">${x.defaites}</td><td class="n">${pct(x)}</td><td class="n">${dif(x.difference)}</td></tr>`;
+ c.className='fiche';c.innerHTML=`<nav class="fnav" aria-label="Équipes"><a class="all" href="#equipes">← Toutes les équipes</a>${E.length>1?`<a href="#equipe/${esc(pr.cle)}" title="Équipe précédente">‹ ${esc(sexL(pr.categorie,pr.sexe))}</a><a href="#equipe/${esc(nx.cle)}" title="Équipe suivante">${esc(sexL(nx.categorie,nx.sexe))} ›</a>`:''}</nav>
+<div class="fh">${badge(e.categorie)}<div><h3>${esc(e.nom)}</h3><small>Saison ${esc(f.saison.replace('-','–'))}${f.serie?' · série en cours : '+esc(f.serie):''} · ${pct(b)} de victoires</small></div></div>
+<div class="grid2" style="margin-top:14px"><div class="box"><h4>Bilan</h4><table class="st"><thead><tr><th></th><th class="n">J</th><th class="n">V</th><th class="n">D</th><th class="n">%</th><th class="n">Diff</th></tr></thead><tbody>${lig('Total',b)}${lig('Domicile',f.domicile)}${lig('Extérieur',f.exterieur)}</tbody></table>
+<p style="margin:8px 0 0;color:var(--mute);font-size:13px">Moyenne : ${b.joues?Math.round(b.marques/b.joues):'–'} marqués, ${b.joues?Math.round(b.encaisses/b.joues):'–'} encaissés par match</p></div>${cls?`<div class="box" style="padding:0">${cls}</div>`:''}</div>
+${A.length?`<h2>À venir</h2><div class="list">${A.map(m=>`<h3 class="day">${esc(fd(m.date,{weekday:'long',day:'numeric',month:'long'}))}</h3>`+card(m)).join('')}</div>`:''}
+<h2>Résultats de la saison</h2>${J.length?`<div class="list">${J.map(m=>`<h3 class="day">${esc(fd(m.date,{weekday:'long',day:'numeric',month:'long'}))}</h3>`+card(m)).join('')}</div>`:'<div class="empty">Aucun match joué pour le moment.</div>'}`};
+const drawClub=async()=>{const tok=location.hash;noFilters();loading();
+ const S=await api('/stats'+sq());if(location.hash!==tok)return;const c=document.getElementById('cols');
+ if(!S||!S.global?.joues){document.getElementById('tally').innerHTML='';c.innerHTML='<div class="empty">Les statistiques du club ne sont pas encore disponibles.</div>';return}
+ const g=S.global;document.getElementById('dates').textContent='Saison '+S.saison.replace('-','–');
+ tallyBox([['',g.joues,'matchs joués'],['w',g.victoires,'victoires'],['l',g.defaites,'défaites'],['u',pct(g),'de victoires']]);
+ const row=(t,x)=>`<tr><td>${t}</td><td class="n">${x.joues}</td><td class="n">${x.victoires}</td><td class="n">${x.defaites}</td><td><div class="bar" title="${pct(x)}"><i style="width:${x.pourcentage||0}%"></i></div></td><td class="n">${pct(x)}</td></tr>`;
+ const head=`<thead><tr><th></th><th class="n">J</th><th class="n">V</th><th class="n">D</th><th></th><th class="n">%</th></tr></thead>`;
+ const cats=CATS.filter(k=>S.par_categorie[k]).concat(Object.keys(S.par_categorie).filter(k=>!CATS.includes(k)));
+ const mois=Object.entries(S.par_mois);const sel=await saisonSel();
+ c.className='club';c.innerHTML=`${sel?`<div class="fnav">${sel}</div>`:''}<div class="grid2">
+<div class="box"><h4>Féminines et masculines</h4><table class="st">${head}<tbody>${S.par_sexe.F?row('Féminines',S.par_sexe.F):''}${S.par_sexe.M?row('Masculines',S.par_sexe.M):''}${row('Domicile',S.domicile_exterieur.domicile||{joues:0,victoires:0,defaites:0})}${row('Extérieur',S.domicile_exterieur.exterieur||{joues:0,victoires:0,defaites:0})}</tbody></table>
+<p style="margin:8px 0 0;color:var(--mute);font-size:13px">${g.marques} points marqués, ${g.encaisses} encaissés (${dif(g.difference)}) · ${S.a_jouer} matchs encore à jouer</p></div>
+<div class="box"><h4>Par catégorie</h4><table class="st">${head}<tbody>${cats.map(k=>row(badge(k,'mini')+' '+esc(k),S.par_categorie[k])).join('')}</tbody></table></div>
+<div class="box"><h4>Mois par mois</h4><table class="st">${head}<tbody>${mois.map(([k,x])=>row(esc(fd(k+'-01',{month:'long',year:'numeric'})),x)).join('')}</tbody></table></div>
+<div class="box"><h4>Plus larges victoires</h4><table class="st"><tbody>${S.plus_larges_victoires.map(m=>`<tr><td>${badge(m.categorie,'mini')}</td><td><a href="#equipe/${esc(m.equipe)}">${esc(sexL(m.categorie,m.sexe))}</a><br><small>contre ${esc(m.adversaire)} · ${esc(fd(m.date,{day:'numeric',month:'short'}))}</small></td><td class="n"><b>${esc(m.score_vga)}–${esc(m.score_adv)}</b></td></tr>`).join('')}</tbody></table></div></div>
+<h2>Classement des équipes du club</h2><div class="box" style="overflow-x:auto"><table class="st"><thead><tr><th>#</th><th>Équipe</th><th class="n">J</th><th class="n">V</th><th class="n">D</th><th class="n">%</th><th class="n">Diff</th><th>Série</th></tr></thead><tbody>${S.equipes.filter(e=>e.joues).map((e,i)=>`<tr><td>${i+1}</td><td>${badge(e.categorie,'mini')} <a href="#equipe/${esc(e.cle)}">${esc(sexL(e.categorie,e.sexe))}</a> <small>${esc(e.nom)}</small></td><td class="n">${e.joues}</td><td class="n">${e.victoires}</td><td class="n">${e.defaites}</td><td class="n">${pct(e)}</td><td class="n">${dif(e.difference)}</td><td>${esc(e.serie||'')}</td></tr>`).join('')}</tbody></table></div>`;bindSel()};
 const MAJ=D.maj?new Date(D.maj):null;
 const ago=()=>{if(!MAJ)return'';const m=Math.round(((D.exemple?NOW:Date.now())-MAJ)/6e4);return m<1?'à l’instant':m<60?`il y a ${m} min`:m<1440?`il y a ${Math.floor(m/60)} h${String(m%60).padStart(2,'0')}`:'le '+MAJ.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
 const SPIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -343,7 +414,7 @@ const refresh=async b=>{b.disabled=true;b.classList.add('busy');b.lastChild.text
 const draw=()=>{const p=PAGES[page()];const M=(p.d.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
 document.getElementById('tally').classList.remove('bilan-k');document.getElementById('tally').classList.add('eqw');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.p===page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.getElementById('title').textContent=p.t;
-if(page()==='coupes')return drawCoupes();if(page()==='bilan')return drawBilan();document.getElementById('filters').hidden=false;
+if(page()==='coupes')return drawCoupes();if(page()==='bilan')return drawBilan();if(page()==='equipes')return drawEquipes();if(page()==='club')return drawClub();document.getElementById('filters').hidden=false;
 const w=p.d.weekend;document.getElementById('dates').textContent=w?('Du '+fd(w.debut,{weekday:'long',day:'numeric',month:'long'})+' au '+fd(w.fin,{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'';
 const R=M.map(res),wn=R.filter(x=>x==='win').length,ln=R.filter(x=>x==='loss').length,pn=R.filter(x=>x==='post').length,un=R.filter(x=>!x).length,dn=M.filter(m=>m.domicile).length;
 document.getElementById('tally').innerHTML=(page()==='a-venir'?[['',M.length,'matchs'],['u',dn,'à domicile'],['',M.length-dn,'à l’extérieur']]:[['',M.length,'matchs'],['w',wn,wn>1?'victoires':'victoire'],['l',ln,ln>1?'défaites':'défaite'],['u',pn?pn:un,pn?'en attente':'à venir']]).map(([c,n,t])=>`<div class="${c}"><b>${n}</b><span>${t}</span></div>`).join('');

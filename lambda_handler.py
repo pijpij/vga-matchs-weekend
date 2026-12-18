@@ -7,6 +7,7 @@ from pathlib import Path
 import boto3
 
 import generate
+import stockage
 
 TYPES = {".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8"}
 ETAT_KEY = "etat-classements.json"  # classements vus au passage précédent (pour les flèches de tendance)
@@ -58,6 +59,7 @@ def generer(event, context):
     except Exception:  # noqa: BLE001  (premier passage : pas encore d'état)
         etat = {}
     data = generate.fetch(day, etat)
+    base = enregistrer(data, day, event)
     data["refresh_url"] = _url_publique(context)
     out = Path("/tmp/site/index.html")
     generate.render(data, out)
@@ -72,4 +74,23 @@ def generer(event, context):
     s3.put_object(Bucket=bucket, Key=ETAT_KEY, Body=json.dumps(etat).encode(),
                   ContentType="application/json")
     return {"maj": data["maj"], "matchs": len(data["matchs"]), "weekend": data["weekend"],
-            "classements": len(data.get("classements", {}))}
+            "classements": len(data.get("classements", {})), "base": base}
+
+
+def enregistrer(data, day, event):
+    """Copie les matchs et classements du passage dans la base (une panne ici ne bloque pas la page).
+    Avec {"synchro": "saison"} (planification du lundi), toute la saison est relue à la FFBB."""
+    if not os.environ.get(stockage.TABLE_ENV):
+        return None
+    try:
+        tbl = stockage.table()
+        stockage.enregistrer_matchs(tbl, data["courant"]["matchs"] + data["a_venir"]["matchs"])
+        stockage.enregistrer_classements(tbl, data.get("classements") or {}, day)
+        res = {"ok": True}
+        if isinstance(event, dict) and event.get("synchro") == "saison":
+            import synchro
+            res["synchro"] = synchro.synchroniser(tbl, log=lambda *a: print(*a))
+        return res
+    except Exception as e:  # noqa: BLE001
+        print(f"Base de données : enregistrement impossible ({e!r})")
+        return {"ok": False, "erreur": repr(e)}

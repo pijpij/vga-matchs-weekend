@@ -621,11 +621,34 @@ def render(data, out):
     bilan_f = HERE / "bilan.json"  # bilan des équipes : rédigé à la main, mis à jour deux fois par saison
     if "bilan" not in data and bilan_f.exists():
         data = {**data, "bilan": json.loads(bilan_f.read_text(encoding="utf-8"))}
+    if data.get("exemple") and "api_exemple" not in data:
+        data = {**data, "api_exemple": api_exemple(data)}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     out.parent.mkdir(parents=True, exist_ok=True)
     html = tpl.replace("__LOGO__", logo).replace("__CREST__", crest).replace("__ICO_F__", ico["F"]).replace("__ICO_M__", ico["M"]).replace("__DATA__", payload)
     out.write_text(html, encoding="utf-8")
     (out.parent / "matchs.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def api_exemple(data):
+    """Aperçu des onglets Équipes et Club sans base : saison fictive construite autour des données d'exemple."""
+    import random
+    import api_handler
+    import stockage
+    actuels = (data.get("courant") or {}).get("matchs", []) + (data.get("a_venir") or {}).get("matchs", [])
+    debut = dt.date.fromisoformat(data["courant"]["weekend"]["debut"])
+    rnd, adv = random.Random(7), sorted({m["adversaire"] for m in actuels})
+    histo = []
+    for m in actuels:
+        if any(h["equipe_vga"] == m["equipe_vga"] and h["categorie"] == m["categorie"] for h in histo):
+            continue
+        for k in range(1, 10):
+            a = rnd.randint(30, 85)
+            histo.append({**m, "id": f"x{len(histo)}", "date": str(debut - dt.timedelta(days=7 * k + 1)),
+                          "adversaire": rnd.choice(adv), "domicile": k % 2 == 0, "joue": True,
+                          "score_vga": a + (rnd.randint(-18, 22) or 3), "score_adv": a, "journee": max(1, 10 - k)})
+    ms = histo + [{**m, "id": m.get("id") or f"a{i}"} for i, m in enumerate(actuels)]
+    return api_handler.hors_ligne(ms, data.get("classements") or {}, stockage.saison_de(debut))
 
 
 def today_paris():

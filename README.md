@@ -17,6 +17,17 @@ Bilan des équipes à la fin des brassages (jeunes) et à mi-saison (seniors), d
 2. Compléter `data/bilan-textes.json` (une entrée par poule VGA, clé = identifiant de poule).
 3. `python outils/bilan_construire.py` : écrit `bilan.json`, que `generate.py` injecte dans la page.
 
+## Base des résultats (onglets « Équipes » et « Club »)
+
+Chaque passage de la Lambda copie les matchs et les classements dans une table DynamoDB (`stockage.py`) ; le lundi à 8 h, toute la saison est relue à la FFBB (`synchro.py`). Une seconde Lambda (`api_handler.py`) sert l'API en lecture sous `/api/` (même adresse CloudFront) : `/api/saisons`, `/api/equipes`, `/api/equipes/<clé>`, `/api/poules/<id>/classements`, `/api/stats` (paramètre `?saison=2026-2027`, sinon la saison en cours). Les saisons ne sont jamais effacées, et la table est conservée même si la pile est supprimée.
+
+Rattrapage de la saison (sur une machine qui joint l'API FFBB, après le déploiement) :
+```bash
+python synchro.py --profile vga-match
+```
+
+Tests : `python -m pytest tests` (base simulée, `pip install boto3 moto pytest`).
+
 ## Déploiement sur AWS (depuis CloudShell, rien à installer)
 
 1. Ouvrir **CloudShell** dans la console AWS, dans la région voulue (par exemple `eu-west-3`, Paris).
@@ -35,7 +46,7 @@ Bilan des équipes à la fin des brassages (jeunes) et à mi-saison (seniors), d
 
 Mises à jour automatiques (heure de Paris) : vendredi 18 h, samedi 0 h 05 (bascule des onglets), samedi et dimanche toutes les 2 h de 10 h à 22 h, lundi et mercredi 8 h.
 
-Coût attendu : quelques centimes par mois au plus (une soixantaine d'exécutions Lambda par mois, quelques Ko dans S3, trafic CloudFront minime).
+Coût attendu : quelques centimes par mois au plus (une soixantaine d'exécutions Lambda par mois, quelques Ko dans S3, trafic CloudFront minime, quelques milliers d'écritures DynamoDB à la demande et quelques Mo stockés, sauvegarde continue comprise).
 
 ## Si ça ne marche pas
 

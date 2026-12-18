@@ -42,12 +42,98 @@ Resources:
             OriginAccessControlId: !GetAtt OriginAccessControl.Id
             S3OriginConfig:
               OriginAccessIdentity: ""
+          # API en lecture de la base des résultats (URL de fonction Lambda), servie sous /api/
+          - Id: api
+            DomainName: !Select [2, !Split ["/", !GetAtt ApiFunctionUrl.FunctionUrl]]
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+        CacheBehaviors:
+          - PathPattern: /api/*
+            TargetOriginId: api
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            AllowedMethods: [GET, HEAD]
+            # « CachingOptimized » (respecte le Cache-Control de 5 min de l'API) + transmission des paramètres
+            CachePolicyId: !Ref ApiCachePolicy
         DefaultCacheBehavior:
           TargetOriginId: s3
           ViewerProtocolPolicy: redirect-to-https
           Compress: true
           # Politique gérée « CachingOptimized » : respecte le Cache-Control (5 min) posé par la Lambda
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+
+  ApiCachePolicy:
+    Type: AWS::CloudFront::CachePolicy
+    Properties:
+      CachePolicyConfig:
+        Name: !Sub "${AWS::StackName}-api"
+        MinTTL: 0
+        DefaultTTL: 300
+        MaxTTL: 3600
+        ParametersInCacheKeyAndForwardedToOrigin:
+          EnableAcceptEncodingGzip: true
+          EnableAcceptEncodingBrotli: true
+          HeadersConfig: { HeaderBehavior: none }
+          CookiesConfig: { CookieBehavior: none }
+          QueryStringsConfig: { QueryStringBehavior: all }
+
+  # Base des résultats : toutes les saisons y restent (conservée même si la pile est supprimée)
+  ResultatsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: PK, AttributeType: S }
+        - { AttributeName: SK, AttributeType: S }
+        - { AttributeName: GSI1PK, AttributeType: S }
+        - { AttributeName: GSI1SK, AttributeType: S }
+      KeySchema:
+        - { AttributeName: PK, KeyType: HASH }
+        - { AttributeName: SK, KeyType: RANGE }
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema:
+            - { AttributeName: GSI1PK, KeyType: HASH }
+            - { AttributeName: GSI1SK, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: api_handler.handler
+      Runtime: python3.12
+      Architectures: [arm64]
+      Timeout: 15
+      MemorySize: 256
+      Environment:
+        Variables:
+          TABLE: !Ref ResultatsTable
+      # Données publiques en lecture seule ; appelée par CloudFront qui met les réponses en cache 5 min
+      FunctionUrlConfig:
+        AuthType: NONE
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref ResultatsTable
+
+  ApiUrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ApiFunction}"
+      RetentionInDays: 30
 
   SiteBucketPolicy:
     Type: AWS::S3::BucketPolicy
@@ -70,11 +156,12 @@ Resources:
       Handler: lambda_handler.handler
       Runtime: python3.12
       Architectures: [arm64]
-      Timeout: 60
+      Timeout: 300
       MemorySize: 256
       Environment:
         Variables:
           BUCKET: !Ref SiteBucket
+          TABLE: !Ref ResultatsTable
           FFBB_CLUB_ID: !Ref ClubId
           DISTRIBUTION_ID: !Ref Distribution
       # Bouton « Mettre à jour » de la page : URL publique, limitée à un passage FFBB toutes les 3 min dans le code
@@ -86,6 +173,8 @@ Resources:
       Policies:
         - S3CrudPolicy:
             BucketName: !Ref SiteBucket
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ResultatsTable
         - Statement:
             - Effect: Allow
               Action: cloudfront:CreateInvalidation
@@ -114,6 +203,8 @@ Resources:
           Properties:
             ScheduleExpression: cron(0 8 ? * MON *)
             ScheduleExpressionTimezone: Europe/Paris
+            # le lundi, toute la saison est relue (matchs reportés, scores saisis en retard)
+            Input: '{"synchro": "saison"}'
         Mercredi:
           Type: ScheduleV2
           Properties:
@@ -136,6 +227,12 @@ Resources:
       RetentionInDays: 30
 
 Outputs:
+  TableName:
+    Description: Table DynamoDB des résultats (toutes saisons)
+    Value: !Ref ResultatsTable
+  ApiUrl:
+    Description: API en lecture de la base
+    Value: !Sub "https://${Distribution.DomainName}/api/stats"
   PageUrl:
     Description: Adresse de la page
     Value: !Sub "https://${Distribution.DomainName}"
