@@ -12,6 +12,17 @@ Resources:
   SiteBucket:
     Type: AWS::S3::Bucket
     Properties:
+      # Versionnage : on peut revenir à une page précédente ; les anciennes versions sont effacées après 30 jours
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: anciennes-versions
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
         BlockPublicPolicy: true
@@ -24,6 +35,16 @@ Resources:
       OriginAccessControlConfig:
         Name: !Sub "${AWS::StackName}-oac"
         OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # Signature des appels de CloudFront vers l'API : l'adresse directe de la Lambda refuse tout le reste
+  ApiOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-api-oac"
+        OriginAccessControlOriginType: lambda
         SigningBehavior: always
         SigningProtocol: sigv4
 
@@ -42,12 +63,129 @@ Resources:
             OriginAccessControlId: !GetAtt OriginAccessControl.Id
             S3OriginConfig:
               OriginAccessIdentity: ""
+          # API en lecture de la base des résultats (URL de fonction Lambda), servie sous /api/
+          - Id: api
+            DomainName: !Select [2, !Split ["/", !GetAtt ApiFunctionUrl.FunctionUrl]]
+            OriginAccessControlId: !GetAtt ApiOriginAccessControl.Id
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+        CacheBehaviors:
+          - PathPattern: /api/*
+            TargetOriginId: api
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            AllowedMethods: [GET, HEAD]
+            # « CachingOptimized » (respecte le Cache-Control de 5 min de l'API) + transmission des paramètres
+            CachePolicyId: !Ref ApiCachePolicy
+            ResponseHeadersPolicyId: !Ref SecurityHeadersPolicy
         DefaultCacheBehavior:
           TargetOriginId: s3
           ViewerProtocolPolicy: redirect-to-https
           Compress: true
           # Politique gérée « CachingOptimized » : respecte le Cache-Control (5 min) posé par la Lambda
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: !Ref SecurityHeadersPolicy
+
+  # En-têtes de sécurité ajoutés à toutes les réponses (page et API)
+  SecurityHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub "${AWS::StackName}-securite"
+        SecurityHeadersConfig:
+          StrictTransportSecurity: { AccessControlMaxAgeSec: 31536000, IncludeSubdomains: false, Override: true }
+          ContentTypeOptions: { Override: true }
+          FrameOptions: { FrameOption: SAMEORIGIN, Override: true }
+          ReferrerPolicy: { ReferrerPolicy: strict-origin-when-cross-origin, Override: true }
+        CustomHeadersConfig:
+          Items:
+            - Header: Permissions-Policy
+              Value: "camera=(), microphone=(), geolocation=()"
+              Override: true
+
+  ApiCachePolicy:
+    Type: AWS::CloudFront::CachePolicy
+    Properties:
+      CachePolicyConfig:
+        Name: !Sub "${AWS::StackName}-api"
+        MinTTL: 0
+        DefaultTTL: 300
+        MaxTTL: 3600
+        ParametersInCacheKeyAndForwardedToOrigin:
+          EnableAcceptEncodingGzip: true
+          EnableAcceptEncodingBrotli: true
+          HeadersConfig: { HeaderBehavior: none }
+          CookiesConfig: { CookieBehavior: none }
+          QueryStringsConfig: { QueryStringBehavior: all }
+
+  # Base des résultats : toutes les saisons y restent (conservée même si la pile est supprimée)
+  ResultatsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: PK, AttributeType: S }
+        - { AttributeName: SK, AttributeType: S }
+        - { AttributeName: GSI1PK, AttributeType: S }
+        - { AttributeName: GSI1SK, AttributeType: S }
+      KeySchema:
+        - { AttributeName: PK, KeyType: HASH }
+        - { AttributeName: SK, KeyType: RANGE }
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema:
+            - { AttributeName: GSI1PK, KeyType: HASH }
+            - { AttributeName: GSI1SK, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: api_handler.handler
+      Runtime: python3.12
+      Architectures: [arm64]
+      Timeout: 15
+      MemorySize: 256
+      Environment:
+        Variables:
+          TABLE: !Ref ResultatsTable
+      # Données publiques en lecture seule, mais seulement via CloudFront (cache 5 min) : appels signés par l'OAC
+      FunctionUrlConfig:
+        AuthType: AWS_IAM
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:Query]
+              Resource: [!GetAtt ResultatsTable.Arn, !Sub "${ResultatsTable.Arn}/index/GSI1"]
+
+  ApiCloudFrontUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunctionUrl
+      FunctionUrlAuthType: AWS_IAM
+      Principal: cloudfront.amazonaws.com
+      SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+
+  ApiCloudFrontInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunction
+      Principal: cloudfront.amazonaws.com
+      SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ApiFunction}"
+      RetentionInDays: 30
 
   SiteBucketPolicy:
     Type: AWS::S3::BucketPolicy
@@ -70,11 +208,12 @@ Resources:
       Handler: lambda_handler.handler
       Runtime: python3.12
       Architectures: [arm64]
-      Timeout: 60
+      Timeout: 300
       MemorySize: 256
       Environment:
         Variables:
           BUCKET: !Ref SiteBucket
+          TABLE: !Ref ResultatsTable
           FFBB_CLUB_ID: !Ref ClubId
           DISTRIBUTION_ID: !Ref Distribution
       # Bouton « Mettre à jour » de la page : URL publique, limitée à un passage FFBB toutes les 3 min dans le code
@@ -83,10 +222,22 @@ Resources:
         Cors:
           AllowOrigins: [!Sub "https://${Distribution.DomainName}"]
           AllowMethods: [POST]
+      # Droits au plus juste : lire et écrire les fichiers de la page, écrire dans la base
       Policies:
-        - S3CrudPolicy:
-            BucketName: !Ref SiteBucket
         - Statement:
+            - Effect: Allow
+              Action: [s3:GetObject, s3:PutObject]
+              Resource: !Sub "${SiteBucket.Arn}/*"
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:BatchWriteItem, dynamodb:Query]
+              Resource: !GetAtt ResultatsTable.Arn
+            # effacer : seulement le verrou de génération
+            - Effect: Allow
+              Action: dynamodb:DeleteItem
+              Resource: !GetAtt ResultatsTable.Arn
+              Condition:
+                ForAllValues:StringEquals:
+                  dynamodb:LeadingKeys: [VERROU]
             - Effect: Allow
               Action: cloudfront:CreateInvalidation
               Resource: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
@@ -114,6 +265,8 @@ Resources:
           Properties:
             ScheduleExpression: cron(0 8 ? * MON *)
             ScheduleExpressionTimezone: Europe/Paris
+            # le lundi, toute la saison est relue (matchs reportés, scores saisis en retard)
+            Input: '{"synchro": "saison"}'
         Mercredi:
           Type: ScheduleV2
           Properties:
@@ -136,6 +289,12 @@ Resources:
       RetentionInDays: 30
 
 Outputs:
+  TableName:
+    Description: Table DynamoDB des résultats (toutes saisons)
+    Value: !Ref ResultatsTable
+  ApiUrl:
+    Description: API en lecture de la base
+    Value: !Sub "https://${Distribution.DomainName}/api/stats"
   PageUrl:
     Description: Adresse de la page
     Value: !Sub "https://${Distribution.DomainName}"
