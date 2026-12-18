@@ -83,7 +83,7 @@ details.m{background:#fff;border-radius:10px;border:1px solid var(--line);box-sh
 details.m.win{background:#e8f6ee;border-color:#b9e2c9;box-shadow:inset 5px 0 0 #1b9e5a,0 1px 4px rgba(2,22,77,.08)}details.m.loss{background:#fcebea;border-color:#f1c1bd;box-shadow:inset 5px 0 0 #d93a32,0 1px 4px rgba(2,22,77,.08)}
 summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 12px;padding:12px 14px}
 summary::-webkit-details-marker{display:none}
-.side{grid-column:1;grid-row:3;align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.hr.tbd{font-size:11px;line-height:1.1;padding:3px 4px}.side .res{font-size:13px;line-height:1.1;text-transform:uppercase;letter-spacing:.03em}.sb{grid-column:2;grid-row:3}.ics{grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:6px}.badge{width:44px;height:52px}
+.side{grid-column:1;grid-row:3;align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.hr.tbd{font-size:11px;line-height:1.1;padding:3px 4px}.side .res{font-size:13px;line-height:1.1;text-transform:uppercase;letter-spacing:.03em}.sb{grid-column:2;grid-row:3}.ics{grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:6px}.cat.badge{width:44px;height:44px;border-radius:10px;font-size:14px}.cat.mini{width:30px;height:30px;border-radius:7px;font-size:12px}
 .hd{display:flex;gap:8px;align-items:baseline;font:600 13px Barlow;color:var(--mute);overflow:hidden}
 .hr{display:block;min-width:46px;text-align:center;background:var(--navy);color:#fff;border-radius:8px;padding:4px 3px;font:800 14px/1 Barlow;font-variant-numeric:tabular-nums}
 .jn{font:700 13px Barlow;color:var(--mute)}
@@ -140,7 +140,7 @@ details.cup{background:#fff;border:1px solid var(--line);border-radius:10px;box-
 details.cup.alive{background:linear-gradient(135deg,#fff6d1,#fff 70%);border-color:#efd370;box-shadow:inset 5px 0 0 var(--yellow)}
 details.cup.out{opacity:.6}details.cup.out:hover,details.cup.out[open]{opacity:.9}
 details.cup>summary{display:block;padding:12px 14px}
-.ch{display:flex;align-items:center;gap:12px}.ch .badge{width:36px;height:43px;flex:none}.ch>div{flex:1;min-width:0}
+.ch{display:flex;align-items:center;gap:12px}.ch .cat.badge{width:40px;height:40px;flex:none}.ch>div{flex:1;min-width:0}
 .ch h4{margin:0;font:800 18px/1.1 Barlow;color:var(--ink)}.ch .eq{font-size:12px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill{font:800 12px Barlow;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
 .pill.on{background:var(--yellow);color:var(--navy)}.pill.off{background:#e3e6ef;color:var(--ink)}.pill.win{background:#3ddc84;color:var(--navy)}
@@ -166,6 +166,8 @@ footer .wrap{display:flex;gap:20px;align-items:center}
 footer img{width:56px;height:auto;flex:none}
 footer h3{font:800 14px Barlow;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
 footer p{margin:0;font-size:14px;opacity:.85}
+.cupcols.al{grid-template-rows:auto repeat(var(--n),auto);row-gap:0}.cupcols.al>.cupcol{display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:12px;align-content:start}.cupcols.al .cups{align-self:stretch;display:grid}.cupcols.al .cups>details{height:100%}
+@media(max-width:760px){.cupcols.al>.cupcol{display:block}.cupcols.al .slot{display:none}.cupcols.al .cups+.cups{margin-top:12px}}
 /* Bilan des équipes */
 .bls{display:grid;gap:16px;margin-top:12px}
 .bl{border:2px solid #c3cbe0;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 2px 0 #c3cbe0,0 6px 16px rgba(2,22,77,.08)}
@@ -230,8 +232,8 @@ const res=m=>{if(m.joue&&m.score_vga!=null&&m.score_adv!=null)return+m.score_vga
  return m.heure&&NOW-start(m)>8*3600e3?'post':''};
 const CATS=['U7','U9','U11','U13','U15','U17','U18','U20','U21','Seniors','Loisirs'];
 const CC={U7:'#00a19a',U9:'#2fa84f',U11:'#f28c00',U13:'#e2001a',U15:'#8b3fa8',U17:'#0089cf',U18:'#0089cf',U20:'#172e70',U21:'#172e70',Seniors:'#02164d',Loisirs:'#6d6e71'};
-const badge=(c,cls='badge')=>{const col=CC[c]||'#6d6e71',t=c==='Seniors'?'SEN':c==='Loisirs'?'LOI':c;
- return `<svg class="${cls}" viewBox="0 0 44 52" aria-label="${esc(c)}" role="img"><path d="M22 2 41 8v17c0 12-8 20-19 25C11 45 3 37 3 25V8Z" fill="${col}" stroke="#fff" stroke-width="1.5"/><path d="M22 2 41 8v17c0 12-8 20-19 25" fill="#000" opacity=".12"/><path d="M8 11 22 6l14 5" stroke="#ffce00" stroke-width="2.5" fill="none"/><text x="22" y="${t.length>3?33:34}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="800" font-size="${t.length>3?12:14}" fill="#fff">${esc(t)}</text></svg>`};
+const PAST={U7:['#d3efed','#0b6e69'],U9:['#d8efdc','#256b38'],U11:['#fde4c8','#9a5a00'],U13:['#f8d6d9','#a3222f'],U15:['#e9dcf2','#6b3a86'],U17:['#d4e8f6','#1e5f8c'],U18:['#d4e8f6','#1e5f8c'],U20:['#dde3f2','#2b3f7a'],U21:['#dde3f2','#2b3f7a'],Seniors:['#e2e5ec','#2c3550'],'VÉT':['#ece6dc','#5e4f37']};
+const badge=(c,cls='badge')=>{const[b,f]=PAST[c]||['#e6e8ee','#3d4660'],t=c==='Seniors'?'SEN':c==='Loisirs'?'LOI':c;return `<span class="cat ${cls}" style="background:${b};color:${f}" role="img" aria-label="${esc(c)}">${esc(t)}</span>`};
 const SALLES=[['pate','Paté'],['brossolette','Brossolette'],['corneilles','Corneilles']];
 const PAGES={'resultats':{t:'Les matchs du week-end',d:D.courant||{weekend:D.weekend,matchs:D.matchs}},'a-venir':{t:'Les matchs à venir',d:D.a_venir||{matchs:[]}},'coupes':{t:'Le suivi des coupes',d:{matchs:[]}},'bilan':{t:(D.bilan&&D.bilan.titre)||'Le bilan des équipes',d:{matchs:[]}}};
 const CL=D.classements||{};
@@ -291,10 +293,10 @@ document.getElementById('tally').innerHTML=Fm.map(f=>{const n=f.equipes.filter(e
 document.getElementById('filters').hidden=true;
 const c=document.getElementById('cols');c.className='';
 if(!E.length){c.innerHTML='<div class="empty">Aucune équipe engagée en coupe pour le moment.</div>';return}
-c.innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<section class="cupfam"><h2><i style="background:${CUPC[f.cle]||'#7d8aa3'}"></i>${esc(f.libelle)}<small>${n?`${n} équipe${n>1?'s':''} en lice sur ${f.equipes.length}`:`plus d’équipe en lice (${f.equipes.length} engagée${f.equipes.length>1?'s':''})`}</small></h2><div class="cupcols">${[['M','Masculines'],['F','Féminines']].map(([x,l])=>{const L=f.equipes.filter(e=>e.sexe===x).sort((a,b)=>CATS.indexOf(a.categorie)-CATS.indexOf(b.categorie));return `<div class="cupcol ${x.toLowerCase()}"><h3>${l}<small>${L.length}</small></h3>${L.length?`<div class="cups">${L.map(cupCard).join('')}</div>`:'<div class="empty">Aucune équipe engagée.</div>'}</div>`}).join('')}</div></section>`}).join('')};
+c.innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length;return `<section class="cupfam"><h2><i style="background:${CUPC[f.cle]||'#7d8aa3'}"></i>${esc(f.libelle)}<small>${n?`${n} équipe${n>1?'s':''} en lice sur ${f.equipes.length}`:`plus d’équipe en lice (${f.equipes.length} engagée${f.equipes.length>1?'s':''})`}</small></h2>${(()=>{const K=[...new Set(f.equipes.map(e=>e.categorie))].sort((a,b)=>CATS.indexOf(a)-CATS.indexOf(b));return `<div class="cupcols al" style="--n:${K.length}">${[['M','Masculines'],['F','Féminines']].map(([x,l])=>{const L=f.equipes.filter(e=>e.sexe===x);return `<div class="cupcol ${x.toLowerCase()}"><h3>${l}<small>${L.length}</small></h3>${L.length?K.map(k=>{const S=L.filter(e=>e.categorie===k);return S.length?`<div class="cups">${S.map(cupCard).join('')}</div>`:'<div class="slot" aria-hidden="true"></div>'}).join(''):`<div class="empty">Aucune équipe engagée.</div>${'<div class="slot"></div>'.repeat(Math.max(K.length-1,0))}`}</div>`}).join('')}</div>`})()}</section>`}).join('')};
 const BV={up:['↑','Performance'],same:['=','Même niveau'],down:['↓','Descente'],wait:['…','Mi-saison']};
-const PAST={U7:['#d3efed','#0b6e69'],U9:['#d8efdc','#256b38'],U11:['#fde4c8','#9a5a00'],U13:['#f8d6d9','#a3222f'],U15:['#e9dcf2','#6b3a86'],U17:['#d4e8f6','#1e5f8c'],U18:['#d4e8f6','#1e5f8c'],U20:['#dde3f2','#2b3f7a'],U21:['#dde3f2','#2b3f7a'],Seniors:['#e2e5ec','#2c3550'],'VÉT':['#ece6dc','#5e4f37']};
-const catBox=c=>{const[b,f]=PAST[c]||['#e6e8ee','#3d4660'],t=c==='Seniors'?'SEN':c;return `<span class="cat" style="background:${b};color:${f}" role="img" aria-label="${esc(c)}">${esc(t)}</span>`};
+
+const catBox=c=>badge(c,'');
 let bf={cat:'all',ech:'all',div:'all',res:'all'},bo=false;
 const bKeep=(e,skip)=>Object.entries({cat:e.court||e.categorie,ech:e.echelon,div:e.division,res:(e.qualification||{}).sens||'wait'}).every(([k,v])=>k===skip||bf[k]==='all'||bf[k]===v);
 const blCard=e=>{const v=e.qualification||{},k=BV[v.sens]?v.sens:'wait',c=e.classement,me=c?.lignes?.find(l=>l.vga);
@@ -349,7 +351,7 @@ const cats=CATS.filter(c=>M.some(m=>m.categorie===c)).concat([...new Set(M.map(m
 if(st.cat!=='all'&&!cats.includes(st.cat))st.cat='all';
 const on=st.cat!=='all'||st.sexe!=='all'||st.lieu!=='all';
 const n=(st.cat!=='all')+(st.sexe!=='all')+(st.lieu!=='all');
-const rows=`<div class="fr" role="group" aria-label="Catégorie"><span>Catégorie</span>${chip('cat','all','Toutes')}${cats.map(c=>chip('cat',c,c,badge(c,''))).join('')}</div>
+const rows=`<div class="fr" role="group" aria-label="Catégorie"><span>Catégorie</span>${chip('cat','all','Toutes')}${cats.map(c=>chip('cat',c,'',badge(c,'mini'))).join('')}</div>
 <div class="fr" role="group" aria-label="Équipes"><span>Équipes</span>${chip('sexe','all','Toutes')}${chip('sexe','F','Féminines')}${chip('sexe','M','Masculines')}</div>
 <div class="fr" role="group" aria-label="Lieu"><span>Lieu</span>${chip('lieu','all','Partout')}${chip('lieu','dom','À domicile')}${SALLES.map(([k,l])=>chip('lieu',k,l)).join('')}${chip('lieu','ext','À l’extérieur')}</div>`;
 const reset=on?'<button class="reset" id="reset">Effacer les filtres</button>':'';
