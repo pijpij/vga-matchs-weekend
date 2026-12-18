@@ -310,7 +310,7 @@ ${c?.lignes?.length?`<details><summary><span>Classement ${esc(e.moment==='mi-sai
 const drawBilan=()=>{const B=D.bilan||{},E=B.equipes||[];
 const Bq=E.filter(e=>(e.moment||'brassage')==='brassage'),mi=E.length-Bq.length,n=s=>s==='wait'?mi:Bq.filter(e=>(e.qualification||{}).sens===s).length,blF=bf.res;
 document.getElementById('dates').textContent=B.sous_titre||'';
-const T=document.getElementById('tally');T.classList.add('bilan-k');T.innerHTML=E.length?`${['up','same','down','wait'].filter(s=>n(s)).map(s=>`<button data-bf="${s}" class="${s}" aria-pressed="${blF===s}" title="${blF===s?'Afficher toutes les équipes':'Afficher seulement : '+BV[s][1]}"><i aria-hidden="true">${BV[s][0]}</i><b>${n(s)}</b><span>${s==='wait'?'Seniors à mi-saison':BV[s][1]}</span></button>`).join('')}<p>${blF==='all'?`Bilan de ${Bq.length} équipes de jeunes après les brassages · touchez un chiffre pour filtrer`:'Filtre actif · touchez à nouveau pour tout afficher'}</p>`:'';
+const T=document.getElementById('tally');T.classList.remove('eqw');T.classList.add('bilan-k');T.innerHTML=E.length?`${['up','same','down','wait'].filter(s=>n(s)).map(s=>`<button data-bf="${s}" class="${s}" aria-pressed="${blF===s}" title="${blF===s?'Afficher toutes les équipes':'Afficher seulement : '+BV[s][1]}"><i aria-hidden="true">${BV[s][0]}</i><b>${n(s)}</b><span>${s==='wait'?'Seniors à mi-saison':BV[s][1]}</span></button>`).join('')}<p>${blF==='all'?`Bilan de ${Bq.length} équipes de jeunes après les brassages · touchez un chiffre pour filtrer`:'Filtre actif · touchez à nouveau pour tout afficher'}</p>`:'';
 document.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{bf.res=bf.res===b.dataset.bf?'all':b.dataset.bf;drawBilan()});
 const FE=document.getElementById('filters');FE.hidden=false;
 const opts=(k,all,vals,lab=v=>v)=>{const V=[...new Set(E.filter(e=>bKeep(e,k)).map(e=>({cat:e.court||e.categorie,ech:e.echelon,div:e.division,res:(e.qualification||{}).sens||'wait'})[k]))];if(bf[k]!=='all'&&!V.includes(bf[k]))V.push(bf[k]);
@@ -341,7 +341,7 @@ const refresh=async b=>{b.disabled=true;b.classList.add('busy');b.lastChild.text
   sessionStorage.setItem('vga-avant',JSON.stringify(played()));location.reload()}
  catch(e){fin('La vérification a échoué. Réessayez dans un instant.')}};
 const draw=()=>{const p=PAGES[page()];const M=(p.d.matchs||[]).slice().sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
-document.getElementById('tally').classList.remove('bilan-k','eqw');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.p===page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.getElementById('tally').classList.remove('bilan-k');document.getElementById('tally').classList.add('eqw');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.p===page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.getElementById('title').textContent=p.t;
 if(page()==='coupes')return drawCoupes();if(page()==='bilan')return drawBilan();document.getElementById('filters').hidden=false;
 const w=p.d.weekend;document.getElementById('dates').textContent=w?('Du '+fd(w.debut,{weekday:'long',day:'numeric',month:'long'})+' au '+fd(w.fin,{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'';
