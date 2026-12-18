@@ -16,6 +16,7 @@ Les saisons ne sont jamais effacées : elles restent consultables les années su
 import datetime as dt
 import os
 import re
+import time
 import unicodedata
 from decimal import Decimal
 
@@ -139,6 +140,31 @@ def enregistrer_classements(tbl, classements, jour=None):
         tbl.put_item(Item=_dynamo({"PK": f"POULE#{pid}", "SK": f"J#{j:03d}", "type": "classement",
                                    "saison": saison, "poule_id": str(pid), "nom": c.get("nom"),
                                    "journee": j, "lignes": lignes, "maj": _now()}))
+
+
+# --------------------------------------------------------------------------- verrou
+
+VERROU = {"PK": "VERROU", "SK": "GENERATION"}
+
+
+def prendre_verrou(tbl, duree=300):
+    """Écriture conditionnelle atomique : une seule génération à la fois. Le verrou expire
+    tout seul après `duree` secondes (durée maximale de la Lambda) si un passage plante."""
+    from botocore.exceptions import ClientError
+    now = int(time.time())
+    try:
+        tbl.put_item(Item={**VERROU, "expire": now + duree},
+                     ConditionExpression="attribute_not_exists(PK) OR expire < :now",
+                     ExpressionAttributeValues={":now": now})
+        return True
+    except ClientError as e:
+        if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
+            return False
+        raise
+
+
+def rendre_verrou(tbl):
+    tbl.delete_item(Key=VERROU)
 
 
 # --------------------------------------------------------------------------- lecture

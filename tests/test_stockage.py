@@ -104,3 +104,26 @@ def test_api(tbl):
 def test_serie():
     m = lambda d, a, b: {"date": d, "joue": True, "score_vga": a, "score_adv": b}
     assert st.serie([m("2026-10-01", 50, 60), m("2026-10-08", 70, 60), m("2026-10-15", 80, 60)]) == "V2"
+
+
+def test_verrou(tbl):
+    assert st.prendre_verrou(tbl) is True
+    assert st.prendre_verrou(tbl) is False  # deuxième appel simultané refusé
+    st.rendre_verrou(tbl)
+    assert st.prendre_verrou(tbl) is True
+    st.rendre_verrou(tbl)
+    assert st.prendre_verrou(tbl, duree=-1) is True  # verrou expiré (Lambda plantée) : repris
+    assert st.prendre_verrou(tbl) is True
+
+
+def test_bouton_simultane(tbl, monkeypatch):
+    import lambda_handler as lh
+    monkeypatch.setenv("TABLE", "t")
+    monkeypatch.setenv("BUCKET", "site-vga")
+    boto3.client("s3", region_name="eu-west-3").create_bucket(
+        Bucket="site-vga", CreateBucketConfiguration={"LocationConstraint": "eu-west-3"})
+    st.prendre_verrou(tbl)  # une génération est en cours
+    appels = []
+    monkeypatch.setattr(lh, "generer", lambda e, c: appels.append(1))
+    r = lh.handler({"requestContext": {"http": {"method": "POST"}}}, None)
+    assert r["statusCode"] == 429 and json.loads(r["body"])["en_cours"] and not appels

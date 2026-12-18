@@ -406,6 +406,9 @@ const refresh=async b=>{b.disabled=true;b.classList.add('busy');b.lastChild.text
  if(D.exemple){await new Promise(r=>setTimeout(r,1800));return fin('Maquette : sur la vraie page, les derniers scores FFBB seraient récupérés ici.')}
  if(!D.refresh_url)return fin('Mise à jour indisponible pour le moment.');
  try{const r=await fetch(D.refresh_url,{method:'POST'});const j=await r.json();
+  if(j.en_cours){b.lastChild.textContent='Chargement…';let ok=false;
+   for(let i=0;i<20&&!ok;i++){await new Promise(r=>setTimeout(r,3000));ok=!(await(await fetch('/index.html',{cache:'no-store'})).text()).includes(D.maj)}
+   if(!ok)return fin('Une mise à jour est déjà en cours. Réessayez dans un instant.');sessionStorage.setItem('vga-avant',JSON.stringify(played()));return location.reload()}
   if(!j.maj||(MAJ&&new Date(j.maj)<=MAJ))return fin(`Déjà à jour : dernière vérification ${ago()}. Nouvel essai possible dans quelques minutes.`);
   b.lastChild.textContent='Chargement…';
   for(let i=0;i<15;i++){const h=await(await fetch('/index.html',{cache:'no-store'})).text();if(h.includes(j.maj))break;await new Promise(r=>setTimeout(r,3000))}

@@ -27,25 +27,46 @@ def _reponse(code, corps):
             "body": json.dumps(corps)}
 
 
+def _verrou():
+    """Table de la base si le verrou est pris, None si une génération tourne déjà, False sans base."""
+    if not os.environ.get(stockage.TABLE_ENV):
+        return False
+    tbl = stockage.table()
+    return tbl if stockage.prendre_verrou(tbl) else None
+
+
 def handler(event, context):
     bouton = isinstance(event, dict) and "http" in (event.get("requestContext") or {})
     if bouton:
         s3 = boto3.client("s3")
+        maj = None
         try:
             tete = s3.head_object(Bucket=os.environ["BUCKET"], Key="index.html")
-            age = time.time() - tete["LastModified"].timestamp()
-            if age < DELAI_MIN:
-                maj = tete["Metadata"].get("maj") or tete["LastModified"].isoformat()
+            maj = tete["Metadata"].get("maj") or tete["LastModified"].isoformat()
+            if time.time() - tete["LastModified"].timestamp() < DELAI_MIN:
                 return _reponse(429, {"maj": maj, "recent": True})
         except Exception:  # noqa: BLE001
             pass
-        res = generer({}, context)
+        verrou = _verrou()
+        if verrou is None:  # appels simultanés : un seul interroge la FFBB
+            return _reponse(429, {"maj": maj, "en_cours": True})
+        try:
+            res = generer({}, context)
+        finally:
+            if verrou:
+                stockage.rendre_verrou(verrou)
         boto3.client("cloudfront").create_invalidation(
             DistributionId=os.environ["DISTRIBUTION_ID"],
             InvalidationBatch={"Paths": {"Quantity": 2, "Items": ["/", "/index.html"]},
                                "CallerReference": str(time.time())})
         return _reponse(200, res)
-    return generer(event, context)
+    # passage planifié : il a toujours lieu, mais bloque le bouton pendant qu'il tourne
+    verrou = _verrou()
+    try:
+        return generer(event, context)
+    finally:
+        if verrou:
+            stockage.rendre_verrou(verrou)
 
 
 def generer(event, context):
