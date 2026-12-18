@@ -295,7 +295,8 @@ c.innerHTML=Fm.map(f=>{const n=f.equipes.filter(e=>e.statut!=='eliminee').length
 const BV={up:['↑','Performance'],same:['=','Même niveau'],down:['↓','Descente'],wait:['…','Mi-saison']};
 const PAST={U7:['#d3efed','#0b6e69'],U9:['#d8efdc','#256b38'],U11:['#fde4c8','#9a5a00'],U13:['#f8d6d9','#a3222f'],U15:['#e9dcf2','#6b3a86'],U17:['#d4e8f6','#1e5f8c'],U18:['#d4e8f6','#1e5f8c'],U20:['#dde3f2','#2b3f7a'],U21:['#dde3f2','#2b3f7a'],Seniors:['#e2e5ec','#2c3550'],'VÉT':['#ece6dc','#5e4f37']};
 const catBox=c=>{const[b,f]=PAST[c]||['#e6e8ee','#3d4660'],t=c==='Seniors'?'SEN':c;return `<span class="cat" style="background:${b};color:${f}" role="img" aria-label="${esc(c)}">${esc(t)}</span>`};
-let blF='all';
+let bf={cat:'all',ech:'all',div:'all',res:'all'},bo=false;
+const bKeep=(e,skip)=>Object.entries({cat:e.court||e.categorie,ech:e.echelon,div:e.division,res:(e.qualification||{}).sens||'wait'}).every(([k,v])=>k===skip||bf[k]==='all'||bf[k]===v);
 const blCard=e=>{const v=e.qualification||{},k=BV[v.sens]?v.sens:'wait',c=e.classement,me=c?.lignes?.find(l=>l.vga);
  const fo=(e.forme||[]).map(x=>`<span class="${x==='V'?'w':x==='D'?'l':''}" title="${x==='V'?'Victoire':x==='D'?'Défaite':'Nul'}">${esc(x)}</span>`).join('');
  const num=(String(e.equipe||'').match(/\s(\d)$/)||[])[1];
@@ -305,16 +306,21 @@ const blCard=e=>{const v=e.qualification||{},k=BV[v.sens]?v.sens:'wait',c=e.clas
 <div class="txt">${e.parcours?`<p>${esc(e.parcours)}</p>`:''}${e.avis?`<p class="avis"><em>Notre avis</em>${esc(e.avis)}</p>`:''}</div>
 ${c?.lignes?.length?`<details><summary><span>Classement ${esc(e.moment==='mi-saison'?'à mi-saison':'final')}</span></summary>${rankTable(c,e.niveau,null,true)}</details>`:''}</article>`};
 const drawBilan=()=>{const B=D.bilan||{},E=B.equipes||[];
-const Bq=E.filter(e=>(e.moment||'brassage')==='brassage'),mi=E.length-Bq.length,n=s=>s==='wait'?mi:Bq.filter(e=>(e.qualification||{}).sens===s).length;
+const Bq=E.filter(e=>(e.moment||'brassage')==='brassage'),mi=E.length-Bq.length,n=s=>s==='wait'?mi:Bq.filter(e=>(e.qualification||{}).sens===s).length,blF=bf.res;
 document.getElementById('dates').textContent=B.sous_titre||'';
 const T=document.getElementById('tally');T.classList.add('bilan-k');T.innerHTML=E.length?`${['up','same','down','wait'].filter(s=>n(s)).map(s=>`<button data-bf="${s}" class="${s}" aria-pressed="${blF===s}" title="${blF===s?'Afficher toutes les équipes':'Afficher seulement : '+BV[s][1]}"><i aria-hidden="true">${BV[s][0]}</i><b>${n(s)}</b><span>${s==='wait'?'Seniors à mi-saison':BV[s][1]}</span></button>`).join('')}<p>${blF==='all'?`Bilan de ${Bq.length} équipes de jeunes après les brassages · touchez un chiffre pour filtrer`:'Filtre actif · touchez à nouveau pour tout afficher'}</p>`:'';
-document.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{blF=blF===b.dataset.bf?'all':b.dataset.bf;drawBilan()});
-document.getElementById('filters').hidden=true;
+document.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{bf.res=bf.res===b.dataset.bf?'all':b.dataset.bf;drawBilan()});
+const FE=document.getElementById('filters');FE.hidden=false;
+const opts=(k,all,vals,lab=v=>v)=>{const V=[...new Set(E.filter(e=>bKeep(e,k)).map(e=>({cat:e.court||e.categorie,ech:e.echelon,div:e.division,res:(e.qualification||{}).sens||'wait'})[k]))];if(bf[k]!=='all'&&!V.includes(bf[k]))V.push(bf[k]);
+ return `<div class="fr" role="group" aria-label="${all}"><span>${all}</span><button class="chip" data-bk="${k}" data-v="all" aria-pressed="${bf[k]==='all'}">Tous</button>${vals.filter(v=>V.includes(v)).map(v=>`<button class="chip" data-bk="${k}" data-v="${esc(v)}" aria-pressed="${bf[k]===v}">${esc(lab(v))}</button>`).join('')}</div>`};
+const nf=Object.values(bf).filter(v=>v!=='all').length;
+const cats=[...CATS,'VÉT'].filter(c=>E.some(e=>(e.court||e.categorie)===c));
+FE.innerHTML=`<div class="fbar"><button class="ftog" id="ftog" aria-expanded="${bo}">Filtres${nf?` <b>${nf}</b>`:''} <i>${bo?'▴':'▾'}</i></button>${nf?'<button class="reset" id="reset">Effacer les filtres</button>':''}</div>${bo?`<div class="fpanel">${opts('cat','Catégorie',cats,c=>c==='Seniors'?'Seniors':c==='VÉT'?'Vétérans':c)}${opts('ech','Échelon',['Départemental','Régional','National'])}${opts('div','Division',['1re division','2e division','3e division','Pré-régionale','Division unique','Sans division'])}${opts('res','Bilan',['up','same','down','wait'],v=>BV[v][1])}</div>`:''}`;
 const c=document.getElementById('cols');c.className='';
 if(!E.length){c.innerHTML='<div class="empty">Le bilan des équipes n’est pas encore publié.</div>';return}
-const sec=(id,titre,sous)=>{const L=E.filter(e=>(e.moment||'brassage')===id&&(blF==='all'||((e.qualification||{}).sens||'wait')===blF));if(!L.length)return '';
+const sec=(id,titre,sous)=>{const L=E.filter(e=>(e.moment||'brassage')===id&&bKeep(e));if(!L.length)return '';
  return `<section class="blsec"><h2>${esc(titre)}</h2>${sous?`<p>${esc(sous)}</p>`:''}<div class="cupcols" style="margin-top:14px">${[['F','Féminines'],['M','Masculines']].map(([x,l])=>{const S=L.filter(e=>e.sexe===x).sort((a,b)=>CATS.indexOf(a.categorie)-CATS.indexOf(b.categorie)||String(a.equipe).localeCompare(String(b.equipe)));return `<div class="cupcol ${x.toLowerCase()}"><h3>${l}<small>${S.length}</small></h3>${S.length?`<div class="bls">${S.map(blCard).join('')}</div>`:'<div class="empty">Aucune équipe.</div>'}</div>`}).join('')}</div></section>`};
-c.innerHTML=sec('brassage',B.titre_brassage||'Fin des brassages',B.sous_brassage)+sec('mi-saison',B.titre_mi_saison||'Bilan à mi-saison',B.sous_mi_saison)};
+c.innerHTML=(sec('brassage',B.titre_brassage||'Fin des brassages',B.sous_brassage)+sec('mi-saison',B.titre_mi_saison||'Bilan à mi-saison',B.sous_mi_saison))||'<div class="empty">Aucune équipe ne correspond à ces filtres.</div>'};
 const MAJ=D.maj?new Date(D.maj):null;
 const ago=()=>{if(!MAJ)return'';const m=Math.round(((D.exemple?NOW:Date.now())-MAJ)/6e4);return m<1?'à l’instant':m<60?`il y a ${m} min`:m<1440?`il y a ${Math.floor(m/60)} h${String(m%60).padStart(2,'0')}`:'le '+MAJ.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
 const SPIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -355,6 +361,7 @@ if(!M.length){c.className='';c.innerHTML=`<div class="empty">${page()==='a-venir
 c.className='cols'+(st.sexe!=='all'?' one':'');
 c.innerHTML=(st.sexe!=='M'?column('cf','Féminines',F):'')+(st.sexe!=='F'?column('cm','Masculines',H):'')};
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(page()==='bilan'){if(b.id==='ftog')bo=!bo;else if(b.id==='reset')bf={cat:'all',ech:'all',div:'all',res:'all'};else if(b.dataset.bk)bf[b.dataset.bk]=b.dataset.v;drawBilan();return}
 if(b.id==='maj'){refresh(b);return}
 if(b.id==='ftog'){st.open=!st.open;save();draw();return}
 if(b.id==='reset')st={cat:'all',sexe:'all',lieu:'all',open:st.open};

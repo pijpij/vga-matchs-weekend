@@ -245,7 +245,8 @@
     "detail": "Poule de Pré-régionale très serrée : 4 points séparent le 1er du 9e."
    },
    "parcours": "Trois victoires (dont une par forfait du Red Star) et quatre défaites, dont trois serrées : 37-43 à Maisons-Alfort, 70-77 à Bonneuil et 57-59 contre Vincennes.",
-   "avis": "L’équipe n’est pas loin : avec les points perdus de peu, elle serait sur le podium. Le retour commence par la réception de Créteil, 2e, le 10 janvier : bon test pour savoir si elle peut viser le haut de tableau."
+   "avis": "L’équipe n’est pas loin : avec les points perdus de peu, elle serait sur le podium. Le retour commence par la réception de Créteil, 2e, le 10 janvier : bon test pour savoir si elle peut viser le haut de tableau.",
+   "division": "Pré-régionale"
   },
   "200000003054962": {
    "moment": "mi-saison",
@@ -269,7 +270,8 @@
    },
    "parcours": "Quatre victoires à domicile (Bezons, Noisy, Ermont, Levallois) et quatre défaites à l’extérieur (Cergy, Mandres, Tremblay, Thiais).",
    "avis": "Invaincus à la maison, jamais vainqueurs en déplacement : c’est toute l’histoire de la phase aller. Gagner un ou deux matchs à l’extérieur suffirait pour viser le podium.",
-   "court": "VÉT"
+   "court": "VÉT",
+   "division": "Division unique"
   },
   "200000003054968": {
    "niveau": "Régionale vétérans 2e division",

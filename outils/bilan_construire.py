@@ -66,9 +66,15 @@ def main():
         m = re.search(r"-\s*(\d)\s*$", nom_vga or "")
         equipe = "VGA Saint-Maur" + (f" {m.group(1)}" if m else "")
         nom_comp = comp.get("nom") or ""
+        org = str((comp.get("organisateur") or {}).get("code") or "").upper()
+        echelon = "National" if org == "FEDE" else "Régional" if org.startswith("IDF") or org == "IDF" else "Départemental"
+        phase = g.type_competition(nom_comp).get("phase") or ""
+        m2 = re.search(r"(\d)$", phase)
+        division = t.get("division") or (
+            ("1re division" if m2.group(1) == "1" else f"{m2.group(1)}e division") if m2 else "Sans division")
         equipes.append({
             "poule_id": pid, "moment": t.get("moment", "brassage"), "categorie": cat, "sexe": sexe,
-            "titre": t.get("titre"), "court": t.get("court"), "equipe": t.get("equipe") or equipe,
+            "titre": t.get("titre"), "court": t.get("court"), "echelon": echelon, "division": division, "equipe": t.get("equipe") or equipe,
             "niveau": t.get("niveau") or g.type_competition(nom_comp)["libelle"], "poule": p.get("nom"),
             "classement": {"nom": f"{nom_comp} · {p.get('nom')}",
                            "journee": max((l["joues"] or 0) for l in lignes) if lignes else None, "lignes": lignes},
